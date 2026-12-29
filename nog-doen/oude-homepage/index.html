@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <!--
+    ============================================================
+    SEEFI RESTAURANT – index.html (welkomstpagina)
+
+    Dit bestand bevat de inhoud en de opbouw van de pagina.
+    - Het uiterlijk (kleuren, lettertypes, indeling) staat in css/style.css
+    - Het gedrag (menu, formulier) staat in js/main.js
+    - Foto's zet je in de map fotos/
+
+    De andere pagina's: verhaal.html, gerechten.html, tijden.html en
+    reserveren.html. Menu en footer staan op elke pagina: pas je die
+    aan, doe dat dan in alle vijf de bestanden.
+
+    TIP: zoek in dit bestand op [INVULLEN] (Ctrl+F) om te zien
+    wat er nog aangevuld moet worden.
+
+    FOTO'S: elke plaatshouder op de pagina laat zien welke foto
+    erin hoort en welke bestandsnaam die moet krijgen. Zet een
+    foto met precies die naam in de map fotos/, dan verschijnt
+    hij vanzelf. Deze namen worden gebruikt:
+      fotos/welkom-tafel.jpg           (grote foto bovenaan)
+      fotos/verhaal-samen-eten.jpg     (bij het verhaal)
+      fotos/gevel.jpg                  (bij tijden en adres)
+    ============================================================
+  -->
+
+  <!-- Tekenset: zorgt dat letters als ë en é goed op het scherm komen -->
+  <meta charset="UTF-8">
+  <!-- Viewport: zorgt dat de site op een telefoon niet piepklein wordt getoond -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Paginatitel: staat in het tabblad van de browser en als kop in Google -->
+  <title>Afghaans all-you-can-eat buffet Apeldoorn | Seefi</title>
+
+  <!-- Meta description: korte omschrijving die Google vaak onder de titel laat zien -->
+  <meta name="description" content="Welkom bij Seefi Restaurant aan de Brinklaan in Apeldoorn. Geniet twee uur onbeperkt van Afghaanse gerechten zoals Kabuli Palaw, mantu en kebab.">
+  <!-- Wie de site heeft gemaakt -->
+  <meta name="author" content="Fershad Seefi">
+  <!-- Robots: zoekmachines mogen deze pagina opnemen en de links volgen -->
+  <meta name="robots" content="index, follow">
+  <!-- Kleur van de adresbalk in sommige mobiele browsers -->
+  <meta name="theme-color" content="#3b241b">
+
+  <!-- Open Graph: titel en tekst die verschijnen als iemand de link deelt (bijvoorbeeld in WhatsApp) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:title" content="Afghaans all-you-can-eat buffet Apeldoorn | Seefi">
+  <meta property="og:description" content="Welkom bij Seefi Restaurant aan de Brinklaan in Apeldoorn. Geniet twee uur onbeperkt van Afghaanse gerechten zoals Kabuli Palaw, mantu en kebab.">
+  <meta property="og:url" content="https://seefirestaurant.nl/">
+  <meta property="og:image" content="https://seefirestaurant.nl/fotos/welkom-tafel.jpg">
+  <meta property="og:site_name" content="Seefi Restaurant">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://seefirestaurant.nl/">
+
+  <!-- Pictogram in het tabblad: een gouden ruit, getekend als kleine SVG -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161511'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='none' stroke='%23d6b462' stroke-width='2.5'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23d6b462'/%3E%3C/svg%3E">
+  <!-- Lettertypes: staan zelf op de site (map fonts/). Preload laat de browser ze meteen ophalen. -->
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Onze eigen opmaak -->
+  <link rel="stylesheet" href="css/style.css">
+
+
+  <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
+  <script src="js/reservation-rules.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+  <!-- SCHEMA MARKUP
+       Gegevens over het restaurant in een vaste vorm (JSON) die Google begrijpt.
+       Google kan zo bijvoorbeeld de openingstijden direct in de zoekresultaten tonen.
+       Heeft de site straks een eigen webadres? Voeg dan ook
+       "url" en "image" toe (zie de lijst met in te vullen punten). -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Seefi Restaurant",
+  "description": "Afghaans all-you-can-eat buffet in Apeldoorn, waar gasten twee uur onbeperkt van het buffet kunnen genieten.",
+  "servesCuisine": "Afghaans",
+  "acceptsReservations": true,
+  "telephone": "+31624872856",
+  "email": "seefi_restaurant@hotmail.nl",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Brinklaan 130",
+    "postalCode": "7311 JE",
+    "addressLocality": "Apeldoorn",
+    "addressCountry": "NL"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "17:00",
+      "closes": "22:00"
+    }
+  ],
+  "specialOpeningHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "opens": "00:00",
+      "closes": "00:00",
+      "validFrom": "2026-12-29",
+      "validThrough": "2027-01-05"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/seefirestaurant/",
+    "https://www.tiktok.com/@seefirestaurant"
+  ],
+  "@id": "https://seefirestaurant.nl/#restaurant",
+  "url": "https://seefirestaurant.nl/",
+  "image": [
+    "https://seefirestaurant.nl/fotos/welkom-tafel.jpg",
+    "https://seefirestaurant.nl/fotos/buffet.jpg",
+    "https://seefirestaurant.nl/fotos/gevel.jpg"
+  ],
+  "menu": "https://seefirestaurant.nl/gerechten.html"
+}
+  </script>
+  <noscript><style>@media(max-width:59.99em){.header{position:static;height:auto}.header__binnen{flex-wrap:wrap;padding-block:12px}.nav{width:100%}.nav__knop{display:none}.nav__lijst{position:static;display:flex;visibility:visible;opacity:1;flex-direction:column;padding:0;gap:8px}.nav__lijst a{display:block}}</style></noscript>
+</head>
+
+<body>
+  <!-- Skiplink: onzichtbaar tot je op Tab drukt. Handig voor wie de site met het toetsenbord bedient. -->
+  <a class="skiplink" href="#inhoud">Direct naar de inhoud</a>
+
+  <!-- ============================================================
+       HEADER
+       Logo, belknop en navigatie. De header blijft bovenaan staan
+       als je naar beneden scrolt.
+       ============================================================ -->
+  <header class="header">
+    <div class="header__binnen binnen">
+
+      <!-- Logo: klik erop en je gaat terug naar boven -->
+      <a class="logo" href="index.html">
+        <span class="logo__naam">Seefi</span>
+        <span class="logo__sub">Restaurant</span>
+      </a>
+
+      <!-- Belknop met telefoonicoon: alleen zichtbaar op de telefoon.
+           aria-label is de tekst die een schermlezer voorleest. -->
+      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click" aria-label="Bel ons: +31 6 24 87 28 56">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </a>
+
+      <nav class="nav" aria-label="Hoofdmenu">
+        <!-- Menuknop: alleen zichtbaar op de telefoon.
+             aria-expanded vertelt of het menu open ("true") of dicht ("false") is.
+             main.js past dit aan, en style.css toont of verbergt het menu op basis daarvan. -->
+        <button class="nav__knop" type="button" aria-expanded="false" aria-controls="nav-lijst">
+          <span class="nav__streepjes" aria-hidden="true"></span>
+          <span class="nav__knop-tekst">Menu</span>
+        </button>
+
+        <ul class="nav__lijst" id="nav-lijst" role="list">
+          <li><a href="index.html" aria-current="page">Welkom</a></li>
+          <li><a href="verhaal.html">Ons verhaal</a></li>
+          <li><a href="gerechten.html">Het buffet</a></li>
+          <li><a href="tijden.html">Bezoek ons</a></li>
+          <li><a class="nav__reserveer knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- TIJDELIJKE MELDING: elke regel verdwijnt vanzelf na de datum in data-promo-end. -->
+  <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-05">
+    <div class="binnen melding__binnen">
+      <p data-promo-end="2027-01-05"><strong>Tijdelijk gesloten.</strong> Vanaf woensdag 6 januari zijn we weer open.</p>
+    </div>
+  </aside>
+
+
+  <main id="inhoud" class="home">
+    <section class="welkom" id="welkom" aria-labelledby="welkom-titel">
+      <div class="welkom__foto foto">
+        <img src="fotos/welkom-tafel.jpg" alt="Het buffet bij Seefi Restaurant, sfeervol gedekt in warm licht" width="1672" height="941" fetchpriority="high">
+        <span class="foto__plek" aria-hidden="true">
+          <span class="foto__plek-label">Foto</span>
+          <span class="foto__plek-bestand">fotos/welkom-tafel.jpg</span>
+        </span>
+      </div>
+      <div class="welkom__inhoud binnen">
+        <div class="welkom__blok">
+        <p class="bovenschrift welkom__label">Afghaans all-you-can-eat buffet in Apeldoorn</p>
+        <h1 class="welkom__titel" id="welkom-titel">Welkom bij <em>Seefi.</em></h1>
+        <p class="welkom__tekst">Schuif gezellig aan. Geniet twee uur onbeperkt van Afghaanse gerechten, van geurige rijst tot mantu en kebab.</p>
+        <div class="knoppen">
+          <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
+          <a class="knop knop--lijn" href="gerechten.html" data-conversion="menu_click">Bekijk buffet &amp; prijzen</a>
+        </div>
+        <a class="welkom__praktisch" href="tijden.html">Woensdag t/m zondag · 17:00–22:00 <span aria-hidden="true">↗</span></a>
+        <a class="welkom__praktisch welkom__dranken" href="gerechten.html#dranken">Dranken betaal je apart · bekijk de drankenkaart <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <!-- ACTIE-AGENDA: verdwijnt vanzelf na 17 januari 2027 (data-promo-end). Klik op een dag = die datum reserveren. -->
+        <aside class="agenda" aria-labelledby="agenda-titel" data-promo-end="2027-01-17">
+          <div class="agenda__kop">
+            <p class="agenda__maand">Actie 6 t/m 17 januari</p>
+            <p class="agenda__teller" data-actie-teller>Vanaf woensdag 6 januari</p>
+          </div>
+          <div class="agenda__aanbod">
+            <p class="agenda__prijs">€ 25</p>
+            <h2 class="agenda__titel" id="agenda-titel">Tien avonden onbeperkt genieten</h2>
+          </div>
+          <p class="agenda__uitleg">Twee uur lang het hele Afghaanse buffet. Kies je avond:</p>
+          <div class="agenda__week" aria-hidden="true"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+          <ol class="agenda__dagen" role="list">
+            <li class="agenda__dag agenda__dag--dicht"><span aria-hidden="true">4</span><span class="sr-only">maandag 4 januari gesloten</span></li>
+            <li class="agenda__dag agenda__dag--dicht"><span aria-hidden="true">5</span><span class="sr-only">dinsdag 5 januari gesloten</span></li>
+            <li class="agenda__dag" style="--n:0"><a href="reserveren.html?datum=2027-01-06" data-datum="2027-01-06" data-conversion="reservation_click" aria-label="Reserveer woensdag 6 januari voor € 25">6</a></li>
+            <li class="agenda__dag" style="--n:1"><a href="reserveren.html?datum=2027-01-07" data-datum="2027-01-07" data-conversion="reservation_click" aria-label="Reserveer donderdag 7 januari voor € 25">7</a></li>
+            <li class="agenda__dag" style="--n:2"><a href="reserveren.html?datum=2027-01-08" data-datum="2027-01-08" data-conversion="reservation_click" aria-label="Reserveer vrijdag 8 januari voor € 25">8</a></li>
+            <li class="agenda__dag" style="--n:3"><a href="reserveren.html?datum=2027-01-09" data-datum="2027-01-09" data-conversion="reservation_click" aria-label="Reserveer zaterdag 9 januari voor € 25">9</a></li>
+            <li class="agenda__dag" style="--n:4"><a href="reserveren.html?datum=2027-01-10" data-datum="2027-01-10" data-conversion="reservation_click" aria-label="Reserveer zondag 10 januari voor € 25">10</a></li>
+            <li class="agenda__dag agenda__dag--dicht"><span aria-hidden="true">11</span><span class="sr-only">maandag 11 januari gesloten</span></li>
+            <li class="agenda__dag agenda__dag--dicht"><span aria-hidden="true">12</span><span class="sr-only">dinsdag 12 januari gesloten</span></li>
+            <li class="agenda__dag" style="--n:5"><a href="reserveren.html?datum=2027-01-13" data-datum="2027-01-13" data-conversion="reservation_click" aria-label="Reserveer woensdag 13 januari voor € 25">13</a></li>
+            <li class="agenda__dag" style="--n:6"><a href="reserveren.html?datum=2027-01-14" data-datum="2027-01-14" data-conversion="reservation_click" aria-label="Reserveer donderdag 14 januari voor € 25">14</a></li>
+            <li class="agenda__dag" style="--n:7"><a href="reserveren.html?datum=2027-01-15" data-datum="2027-01-15" data-conversion="reservation_click" aria-label="Reserveer vrijdag 15 januari voor € 25">15</a></li>
+            <li class="agenda__dag" style="--n:8"><a href="reserveren.html?datum=2027-01-16" data-datum="2027-01-16" data-conversion="reservation_click" aria-label="Reserveer zaterdag 16 januari voor € 25">16</a></li>
+            <li class="agenda__dag" style="--n:9"><a href="reserveren.html?datum=2027-01-17" data-datum="2027-01-17" data-conversion="reservation_click" aria-label="Reserveer zondag 17 januari voor € 25">17</a></li>
+          </ol>
+          <a class="knop knop--goud agenda__knop" href="reserveren.html" data-conversion="reservation_click">Boek je tafel</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ============================================================
+       6. FOOTER
+       Contactgegevens, openingstijden en social media.
+       ============================================================ -->
+  <footer class="footer">
+    <div class="binnen footer__compact">
+      <a class="logo logo--footer" href="index.html">
+        <span class="logo__naam">Seefi</span>
+        <span class="logo__sub">Restaurant</span>
+      </a>
+      <div class="footer__praktisch">
+        <a href="tijden.html">Brinklaan 130 · Apeldoorn</a>
+        <a href="tijden.html">Wo–zo · 17:00–22:00</a>
+      </div>
+      <div class="footer__contact">
+        <a href="tel:+31624872856" data-conversion="phone_click">+31 6 24 87 28 56</a>
+        <a href="mailto:seefi_restaurant@hotmail.nl">E-mail</a>
+        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@seefirestaurant" target="_blank" rel="noopener">TikTok</a>
+      </div>
+      <small class="footer__copyright">© <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 · <a href="privacy.html">Privacy</a></small>
+    </div>
+  </footer>
+</body>
+</html>

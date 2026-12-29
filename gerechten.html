@@ -37,6 +37,8 @@
 
   <!-- Onze eigen opmaak -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- paginas.css: verhaal, buffet, bezoek en reserveren, in dezelfde stijl als de welkomstpagina -->
+  <link rel="stylesheet" href="css/paginas.css">
 
 
   <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
@@ -111,226 +113,156 @@
   </header>
 
   <!-- TIJDELIJKE MELDING: elke regel verdwijnt vanzelf na de datum in data-promo-end. -->
-  <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-17">
+  <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-05">
     <div class="binnen melding__binnen">
       <p data-promo-end="2027-01-05"><strong>Tijdelijk gesloten.</strong> Vanaf woensdag 6 januari zijn we weer open.</p>
-      <p><strong>Actie 6 t/m 17 januari:</strong> 2 uur onbeperkt eten voor € 25</p>
     </div>
   </aside>
 
 
-  <main id="inhoud">
+  <main id="inhoud" class="pagina">
 
-    <section class="gerechten sectie" id="gerechten" aria-labelledby="gerechten-titel">
-      <div class="gerechten__kleed binnen">
-
-        <div class="gerechten__kop verschijn">
-          <div>
-            <p class="bovenschrift">Het buffet</p>
-            <h1 id="gerechten-titel">Het Afghaanse buffet</h1>
-            <p class="gerechten__intro">Ontdek de smaken van Afghanistan. Bij Seefi in Apeldoorn eet je twee uur onbeperkt voor één vaste prijs.</p>
-            <figure class="buffet__foto foto">
-              <img src="fotos/buffet.jpg" alt="Het buffet met verschillende Afghaanse gerechten" width="1086" height="1448" loading="eager">
-              <span class="foto__plek" aria-hidden="true"><span class="foto__plek-bestand">fotos/buffet.jpg</span></span>
-            </figure>
-          </div>
-
-          <div>
-            <!-- PRIJZEN: na 17 januari 2027 de twee <span class="prijzen__feest" data-promo-end="2027-01-17"> en de zin over de feestdagenprijs weghalen. -->
-            <dl class="prijzen">
-              <div>
-                <dt>Volwassene</dt>
-                <dd>€ 33,00 <span class="prijzen__feest" data-promo-end="2027-01-17">6 t/m 17 januari: € 25,00</span></dd>
-              </div>
-              <div>
-                <dt>Kind</dt>
-                <dd>€ 16,50 <span class="prijzen__feest" data-promo-end="2027-01-17">6 t/m 17 januari: € 13,50</span></dd>
-              </div>
-            </dl>
-            <a class="prijzen__dranken" href="#dranken"><span><strong>Dranken betaal je apart</strong> Vanaf € 3,25 per drankje</span><span class="prijzen__dranken-link">Bekijk drankenkaart ↓</span></a>
-            <p class="prijzen__uitleg">Prijzen per persoon · 2 uur onbeperkt eten. <span data-promo-end="2027-01-17">De speciale prijs geldt van 6 t/m 17 januari 2027.</span></p>
-            <p class="gerechten__allergie">Allergie of dieetwens? Vraag ons naar de ingrediënten en vegetarische of halal mogelijkheden.</p>
-            <a class="knop knop--goud menu-reserveer" href="reserveren.html" data-conversion="reservation_click">Reserveer je tafel</a>
-          </div>
+    <section class="opening opening--prijs" aria-labelledby="gerechten-titel">
+      <img class="opening__beeld" src="fotos/home-buffet-1086.webp" alt="Lange rij gouden buffetschalen vol rijst en warme gerechten" width="1086" height="1448" fetchpriority="high">
+      <div class="opening__tekst binnen">
+        <div>
+          <h1 id="gerechten-titel">Het Afghaanse buffet</h1>
+          <p>Twee uur onbeperkt, voor één vaste prijs.</p>
         </div>
-
-        <nav class="menu-inhoud" aria-label="Buffetcategorieën"><a href="#rijst">Rijst</a><a href="#warm">Warm</a><a href="#grill">Grill &amp; oven</a><a href="#bijgerechten">Bijgerechten</a><a href="#dessert">Dessert</a><a href="#dranken">Dranken</a></nav>
-        <div class="gerechten__kolommen">
-
-          <!-- Linkerkolom (op een groot scherm): rijst en warme gerechten -->
-          <div class="gerechten__kolom">
-
-            <div class="categorie verschijn">
-              <h2 id="rijst" class="categorie__titel">Rijst</h2>
-              <ul class="gerechten__lijst" role="list">
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Kabuli Palaw</h3>
-                  <p class="gerecht__uitleg">Geurige Afghaanse rijst met vlees, zoete wortelreepjes en rozijnen. Een klassieker uit de Afghaanse keuken.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Challow</h3>
-                  <p class="gerecht__uitleg">Luchtige witte rijst, korrel voor korrel gekookt. Een fijne combinatie met onze Afghaanse stoofgerechten.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-              </ul>
-            </div>
-
-            <div class="categorie verschijn">
-              <h2 id="warm" class="categorie__titel">Warme gerechten</h2>
-              <ul class="gerechten__lijst" role="list">
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Sabzi</h3>
-                  <p class="gerecht__uitleg">Gestoofde spinazie met ui, knoflook en kruiden. Een hartig gerecht voor naast de rijst.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Borani Banjan</h3>
-                  <p class="gerecht__uitleg">Afghaanse aubergine in tomatensaus, met romige knoflookyoghurt en munt.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Khoresht Ghayma</h3>
-                  <p class="gerecht__uitleg">Een kruidige Afghaanse stoofschotel met gele spliterwten, stukjes vlees en tomatensaus.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Kofta</h3>
-                  <p class="gerecht__uitleg">Gekruide gehaktballetjes in een hartige saus van tomaat en ui.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Mantu</h3>
-                  <p class="gerecht__uitleg">Traditionele Afghaanse gestoomde deegpakketjes met gekruid gehakt en ui, geserveerd met yoghurt en tomatensaus.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Kachalu dash-i</h3>
-                  <p class="gerecht__uitleg">Kruidige aardappelen uit de oven, lekker als warm bijgerecht.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Ghorme Kachalu</h3>
-                  <p class="gerecht__uitleg">Afghaanse aardappelstoof met ui en tomatensaus, heerlijk naast rijst of naan.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Chips</h3>
-                  <p class="gerecht__uitleg">Patat als vertrouwd bijgerecht bij het buffet.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Rechterkolom (op een groot scherm): grill en oven, koud en bijgerechten, dessert -->
-          <div class="gerechten__kolom">
-
-            <div class="categorie verschijn">
-              <h2 id="grill" class="categorie__titel">Van de grill en uit de oven</h2>
-              <ul class="gerechten__lijst" role="list">
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Kabab-e Kubida</h3>
-                  <p class="gerecht__uitleg">Afghaanse spiesen van gekruid gehakt en ui, gegrild en lekker met rijst of naan.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Kabab-e Murgh</h3>
-                  <p class="gerecht__uitleg">Gemarineerde kipstukjes van de grill. Combineer ze met onze rijst en frisse bijgerechten.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Kebab-e Gorjah</h3>
-                  <!-- Vul hier een korte uitleg in van dit gerecht -->
-                  <p class="gerecht__uitleg">Een gerecht uit onze grillselectie. Vraag ons naar de bereiding en ingrediënten.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Morg-e Dashi</h3>
-                  <p class="gerecht__uitleg">Gekruide kip uit de oven, een warm gerecht bij ons Afghaanse buffet.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-              </ul>
-            </div>
-
-            <div class="categorie verschijn">
-              <h2 id="bijgerechten" class="categorie__titel">Koud en bijgerechten</h2>
-              <ul class="gerechten__lijst" role="list">
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Zaitoon</h3>
-                  <p class="gerecht__uitleg">Olijven als hartig bijgerecht om met de rest van het buffet te combineren.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Mast-o-Khiar</h3>
-                  <p class="gerecht__uitleg">Frisse yoghurt met komkommer en munt, een verkoelend Afghaans bijgerecht.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Salatte</h3>
-                  <p class="gerecht__uitleg">Een frisse salade van tomaat, komkommer en ui.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Naan</h3>
-                  <p class="gerecht__uitleg">Afghaans platbrood om te delen, perfect om de saus van een stoofgerecht mee op te scheppen.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-              </ul>
-            </div>
-
-            <div class="categorie verschijn">
-              <h2 id="dessert" class="categorie__titel">Dessert</h2>
-              <ul class="gerechten__lijst" role="list">
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Miwa-e Tazeh</h3>
-                  <p class="gerecht__uitleg">Vers fruit als frisse, lichte afsluiting van je buffet.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-                <li class="gerecht">
-                  <h3 class="gerecht__naam">Firni</h3>
-                  <p class="gerecht__uitleg">Zachte melkpudding met kardemom en rozenwater, een geurig Afghaans dessert.</p>
-                  <!-- [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- DRANKENKAART: pas hier namen en prijzen aan. -->
-        <section class="dranken" aria-labelledby="dranken">
-          <h2 id="dranken" class="categorie__titel">Drankenkaart</h2>
-          <p class="dranken__intro">Dranken betaal je apart van het buffet.</p>
-          <div class="gerechten__kolommen">
-            <div class="gerechten__kolom">
-            <div class="drank">
-              <h3 class="drank__titel">Frisdranken</h3>
-              <dl class="drank__lijst">
-                <div><dt>Alle frisdranken<span class="drank__uitleg">Cola · Cola Zero · Fanta · Sprite · Cassis · Fuze Tea Green Tea · Fuze Tea Sparkling Lemon · Chaudfontaine · Chaudfontaine Sparkling · Bitter Lemon · Tonic · Rivella · Ginger Ale · Appelsap · Sinaasappelsap</span></dt><dd>€ 3,50</dd></div>
+        <!-- PRIJZEN: de actieprijs verdwijnt vanzelf na data-promo-end. -->
+        <div class="prijskaart">
+            <div class="buffetprijs">
+              <p class="buffetprijs__kop" data-promo-end="2027-01-17">
+                <strong>Januariactie</strong>
+                <span>6 t/m 17 januari 2027</span>
+              </p>
+              <dl class="prijzen">
+                <div>
+                  <dt>Volwassene</dt>
+                  <dd>
+                    <span class="buffetprijs__vast" aria-label="Normaal 33 euro">€ 33,00</span>
+                    <span class="buffetprijs__actie" data-promo-end="2027-01-17">€ 25,00</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Kind</dt>
+                  <dd>
+                    <span class="buffetprijs__vast" aria-label="Normaal 16 euro 50">€ 16,50</span>
+                    <span class="buffetprijs__actie" data-promo-end="2027-01-17">€ 13,50</span>
+                  </dd>
+                </div>
               </dl>
             </div>
-            <div class="drank">
-              <h3 class="drank__titel">Afghaanse drankjes</h3>
-              <dl class="drank__lijst">
+          <p>Per persoon. <strong>Dranken betaal je apart</strong>, vanaf € 3,25. <a href="#dranken">Drankenkaart</a></p>
+          <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wegwijzer" aria-label="Buffetcategorieën"><div class="binnen"><a href="#rijst">Rijst</a><a href="#warm">Warm</a><a href="#grill">Grill</a><a href="#bijgerechten">Bijgerechten</a><a href="#dessert">Dessert</a><a href="#dranken">Dranken</a></div></nav>
+
+    <!-- GERECHTEN: houd de uitleg kort, een paar woorden per gerecht is genoeg.
+         [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
+    <div class="gangen">
+      <section class="gang" id="rijst" aria-labelledby="rijst-titel">
+        <img class="gang__beeld" src="fotos/home-kabuli.webp" alt="Kabuli Palaw met wortelreepjes en rozijnen" width="840" height="930" loading="lazy">
+        <div class="gang__tekst">
+          <h2 id="rijst-titel">Rijst</h2>
+          <ul class="gang__lijst" role="list">
+            <li><h3>Kabuli Palaw</h3><p>Rijst met vlees, zoete wortel en rozijnen</p></li>
+            <li><h3>Challow</h3><p>Luchtige witte rijst</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="gang" id="warm" aria-labelledby="warm-titel">
+        <img class="gang__beeld" src="fotos/home-borani.webp" alt="Aubergine in tomatensaus met kip en rijst" width="800" height="731" loading="lazy">
+        <div class="gang__tekst">
+          <h2 id="warm-titel">Warme gerechten</h2>
+          <ul class="gang__lijst" role="list">
+            <li><h3>Mantu</h3><p>Gestoomde deegpakketjes met gehakt, yoghurt en tomatensaus</p></li>
+            <li><h3>Borani Banjan</h3><p>Aubergine in tomatensaus met knoflookyoghurt</p></li>
+            <li><h3>Khoresht Ghayma</h3><p>Stoofschotel met vlees en gele spliterwten</p></li>
+            <li><h3>Kofta</h3><p>Gehaktballetjes in tomatensaus</p></li>
+            <li><h3>Sabzi</h3><p>Gestoofde spinazie met ui en knoflook</p></li>
+            <li><h3>Ghorme Kachalu</h3><p>Aardappelstoof met ui en tomaat</p></li>
+            <li><h3>Kachalu dash-i</h3><p>Kruidige aardappelen uit de oven</p></li>
+            <li><h3>Chips</h3><p>Patat</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="gang" id="grill" aria-labelledby="grill-titel">
+        <img class="gang__beeld" src="fotos/home-bord.webp" alt="Bord met gegrilde kip, rijst, olijven en yoghurt" width="1100" height="735" loading="lazy">
+        <div class="gang__tekst">
+          <h2 id="grill-titel">Grill en oven</h2>
+          <ul class="gang__lijst" role="list">
+            <li><h3>Kabab-e Kubida</h3><p>Spiesen van gekruid gehakt en ui</p></li>
+            <li><h3>Kabab-e Murgh</h3><p>Gemarineerde kip van de grill</p></li>
+            <li><h3>Kebab-e Gorjah</h3><p>Van de grill, vraag ons naar de ingrediënten</p></li>
+            <li><h3>Morg-e Dashi</h3><p>Gekruide kip uit de oven</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="gang" id="bijgerechten" aria-labelledby="bijgerechten-titel">
+        <img class="gang__beeld" src="fotos/home-bijgerecht.webp" alt="Gouden kommen met frisse bijgerechten" width="700" height="478" loading="lazy">
+        <div class="gang__tekst">
+          <h2 id="bijgerechten-titel">Koud en bijgerechten</h2>
+          <ul class="gang__lijst" role="list">
+            <li><h3>Mast-o-Khiar</h3><p>Yoghurt met komkommer en munt</p></li>
+            <li><h3>Salatte</h3><p>Tomaat, komkommer en ui</p></li>
+            <li><h3>Zaitoon</h3><p>Olijven</p></li>
+            <li><h3>Naan</h3><p>Afghaans platbrood</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="gang" id="dessert" aria-labelledby="dessert-titel">
+        <img class="gang__beeld" src="fotos/home-orchidee.webp" alt="Orchideeën naast een gouden opschepblad" width="960" height="569" loading="lazy">
+        <div class="gang__tekst">
+          <h2 id="dessert-titel">Dessert</h2>
+          <ul class="gang__lijst" role="list">
+            <li><h3>Firni</h3><p>Melkpudding met kardemom en rozenwater</p></li>
+            <li><h3>Miwa-e Tazeh</h3><p>Vers fruit</p></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <p class="allergie binnen"><strong>Allergie of dieetwens?</strong> Meld het bij onze medewerkers. Zij vertellen je welke allergenen in onze gerechten en dranken zitten en wat er vegetarisch of halal is.</p>
+
+    <!-- DRANKENKAART: pas hier namen en prijzen aan. Verandert de laagste of hoogste prijs
+         van een groep, pas dan ook de prijs in de <summary> erboven aan. -->
+    <section class="dranken-deel" id="dranken" aria-labelledby="dranken-titel">
+      <div class="dranken-deel__binnen binnen">
+        <div class="dranken-deel__kop">
+          <h2 id="dranken-titel">Iets erbij drinken?</h2>
+          <p>Dranken betaal je apart van het buffet. Tik op een groep voor de hele kaart.</p>
+          <img src="fotos/home-munt.webp" alt="Glas met munt en ijs" width="420" height="928" loading="lazy">
+        </div>
+        <div class="kaarten">
+          <details class="kaart">
+            <summary><span class="kaart__naam">Frisdranken</span><span class="kaart__prijs">€ 3,50</span></summary>
+            <dl class="drank__lijst">
+                <div><dt>Alle frisdranken<span class="drank__uitleg">Cola · Cola Zero · Fanta · Sprite · Cassis · Fuze Tea Green Tea · Fuze Tea Sparkling Lemon · Chaudfontaine · Chaudfontaine Sparkling · Bitter Lemon · Tonic · Rivella · Ginger Ale · Appelsap · Sinaasappelsap</span></dt><dd>€ 3,50</dd></div>
+              </dl>
+          </details>
+          <details class="kaart">
+            <summary><span class="kaart__naam">Afghaanse drankjes</span><span class="kaart__prijs">€ 3,50 tot € 4,00</span></summary>
+            <dl class="drank__lijst">
                 <div><dt>Doogh<span class="drank__uitleg">Traditioneel Afghaans yoghurtdrankje met munt.</span></dt><dd>€ 3,50</dd></div>
                 <div><dt>Doogh ba Khiyar<span class="drank__uitleg">Traditioneel Afghaans yoghurtdrankje met komkommer en munt.</span></dt><dd>€ 4,00</dd></div>
               </dl>
-            </div>
-            <div class="drank">
-              <h3 class="drank__titel">Mocktails</h3>
-              <dl class="drank__lijst">
+          </details>
+          <details class="kaart">
+            <summary><span class="kaart__naam">Mocktails</span><span class="kaart__prijs">€ 7,00 tot € 8,00</span></summary>
+            <dl class="drank__lijst">
                 <div><dt>Mint to Be<span class="drank__uitleg">Mojito</span></dt><dd>€ 7,00</dd></div>
                 <div><dt>Aqua Kiss<span class="drank__uitleg">Blue Curaçao</span></dt><dd>€ 7,50</dd></div>
                 <div><dt>Berrylicious<span class="drank__uitleg">Aardbei</span></dt><dd>€ 7,50</dd></div>
                 <div><dt>Watermelon Rush<span class="drank__uitleg">Watermeloen</span></dt><dd>€ 8,00</dd></div>
                 <div><dt>Passion Fever<span class="drank__uitleg">Passievrucht</span></dt><dd>€ 8,00</dd></div>
               </dl>
-            </div>
-            </div>
-            <div class="gerechten__kolom">
-            <div class="drank">
-              <h3 class="drank__titel">Warme dranken</h3>
-              <dl class="drank__lijst">
+          </details>
+          <details class="kaart">
+            <summary><span class="kaart__naam">Warme dranken</span><span class="kaart__prijs">€ 3,25 tot € 5,00</span></summary>
+            <dl class="drank__lijst">
                 <div><dt>Zwarte thee</dt><dd>€ 3,50</dd></div>
                 <div><dt>Muntthee</dt><dd>€ 4,00</dd></div>
                 <div><dt>Saffraanthee</dt><dd>€ 5,00</dd></div>
@@ -339,24 +271,20 @@
                 <div><dt>Espresso</dt><dd>€ 3,25</dd></div>
                 <div><dt>Latte</dt><dd>€ 3,75</dd></div>
               </dl>
-            </div>
-            <div class="drank">
-              <h3 class="drank__titel">Matcha</h3>
-              <dl class="drank__lijst">
+          </details>
+          <details class="kaart">
+            <summary><span class="kaart__naam">Matcha</span><span class="kaart__prijs">€ 5,50 tot € 6,50</span></summary>
+            <dl class="drank__lijst">
                 <div><dt>Matcha latte</dt><dd>€ 5,50</dd></div>
                 <div><dt>Matcha aardbei</dt><dd>€ 6,50</dd></div>
                 <div><dt>Matcha mango</dt><dd>€ 6,50</dd></div>
                 <div><dt>Matcha vanille</dt><dd>€ 6,50</dd></div>
               </dl>
               <p class="drank__noot">Melkkeuze: halfvolle melk, kokosmelk, amandelmelk of havermelk.</p>
-            </div>
-            </div>
-          </div>
-          <p class="drank__noot">Voedselallergie of -intolerantie? Meld het bij onze medewerkers. Zij vertellen je graag welke allergenen in onze gerechten en dranken zitten.</p>
-        </section>
+          </details>
+        </div>
       </div>
     </section>
-    <div class="slot-actie binnen"><p>Zin om samen te genieten?</p><a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a></div>
   </main>
 
 

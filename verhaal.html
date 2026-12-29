@@ -37,6 +37,8 @@
 
   <!-- Onze eigen opmaak -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- paginas.css: verhaal, buffet, bezoek en reserveren, in dezelfde stijl als de welkomstpagina -->
+  <link rel="stylesheet" href="css/paginas.css">
 
 
   <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
@@ -114,34 +116,67 @@
   <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-17">
     <div class="binnen melding__binnen">
       <p data-promo-end="2027-01-05"><strong>Tijdelijk gesloten.</strong> Vanaf woensdag 6 januari zijn we weer open.</p>
-      <p><strong>Actie 6 t/m 17 januari:</strong> 2 uur onbeperkt eten voor € 25</p>
+      <p><strong>Actie 6 t/m 17 januari:</strong> 2 uur onbeperkt eten voor €&nbsp;25</p>
     </div>
   </aside>
 
 
-  <main id="inhoud">
+  <main id="inhoud" class="pagina">
 
-    <section class="verhaal sectie" id="verhaal" aria-labelledby="verhaal-titel">
-      <div class="verhaal__binnen binnen">
-        <div class="verhaal__tekst verschijn">
-          <p class="bovenschrift">Over ons</p>
-          <h1 id="verhaal-titel">Samen genieten, op z’n Afghaans</h1>
-          <p class="verhaal__lead">In de Afghaanse keuken draait het om gastvrijheid en samen eten. Er staan verschillende gerechten op tafel en iedereen is welkom om mee te genieten.</p>
-          <p>Bij Seefi Restaurant in Apeldoorn proef je die traditie aan ons all-you-can-eat buffet. Ontdek Kabuli Palaw, mantu, kebab en bijgerechten, en schep zo vaak op als je wilt.</p>
-          <a class="knop knop--goud vervolg-actie" href="gerechten.html" data-conversion="menu_click">Ontdek het buffet</a>
+    <section class="opening" aria-labelledby="verhaal-titel">
+      <picture class="opening__beeld">
+        <source type="image/webp" srcset="fotos/home-tafel-900.webp 900w, fotos/home-tafel-1448.webp 1448w" sizes="100vw">
+        <img src="fotos/verhaal-samen-eten.jpg" alt="Een rijk gedekte tafel met verschillende Afghaanse gerechten" width="1448" height="1086" fetchpriority="high">
+      </picture>
+      <div class="opening__tekst binnen">
+        <h1 id="verhaal-titel">Samen genieten, op z’n Afghaans</h1>
+      </div>
+    </section>
+
+    <section class="belofte binnen" aria-label="Waar het om draait">
+      <p class="belofte__groot">In de Afghaanse keuken draait het om gastvrijheid en samen eten.</p>
+      <p class="belofte__klein">Er staan verschillende gerechten op tafel en iedereen is welkom om mee te genieten. Die traditie proef je bij ons, aan het buffet in Apeldoorn.</p>
+    </section>
+
+    <!-- [INVULLEN: jullie eigen verhaal] Wie begon Seefi, wanneer en waarom?
+         Haal de pijltjes om dit blok weg en vul de tekst in.
+    <section class="belofte binnen">
+      <h2 class="belofte__groot">Hoe Seefi begon</h2>
+      <p class="belofte__klein">...</p>
+    </section>
+    -->
+
+    <section class="avond" aria-labelledby="avond-titel">
+      <div class="binnen">
+        <h2 id="avond-titel">Zo gaat een avond bij ons</h2>
+        <ol class="avond__lijst" role="list">
+          <li class="avond__deel avond__deel--staand">
+            <img src="fotos/home-lampen.webp" alt="Houten tafels met kaarsjes onder gevlochten lampen" width="520" height="944" loading="lazy">
+            <h3>Je komt binnen</h3>
+            <p>Langs de pauw bij de voordeur, naar een tafel met kaarslicht.</p>
+          </li>
+          <li class="avond__deel avond__deel--laag">
+            <img src="fotos/home-kabuli.webp" alt="Kabuli Palaw met wortelreepjes en rozijnen in een gouden buffetschaal" width="840" height="930" loading="lazy">
+            <h3>Je schept op</h3>
+            <p>Begin met Kabuli Palaw, een klassieker uit de Afghaanse keuken. Daarna mantu, kebab, of allebei.</p>
+          </li>
+          <li class="avond__deel">
+            <img src="fotos/home-brood.webp" alt="Bord met stukken naan" width="760" height="470" loading="lazy">
+            <h3>Je deelt</h3>
+            <p>Breek een naan, schep de saus ermee op en geef door. Je hebt twee uur de tijd.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="uitnodiging" aria-labelledby="uitnodiging-titel">
+      <img class="uitnodiging__beeld" src="fotos/home-binnen-1672.webp" alt="Het buffet bij Seefi Restaurant met bloesem en gouden schalen" width="1672" height="941" loading="lazy">
+      <div class="uitnodiging__tekst binnen">
+        <h2 id="uitnodiging-titel">Schuif bij ons aan</h2>
+        <div class="knoppen">
+          <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
+          <a class="knop knop--lijn" href="gerechten.html" data-conversion="menu_click">Bekijk het buffet</a>
         </div>
-
-        <!-- Decoratieve tapijtrand naast de foto -->
-        <span class="verhaal__band" aria-hidden="true"></span>
-
-        <figure class="verhaal__foto foto verschijn">
-          <img src="fotos/verhaal-samen-eten.jpg" alt="Een rijk gedekte tafel met verschillende Afghaanse gerechten" width="1448" height="1086" loading="lazy">
-          <span class="foto__plek" aria-hidden="true">
-            <span class="foto__plek-label">Foto</span>
-            <span class="foto__plek-tekst">Gasten die samen eten en elkaar een schaal of een naan doorgeven. Staand formaat.</span>
-            <span class="foto__plek-bestand">fotos/verhaal-samen-eten.jpg</span>
-          </span>
-        </figure>
       </div>
     </section>
   </main>

@@ -12,6 +12,15 @@
   // Begin bij de eerste week met een open dag, ook tijdens een langere sluiting.
   const firstWeek=()=>{for(let i=0;i<=R.DAYS;i++)if(R.dateStatus(R.add(today,i),R.now(),R.CLOSED_DATES)==='open')return Math.floor(i/7);return 0;};
   let today=R.now().date, week=0, selectedDate='', selectedTime='', result=[], mode='loading', liveSeen=false, loadId=0, inFlight=false, requestId=null, uncertain=false;
+  // Knoppen 1 t/m 8 en 9+ in plaats van een keuzelijst. De keuzelijst blijft erachter de waarde bewaren.
+  const chips=el('div',null,'personen-knoppen');chips.setAttribute('role','group');chips.setAttribute('aria-label','Aantal personen');
+  for(const o of people.options){
+    const b=el('button',o.value==='large'?'9+':o.value);b.type='button';b.dataset.value=o.value;b.setAttribute('aria-label',o.textContent);
+    b.addEventListener('click',()=>{if(people.value===o.value)return;people.value=o.value;people.dispatchEvent(new Event('change'));});
+    chips.append(b);
+  }
+  people.hidden=true;people.after(chips);
+  const renderChips=()=>chips.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.value===people.value));b.disabled=inFlight||uncertain;});
   const count=()=>Number(people.value);
   const getStart=()=>R.add(today,week*7);
   function setMessage(s, bad=false){message.textContent=s;message.dataset.error=String(bad);}
@@ -41,7 +50,8 @@
       const labels={open:'Laden',available:'Vrij',request:'Open',full:'Vol',closed:'Dicht',past:'Voorbij',far:'Buiten periode',unknown:'Onbekend'};
       const b=el('button',null,'reserveer-dag');b.type='button';
       b.append(el('span',R.dayLabel(date,{weekday:'short'}).replace('.','')),el('strong',String(R.parse(date).getUTCDate())));
-      const statusText=el('span',labels[status]||'—'); statusText.dataset.status=status;b.append(statusText);
+      // Alleen tonen als er iets te melden is; een vrije dag spreekt voor zich.
+      if(!['available','request','open'].includes(status)){const statusText=el('span',labels[status]||'—');statusText.dataset.status=status;b.append(statusText);}
       b.setAttribute('aria-label',R.dayLabel(date)+', '+(labels[status]||'Niet beschikbaar'));b.setAttribute('aria-pressed',String(selectedDate===date));
       b.disabled=inFlight||uncertain||!['available','request'].includes(status);b.dataset.date=date;
       b.addEventListener('click',()=>{selectedDate=date;selectedTime='';requestId=null;uncertain=false;setError('');render();dateBox.querySelector('[data-date="'+date+'"]')?.focus();});dateBox.append(b);
@@ -52,20 +62,20 @@
     const day=result.find(x=>x.date===selectedDate);
     if(!day)return;
     for(const slot of day.slots){
-      const label={available:'Beschikbaar',request:'Aanvragen',full:'Volgeboekt',past:'Verstreken',closed:'Gesloten',far:'Niet mogelijk',invalid:'Niet mogelijk',unknown:'Onbekend'}[slot.status]||'Niet mogelijk';
-      const b=el('button',null,'reserveer-slot');b.type='button'; b.append(el('strong',slot.time));const s=el('span',label);s.dataset.status=slot.status;b.append(s);
+      const label={available:'Beschikbaar',request:'Aan te vragen',full:'Volgeboekt',past:'Verstreken',closed:'Gesloten',far:'Niet mogelijk',invalid:'Niet mogelijk',unknown:'Onbekend'}[slot.status]||'Niet mogelijk';
+      const b=el('button',null,'reserveer-slot');b.type='button'; b.append(el('strong',slot.time));if(!['available','request'].includes(slot.status)){const s=el('span',label);s.dataset.status=slot.status;b.append(s);}
       b.setAttribute('aria-label',slot.time+', '+label);b.setAttribute('aria-pressed',String(slot.time===selectedTime));b.disabled=inFlight||uncertain||!['available','request'].includes(slot.status);
       b.addEventListener('click',()=>{selectedTime=slot.time;requestId=null;uncertain=false;setError('');render();focusDetails();});timeBox.append(b);
     }
   }
   function render(){
-    renderWeek();renderTimes();
+    renderChips();renderWeek();renderTimes();
     const has=!!selectedDate&&!!selectedTime;
     details.hidden=!has;submit.disabled=!has||inFlight||!['live','static'].includes(mode);
     if(has){
       $('reserveer-overzicht').textContent=count()+(count()===1?' persoon':' personen')+' · '+R.dayLabel(selectedDate,{day:'numeric',month:'long'})+' · '+selectedTime+' uur';
-      submit.textContent=inFlight?'Even geduld…':uncertain?'Controleer mijn reservering':mode==='live'?'Bevestig reservering':'Open e-mail met aanvraag';
-      $('reserveer-voorwaarden').textContent=mode==='live'?'Je tafel wordt direct geboekt. Je krijgt hier een reserveringsnummer.':'Je aanvraag is pas verstuurd nadat je zelf de e-mail verzendt. Wacht op bevestiging.';
+      submit.textContent=inFlight?'Even geduld…':uncertain?'Controleer mijn reservering':mode==='live'?'Bevestig reservering':'Mail mijn aanvraag';
+      $('reserveer-voorwaarden').textContent=mode==='live'?'Je tafel wordt direct geboekt. Je krijgt hier een reserveringsnummer.':'Je mailprogramma opent met een kant-en-klaar bericht. Druk daar op verzenden. Je tafel staat vast zodra wij je aanvraag bevestigen.';
     }
     people.disabled=inFlight||uncertain;
     ['naam','telefoon','opmerking'].forEach(id=>$(id).disabled=inFlight||uncertain);
@@ -73,12 +83,12 @@
   }
   async function refresh(){
     const id=++loadId;
-    if(people.value==='large'){groups.hidden=false;controls.hidden=true;return;}
+    if(people.value==='large'){renderChips();groups.hidden=false;controls.hidden=true;return;}
     groups.hidden=true;controls.hidden=false; result=[];mode='loading';setError('');setMessage('Beschikbaarheid wordt gecontroleerd…');render();
     const start=getStart();
     // Geen eigen server (zoals op GitHub Pages): meteen de e-mailaanvraag, zonder te wachten.
     if(!R.LIVE_SERVER){
-      mode='static';result=localDays();setMessage('Kies een datum en tijd. Je stuurt een aanvraag per e-mail; wij bevestigen of er plek is.');
+      mode='static';result=localDays();setMessage('Je hebt daarna twee uur de tijd om te eten.');
       const ok=d=>d.status==='request';
       if(!result.some(d=>d.date===selectedDate&&ok(d))){selectedDate=result.find(ok)?.date||'';selectedTime='';}
       if(!selectedDate)setMessage('Geen open dagen in deze week. Kies een andere week of bel ons.',true);
@@ -119,7 +129,7 @@
     const date=R.dayLabel(payload.date),subject='Reserveringsaanvraag: '+payload.people+' personen op '+date+' om '+payload.time;
     const body=['Hallo Seefi Restaurant,','','Ik wil graag een tafel reserveren.','Naam: '+payload.name,'Datum: '+date,'Tijd: '+payload.time,'Aantal personen: '+payload.people,'Telefoon: '+(payload.phone||'-'),'Opmerking: '+(payload.note||'-')].join('\r\n');
     const href='mailto:seefi_restaurant@hotmail.nl?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    showDone('Verstuur je reserveringsaanvraag','Verstuur de e-mail zelf en wacht op onze bevestiging. Je tafel is nog niet gereserveerd.');
+    showDone('Nog één stap: verzend de mail','Je bericht staat klaar in je mailprogramma. Je tafel is nog niet gereserveerd: dat is hij zodra wij je aanvraag bevestigen. Opende er niets? Kopieer het bericht hieronder of bel ons.');
     const area=el('textarea',null,'formulier__kopie');area.readOnly=true;area.rows=9;area.value='Aan: seefi_restaurant@hotmail.nl\nOnderwerp: '+subject+'\n\n'+body;area.setAttribute('aria-label','Je reserveringsaanvraag');
     const actions=el('div',null,'knoppen'), copy=el('button','Kopieer bericht','knop knop--lijn'), mail=el('a','Open e-mail opnieuw','knop knop--lijn');copy.type='button';mail.href=href;
     copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(area.value);copy.textContent='Gekopieerd';}catch{area.select();copy.textContent='Tekst geselecteerd';}});

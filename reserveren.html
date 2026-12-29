@@ -37,6 +37,8 @@
 
   <!-- Onze eigen opmaak -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- paginas.css: verhaal, buffet, bezoek en reserveren, in dezelfde stijl als de welkomstpagina -->
+  <link rel="stylesheet" href="css/paginas.css">
 
 
   <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
@@ -115,35 +117,30 @@
   <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-17">
     <div class="binnen melding__binnen">
       <p data-promo-end="2027-01-05"><strong>Tijdelijk gesloten.</strong> Vanaf woensdag 6 januari zijn we weer open.</p>
-      <p><strong>Actie 6 t/m 17 januari:</strong> 2 uur onbeperkt eten voor € 25</p>
+      <p><strong>Actie 6 t/m 17 januari:</strong> 2 uur onbeperkt eten voor €&nbsp;25</p>
     </div>
   </aside>
 
 
-  <main id="inhoud">
+  <main id="inhoud" class="pagina">
 
-    <section class="reserveren sectie" id="reserveren" aria-labelledby="reserveren-titel">
-      <div class="reserveren__binnen binnen">
-
-        <div class="reserveren__intro verschijn">
-          <p class="bovenschrift">Reserveren</p>
-          <h1 id="reserveren-titel">Reserveer een tafel</h1>
-          <p>Schuif aan voor ons Afghaanse all you can eat buffet in Apeldoorn. Kies met hoeveel personen je komt, een datum en een aankomsttijd.</p>
-          <p class="reserveren__dranken"><strong>Dranken betaal je apart.</strong> <a href="gerechten.html#dranken">Bekijk de drankenkaart</a></p>
-
-          <a class="reserveren__telefoon" href="tel:+31624872856" data-conversion="phone_click">
-            <span class="reserveren__telefoon-label">Bel ons</span>
-            +31 6 24 87 28 56
-          </a>
-          <p class="reserveren__mail">Woensdag t/m zondag · 17:00–22:00<br>Brinklaan 130, Apeldoorn</p>
-          <figure class="reserveer-foto"><img src="fotos/welkom-tafel.jpg" alt="Een uitnodigend gedekte tafel bij Seefi Restaurant" width="640" height="400" loading="lazy"></figure>
+    <section class="tafel" aria-labelledby="reserveren-titel">
+      <div class="tafel__welkom">
+        <img class="tafel__beeld" src="fotos/home-lampen.webp" alt="Houten tafels met kaarsjes onder gevlochten lampen bij Seefi" width="520" height="944" fetchpriority="high">
+        <div class="tafel__tekst">
+          <h1 id="reserveren-titel">Fijn dat je komt eten</h1>
+          <p>Kies een moment, dan kijken wij of er plek is.</p>
+          <p class="tafel__bel">Liever even bellen? <a href="tel:+31624872856" data-conversion="phone_click">+31 6 24 87 28 56</a></p>
         </div>
+      </div>
 
-        <div class="formulier reserveer-kaart">
+      <div class="tafel__formulier">
+        <div class="tafel__vak">
           <noscript><p>Schakel JavaScript in om een datum en tijd te kiezen. Of bel <a href="tel:+31624872856">+31 6 24 87 28 56</a>.</p></noscript>
           <form id="reserveer-formulier" hidden novalidate>
             <fieldset class="reserveer-stap">
-              <legend>Met hoeveel personen kom je?</legend>
+              <legend>Met hoeveel kom je?</legend>
+              <!-- reservation.js maakt van deze keuzelijst knoppen -->
               <div class="reserveer-personen">
                 <label class="sr-only" for="personen">Aantal personen</label>
                 <select id="personen" name="personen">
@@ -159,24 +156,24 @@
 
             <div id="reserveer-keuze">
               <fieldset class="reserveer-stap">
-                <legend>Kies een datum</legend>
+                <legend>Welke avond?</legend>
                 <div class="reserveer-week">
                   <button type="button" class="week-knop" id="vorige-week" aria-label="Vorige week">‹</button>
                   <strong id="week-label" aria-live="polite"></strong>
                   <button type="button" class="week-knop" id="volgende-week" aria-label="Volgende week">›</button>
                 </div>
                 <div id="datum-keuze" class="reserveer-dagen" role="group" aria-label="Dagen"></div>
-                <p class="veld__hulp" id="datum-hulp">Tot 30 dagen vooruit · maandag en dinsdag gesloten<span data-promo-end="2027-01-05"> · gesloten t/m 5 januari</span></p>
+                <p class="veld__hulp" id="datum-hulp">Maandag en dinsdag zijn we gesloten. Je kunt tot 30 dagen vooruit kiezen.</p>
               </fieldset>
               <fieldset class="reserveer-stap">
-                <legend>Kies een aankomsttijd</legend>
+                <legend>Hoe laat schuif je aan?</legend>
                 <p class="reserveer-datum" id="gekozen-datum"></p>
                 <div id="tijd-keuze" class="reserveer-tijden" role="group" aria-label="Aankomsttijden"></div>
                 <p id="beschikbaarheid" class="reserveer-bericht" role="status" aria-live="polite">Momenten worden geladen…</p>
                 <button class="knop knop--lijn" type="button" id="herlaad-beschikbaarheid" hidden>Opnieuw controleren</button>
               </fieldset>
               <fieldset class="reserveer-stap reserveer-gegevens" id="reserveer-gegevens" hidden>
-                <legend>Je gegevens</legend>
+                <legend>Op welke naam?</legend>
                 <div class="veld">
                   <label for="naam">Naam</label>
                   <input id="naam" name="naam" type="text" autocomplete="name" maxlength="100" required>
@@ -198,6 +195,7 @@
             </div>
           </form>
           <div class="formulier__klaar" id="formulier-klaar" tabindex="-1" hidden></div>
+          <p class="tafel__dranken">Dranken betaal je apart van het buffet. <a href="gerechten.html#dranken">Bekijk de drankenkaart</a></p>
         </div>
       </div>
     </section>

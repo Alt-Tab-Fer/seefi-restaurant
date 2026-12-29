@@ -37,6 +37,8 @@
 
   <!-- Onze eigen opmaak -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- paginas.css: verhaal, buffet, bezoek en reserveren, in dezelfde stijl als de welkomstpagina -->
+  <link rel="stylesheet" href="css/paginas.css">
 
 
   <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
@@ -114,27 +116,45 @@
   <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-17">
     <div class="binnen melding__binnen">
       <p data-promo-end="2027-01-05"><strong>Tijdelijk gesloten.</strong> Vanaf woensdag 6 januari zijn we weer open.</p>
-      <p><strong>Actie 6 t/m 17 januari:</strong> 2 uur onbeperkt eten voor € 25</p>
+      <p><strong>Actie 6 t/m 17 januari:</strong> 2 uur onbeperkt eten voor €&nbsp;25</p>
     </div>
   </aside>
 
 
-  <main id="inhoud">
+  <main id="inhoud" class="pagina">
 
-    <section class="tijden sectie" id="tijden" aria-labelledby="tijden-titel">
-      <div class="tijden__binnen binnen">
+    <section class="opening opening--gevel" aria-labelledby="tijden-titel">
+      <picture class="opening__beeld">
+        <source type="image/webp" srcset="fotos/home-gevel-900.webp 900w, fotos/home-gevel-1600.webp 1600w" sizes="100vw">
+        <img src="fotos/gevel.jpg" alt="De verlichte gevel van Seefi Restaurant aan de Brinklaan in Apeldoorn" width="900" height="1600" fetchpriority="high">
+      </picture>
+      <div class="opening__tekst binnen">
+        <h1 id="tijden-titel">Kom langs aan de Brinklaan</h1>
+        <p class="status" data-status>
+          <span class="status__stip" aria-hidden="true"></span>
+          <span class="status__tekst">Woensdag t/m zondag open van 17:00 tot 22:00</span>
+        </p>
+      </div>
+    </section>
 
-        <div class="tijden__blok verschijn">
-          <p class="bovenschrift">Tijden en adres</p>
-          <h1 id="tijden-titel">Bezoek Seefi in Apeldoorn</h1>
+    <section class="bezoek binnen" aria-label="Adres en openingstijden">
+      <div class="bezoek__adres">
+        <h2>Hier vind je ons</h2>
+        <address>Brinklaan 130<br>7311 JE Apeldoorn</address>
+        <div class="knoppen">
+          <!-- target="_blank" opent Google Maps in een nieuw tabblad -->
+          <a class="knop knop--goud" href="https://www.google.com/maps/dir/?api=1&amp;destination=Seefi+Restaurant,+Brinklaan+130,+7311+JE+Apeldoorn" data-conversion="directions_click" target="_blank" rel="noopener">Plan je route<span class="sr-only"> in Google Maps (opent in een nieuw tabblad)</span></a>
+          <a class="knop knop--lijn" href="tel:+31624872856" data-conversion="phone_click">Bel +31 6 24 87 28 56</a>
+        </div>
+        <figure class="bezoek__pauw">
+          <img src="fotos/home-pauw.webp" alt="Zilveren pauw op een zuil achter het raam" width="390" height="1614" loading="lazy">
+          <figcaption>Zie je de pauw achter het raam? Dan ben je er.</figcaption>
+        </figure>
+      </div>
 
-          <p class="status status--groot" data-status>
-            <span class="status__stip" aria-hidden="true"></span>
-            <span class="status__tekst">Woensdag t/m zondag open van 17:00 tot 22:00</span>
-          </p>
-
-          <p class="tijden__tijdelijk" data-promo-end="2027-01-05">Gesloten t/m dinsdag 5 januari 2027. Vanaf woensdag 6 januari gelden deze tijden:</p>
-
+      <div class="bezoek__tijden">
+        <h2>Openingstijden</h2>
+        <p class="bezoek__tijdelijk" data-promo-end="2027-01-05">We zijn gesloten t/m dinsdag 5 januari 2027. Vanaf woensdag 6 januari gelden deze tijden.</p>
           <!-- data-dag is het nummer van de dag zoals JavaScript telt: 0 = zondag, 1 = maandag, enzovoort -->
           <table class="tijden__tabel">
             <caption class="sr-only">Openingstijden per dag</caption>
@@ -148,31 +168,23 @@
               <tr data-dag="0"><th scope="row">Zondag</th><td>17:00 – 22:00</td></tr>
             </tbody>
           </table>
+        <h2 class="bezoek__weten">Goed om te weten</h2>
+        <dl class="weetjes">
+          <div><dt>Laatste aankomst</dt><dd>20:00 uur, dan heb je nog twee uur om te eten.</dd></div>
+          <div><dt>Met 9 of meer</dt><dd>Bel ons even, dan bekijken we samen wat kan.</dd></div>
+          <div><dt>Allergie of dieetwens</dt><dd>Vraag het onze medewerkers. Zij weten wat er in de gerechten zit.</dd></div>
+        </dl>
+      </div>
+    </section>
 
-          <address class="adres">
-            <span class="adres__naam">Seefi Restaurant</span>
-            Brinklaan 130<br>
-            7311 JE Apeldoorn
-          </address>
-
-          <a class="knop knop--goud vervolg-actie" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
-
-          <!-- target="_blank" opent Google Maps in een nieuw tabblad -->
-          <a class="knop knop--lijn" href="https://www.google.com/maps/search/?api=1&amp;query=Brinklaan+130+Apeldoorn" data-conversion="directions_click" target="_blank" rel="noopener">
-            Route in Google Maps
-            <svg class="knop__icoon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="sr-only">(opent in een nieuw tabblad)</span>
-          </a>
+    <section class="uitnodiging" aria-labelledby="uitnodiging-titel">
+      <img class="uitnodiging__beeld" src="fotos/home-binnen-1672.webp" alt="Het buffet bij Seefi Restaurant met bloesem en gouden schalen" width="1672" height="941" loading="lazy">
+      <div class="uitnodiging__tekst binnen">
+        <h2 id="uitnodiging-titel">Het buffet staat klaar</h2>
+        <div class="knoppen">
+          <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
+          <a class="knop knop--lijn" href="gerechten.html" data-conversion="menu_click">Buffet en prijzen</a>
         </div>
-
-        <figure class="tijden__foto foto verschijn">
-          <img src="fotos/gevel.jpg" alt="De voorkant van Seefi Restaurant aan de Brinklaan in Apeldoorn" width="900" height="1600" loading="lazy">
-          <span class="foto__plek" aria-hidden="true">
-            <span class="foto__plek-label">Foto</span>
-            <span class="foto__plek-tekst">De voorkant van het restaurant aan de Brinklaan 130, bij avond, zodat gasten de ingang herkennen</span>
-            <span class="foto__plek-bestand">fotos/gevel.jpg</span>
-          </span>
-        </figure>
       </div>
     </section>
   </main>
