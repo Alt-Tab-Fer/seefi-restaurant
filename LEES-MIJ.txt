@@ -1,0 +1,54 @@
+SEEFI RESTAURANT — compleet websitepakket
+
+START
+1. Pak de hele zip uit, behoud de mappenstructuur.
+2. Open de hele map seefi-restaurant in Visual Studio Code. Open index.html
+   met Live Server voor de aanvraagmodus (geen installatie nodig).
+   Zie RESERVEREN.md voor het live systeem en beheer.
+3. Publiceer pas na controle. Voor live reserveren is Node.js-hosting met
+   permanente opslag nodig; een statische host ondersteunt alleen aanvragen.
+   Dit pakket is niet gepubliceerd.
+
+UI/UX
+- Eén rustige, warme entree met de eigen sfeerfoto.
+- Directe actie voor tafelreservering en een tweede keuze voor buffet en prijzen.
+- Snelle reserveer- en belknop op mobiele vervolgpagina's.
+- Heldere menucategorieën, prijzen en toegankelijk formulier.
+- Eén css/style.css met alle kleuren, componenten en responsive indeling.
+- Alle 20 gerechten hebben natuurlijke, bruikbare omschrijvingen.
+  Kebab-e Gorjah: exacte bereiding is nog niet opgegeven; controleer dit.
+  Halal/vegetarische en allergeneninformatie is niet verzonnen.
+
+SEO
+- Unieke titels, meta descriptions, social preview en canonicals op alle 5 pagina's.
+- Restaurant structured data met adres, telefoon, keuken, menu en openingstijden.
+- Breadcrumbs, sitemap.xml, robots.txt en interne links.
+- Canonical URL's gaan uit van https://seefirestaurant.nl/ zonder www en hosting
+  aan de domeinroot. Pas deze aan als jouw hosting andere URL's gebruikt.
+- Controleer na livegang de URL's en sitemap via Google Search Console.
+- Richtlijnen: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+  https://developers.google.com/search/docs/appearance/structured-data/local-business
+- SEO helpt vindbaarheid, maar garandeert geen posities of extra reserveringen.
+
+CONVERSIE
+- Reserveren heeft een kalender en vaste tijdsloten. Zonder actieve backend
+  en ingevulde capaciteit blijft het een e-mailaanvraag. Met configuratie
+  boekt de server de tafel direct en geeft een reserveringsnummer.
+- JS bevat lokale conversie-events: reservation_click, phone_click, menu_click,
+  directions_click, reservation_request_prepared en reservation_confirmed. Ze sturen niets naar buiten,
+  slaan geen persoonsgegevens op en gebruiken geen cookies.
+- Wil je conversie meten, koppel later je eigen privacyvriendelijke analytics
+  aan het CustomEvent 'seefi:conversion'. Tel bevestigde reserveringen apart.
+- Meet bijvoorbeeld aanvragen en bevestigde boekingen per 100 websitebezoeken,
+  vergelijk vóór/na en vergelijk gelijksoortige dagen en periodes.
+
+ONDERHOUD
+- Tijdelijke prijzen 6 t/m 17 januari 2027 worden vanaf 18 januari verborgen
+  door JavaScript; de reguliere prijzen blijven staan. Controleer en verwijder
+  verlopen actieprijzen in de bron bij een volgende publicatie.
+- De vaste foto's staan in fotos/. Vervang een foto met dezelfde naam
+  om binnen de bestaande projectstructuur te blijven.
+- Tests: npm test (tijdelijke testdatabase, geen echte reservering of mail).
+- De logica en HTTP-API zijn getest, inclusief gelijktijdige boekingen.
+  De browserweergave kon niet visueel worden gerenderd in deze omgeving.
+  Bekijk op desktop en mobiel vóór publicatie.

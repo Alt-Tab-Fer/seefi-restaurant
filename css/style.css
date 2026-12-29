@@ -1,0 +1,295 @@
+/* SEEFI RESTAURANT — design system
+   Kleuren en typografie bovenaan; componenten volgen per pagina.
+   Mobiel eerst. Eén stylesheet voor alle vijf pagina's. */
+:root {
+  --ink:#38251c; --muted:#675044; --cream:#f4eadc; --paper:#fff7eb;
+  --chocolate:#38251c; --gold:#e9bd83; --copper:#824725; --line:#d5c1a8;
+  --white:#fff6e8; --danger:#9c261d; --focus:#92461f;
+  --head:"Fraunces",Georgia,serif; --body:"Figtree","Segoe UI",Arial,sans-serif;
+  --max:74rem; --header:4.5rem; --radius:10px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;scroll-padding-top:calc(var(--header) + 1rem);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--cream);color:var(--ink);font:1.0625rem/1.65 var(--body);display:flex;flex-direction:column}
+main{flex:1}
+body.menu-open,body.lightbox-open{overflow:hidden}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4,p,figure,dl,dd,address,ul{margin:0}
+h1,h2,h3,h4{font-family:var(--head);font-weight:500;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5vw,4.6rem)}
+h2{font-size:clamp(1.7rem,2.4vw,2.8rem)}
+h3{font-size:1.35rem}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{color:var(--copper)}
+address{font-style:normal}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.skiplink{position:absolute;z-index:100;left:1rem;top:-10rem;background:var(--gold);color:var(--ink);padding:.75rem 1rem;font-weight:700}
+.skiplink:focus{top:1rem}
+.binnen{width:min(calc(100% - 2.5rem),var(--max));margin-inline:auto}
+.sectie{padding-block:clamp(2.5rem,6vw,5.5rem)}
+.bovenschrift{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:var(--copper);margin-bottom:.8rem}
+.knop{min-height:3.125rem;padding:.75rem 1.3rem;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border:1px solid transparent;border-radius:6px;font:700 1rem/1.3 var(--body);text-decoration:none;text-align:center;cursor:pointer;transition:background .2s,color .2s,border .2s}
+.knop--goud{background:var(--copper);color:var(--white)}
+.knop--goud:hover{background:#673719;color:#fff}
+.knop--lijn{border-color:var(--copper);color:var(--copper);background:transparent}
+.knop--lijn:hover{background:#eadbc7;color:var(--ink)}
+.knoppen{display:flex;flex-direction:column;gap:.7rem;align-items:stretch}
+.knop__icoon{width:1.2em;height:1.2em}
+@media(min-width:32em){.knoppen{flex-direction:row;align-items:center;flex-wrap:wrap}}
+/* Navigation */
+.header{position:sticky;top:0;z-index:50;min-height:var(--header);background:var(--chocolate);color:var(--white);border-bottom:1px solid #ffffff22}
+.header__binnen{min-height:var(--header);display:flex;align-items:center;gap:.75rem}
+.logo{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1;flex-shrink:0;align-items:flex-start}
+.logo__naam{font:500 2rem/1 var(--head);letter-spacing:-.04em}
+.logo__sub{font-size:.59rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-top:.25rem}
+.header .logo:hover,.footer .logo:hover{color:var(--white)}
+.header__bel{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border:1px solid #b68b65;border-radius:50%;color:var(--white)}
+.header__bel svg{width:20px;height:20px}
+.nav__knop{min-height:44px;display:flex;align-items:center;gap:.55rem;border:1px solid #b68b65;border-radius:6px;background:transparent;color:var(--white);font:600 .94rem var(--body);padding:0 .8rem;cursor:pointer}
+.nav__streepjes,.nav__streepjes::before,.nav__streepjes::after{display:block;width:17px;height:2px;background:currentColor}
+.nav__streepjes{position:relative}
+.nav__streepjes::before,.nav__streepjes::after{content:"";position:absolute}
+.nav__streepjes::before{top:-5px}.nav__streepjes::after{top:5px}
+.nav__knop[aria-expanded=true] .nav__streepjes{background:transparent}
+.nav__knop[aria-expanded=true] .nav__streepjes::before{transform:translateY(5px) rotate(45deg)}
+.nav__knop[aria-expanded=true] .nav__streepjes::after{transform:translateY(-5px) rotate(-45deg)}
+.nav__lijst{position:fixed;inset:var(--header) 0 0;padding:1.1rem 1.25rem 2rem;list-style:none;background:var(--chocolate);display:flex;flex-direction:column;gap:.65rem;overflow:auto;visibility:hidden;opacity:0}
+.nav__knop[aria-expanded=true]+.nav__lijst{visibility:visible;opacity:1}
+.nav__lijst a:not(.knop){display:block;font:500 1.45rem/1.4 var(--head);padding:.7rem 0;border-bottom:1px solid #ffffff24;text-decoration:none;color:var(--white)}
+.nav__lijst a[aria-current=page]:not(.knop){color:var(--gold)}
+.nav__reserveer{width:100%;margin-top:.5rem}
+.header .knop--goud,.home .knop--goud{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.header .knop--goud:hover,.home .knop--goud:hover{background:#f7d8ac;color:var(--ink);border-color:#f7d8ac}
+.header a:focus-visible,.header button:focus-visible,.footer a:focus-visible,.home a:focus-visible{outline-color:var(--gold)}
+@media(min-width:60em){
+  :root{--header:5rem}
+  .header__bel,.nav__knop{display:none}
+  .nav{margin-left:auto}
+  .nav__lijst{position:static;visibility:visible;opacity:1;display:flex;flex-direction:row;align-items:center;padding:0;overflow:visible;gap:clamp(1.1rem,2vw,2.2rem)}
+  .nav__lijst a:not(.knop){font:600 .95rem/1.3 var(--body);padding:.4rem 0;border:0}
+  .nav__lijst a:not(.knop):hover{color:var(--gold)}
+  .nav__lijst a[aria-current=page]:not(.knop){border-bottom:2px solid var(--gold)}
+  .nav__reserveer{width:auto;margin:0}
+}
+/* Homepage: één sfeerbeeld met heldere keuze */
+.home{background:var(--chocolate)}
+.welkom{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:max(36rem,calc(85svh - var(--header)));color:var(--white);padding:3rem 0 2.5rem;overflow:hidden}
+.welkom__foto{position:absolute!important;inset:0;z-index:-1;border-radius:0!important;aspect-ratio:auto!important;background:var(--chocolate)!important}
+.welkom__foto img{object-position:62% center}
+.welkom__foto::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,#28150ded 0%,#28150dbd 32%,#28150d4d 70%,#28150d05 100%)}
+.welkom__inhoud{position:relative}
+.welkom__label{color:#f4d0a1;margin-bottom:.75rem;font-size:.72rem;max-width:31ch}
+.welkom__titel{color:var(--white);font-size:clamp(3.2rem,12.5vw,5rem);font-weight:400;line-height:.98;letter-spacing:-.045em;max-width:11ch}
+.welkom__titel em{display:block;color:#f1ca94;font-style:italic}
+.welkom__tekst{max-width:32rem;margin-top:1.15rem;font-size:clamp(1.02rem,1.35vw,1.25rem);line-height:1.55;color:#fff0df}
+.welkom .knoppen{margin-top:1.45rem}
+.home .knop--lijn{color:var(--white);border-color:#fff6e8bd;background:#38251c38}
+.home .knop--lijn:hover{background:#38251cb8;color:var(--white)}
+.welkom__praktisch{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.15rem;text-decoration:none;color:#f1d8b8;font-size:.875rem}
+.welkom__praktisch:hover{color:#fff;text-decoration:underline}
+@media(min-width:60em){
+  .welkom{align-items:center;min-height:max(36rem,calc(82svh - var(--header)));padding:clamp(3rem,7vw,7rem) 0}
+  .welkom__foto img{object-position:center}
+  .welkom__foto::after{background:linear-gradient(90deg,#28170ee8 0%,#28170ebb 31%,#38241755 61%,#3824170a 100%),linear-gradient(0deg,#28170e43,transparent 35%)}
+  .welkom__titel{font-size:clamp(4.2rem,7.3vw,7.15rem)}
+  .welkom__label{max-width:none;letter-spacing:.12em;font-size:.76rem}
+  .welkom .knoppen{margin-top:1.75rem}
+}
+@media(max-width:25em){.welkom{min-height:max(34rem,calc(85svh - var(--header)))}.welkom__titel{font-size:clamp(2.8rem,13vw,3.8rem)}}
+/* Supplied photos */
+.foto{display:block;position:relative;overflow:hidden;border-radius:var(--radius);background:#d9c6ac;min-width:0}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.foto--leeg img{display:none}
+.foto__plek{position:absolute;inset:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;border:1px dashed var(--line);font-size:.8rem;gap:.35rem;color:var(--muted)}
+.foto__plek-bestand{overflow-wrap:anywhere}
+.foto__plek-label{font-weight:700}
+.welkom .foto__plek{color:var(--white)}
+/* Menu: scan prices first, jump to dish categories */
+.gerechten__kop{display:grid;gap:1.6rem;margin-bottom:2rem}
+.gerechten__intro{color:var(--muted);max-width:35rem;margin-top:1rem;font-size:1.1rem}
+.buffet__foto{aspect-ratio:16/10;margin-top:1.5rem;border-radius:8px 8px 35px 8px}
+.prijzen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.prijzen>div{padding:clamp(.85rem,2.5vw,1.5rem)}
+.prijzen>div+div{border-left:1px solid var(--line)}
+.prijzen dt{font-size:.81rem;font-weight:700;color:var(--muted)}
+.prijzen dd{font:500 clamp(1.35rem,3vw,2.2rem)/1.2 var(--head);margin-top:.3rem}
+.prijzen__feest{display:block;color:var(--copper);font:700 .88rem/1.4 var(--body);margin-top:.5rem}
+.prijzen__uitleg,.gerechten__allergie{color:var(--muted);font-size:.94rem;margin-top:.85rem}
+.menu-reserveer{margin-top:1.2rem;width:100%}
+.menu-inhoud{display:flex;gap:.5rem;flex-wrap:wrap;margin:2.2rem 0;align-items:center}
+.menu-inhoud a{font-size:.88rem;text-decoration:none;font-weight:700;padding:.55rem .85rem;border:1px solid var(--line);border-radius:999px;min-height:42px}
+.menu-inhoud a:hover{border-color:var(--copper);background:var(--paper)}
+.gerechten__kolommen{display:grid;gap:2.4rem}
+.categorie+.categorie{margin-top:2.4rem}
+.categorie__titel{font-size:clamp(1.8rem,3vw,2.3rem);color:var(--copper);padding-bottom:.55rem;border-bottom:2px solid var(--line)}
+.gerechten__lijst{list-style:none;padding:0}
+.gerecht{padding:1rem 0;border-bottom:1px solid var(--line)}
+.gerecht:last-child{border:0}
+.gerecht__naam{font-size:1.27rem;font-weight:600;line-height:1.25}
+.gerecht__uitleg{font-size:1rem;color:var(--muted);margin-top:.3rem}
+.slot-actie{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1.5rem 0 2.5rem;border-top:1px solid var(--line)}
+.slot-actie p{font:500 1.55rem/1.2 var(--head)}
+@media(min-width:60em){.gerechten__kop{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2.5rem,6vw,5.5rem);align-items:center}.gerechten__kolommen{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,6vw,5.5rem)}.menu-reserveer{width:auto}}
+@media(max-width:23em){.prijzen{grid-template-columns:1fr}.prijzen>div+div{border-left:0;border-top:1px solid var(--line)}}
+/* Story and visit */
+.verhaal__binnen,.tijden__binnen,.reserveren__binnen{display:grid;gap:2rem}
+.verhaal__band{display:none}
+.verhaal__tekst h1,.tijden__blok h1,.reserveren__intro h1{margin-bottom:1.2rem}
+.verhaal__lead{font-size:1.16rem;margin-bottom:.9rem}
+.verhaal__tekst p:not(.bovenschrift):not(.verhaal__lead){color:var(--muted)}
+.verhaal__foto{aspect-ratio:4/3;border-radius:8px 8px 35px 8px}
+.vervolg-actie{margin-top:1.4rem}
+.tijden__blok{padding:clamp(1rem,3vw,2.3rem);border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+.tijden__foto{aspect-ratio:3/4;border-radius:8px 8px 35px 8px}
+.tijden__foto img{object-position:center}
+.status{display:flex;align-items:center;gap:.5rem;font-size:.92rem;color:var(--muted)}
+.status__stip{width:.65rem;height:.65rem;border-radius:50%;border:1px solid var(--muted);flex:none}
+.status--open .status__stip{background:#4f713c;border-color:#4f713c}
+.status--groot{margin-bottom:1.2rem}
+.tijden__tabel{width:100%;border-collapse:collapse;font-size:.95rem}
+.tijden__tabel th,.tijden__tabel td{font-weight:400;padding:.65rem 0;border-bottom:1px solid var(--line);text-align:left}
+.tijden__tabel td{text-align:right;font-variant-numeric:tabular-nums}
+.tijden__tabel .is-dicht{color:var(--muted)}
+.tijden__tabel .is-vandaag th,.tijden__tabel .is-vandaag td{color:var(--copper);font-weight:700}
+.tijden__tabel .is-vandaag th::after{content:" vandaag";font-size:.7rem;color:var(--muted)}
+.adres{margin-top:1.5rem}
+.adres__naam{display:block;font-weight:700}
+.tijden__blok .knop{margin:.8rem .35rem 0 0}
+@media(min-width:60em){.verhaal__binnen,.tijden__binnen{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,5vw,4rem);align-items:start}.verhaal__binnen{align-items:center}.verhaal__foto{aspect-ratio:1/1}.tijden__foto{height:100%;min-height:35rem;aspect-ratio:auto}}
+/* Reservation — duidelijke aanvraag, geen fictieve boekingsbevestiging */
+.reserveren__intro>p{color:var(--muted)}
+.reserveren__telefoon{display:inline-flex;flex-direction:column;font:500 clamp(1.8rem,3vw,2.7rem)/1.2 var(--head);margin-top:1.5rem;text-decoration:none;border-bottom:2px solid var(--copper);padding-bottom:.35rem}
+.reserveren__telefoon-label{font:700 .8rem/1.4 var(--body);color:var(--muted);margin-bottom:.3rem}
+.reserveren__mail{margin-top:1rem;overflow-wrap:anywhere}
+.formulier{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1rem,3vw,2.4rem);min-width:0}
+.formulier__uitleg{border-left:3px solid var(--copper);background:#efdfca;padding:.8rem 1rem;margin-bottom:1.3rem;font-size:.94rem;border-radius:0 6px 6px 0}
+.veld{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1.1rem;min-width:0}
+.veld label{font-size:.92rem;font-weight:700}
+.veld__optioneel,.veld__hulp{font-size:.84rem;color:var(--muted);font-weight:400}
+.veld input,.veld select,.veld textarea,.formulier__kopie{width:100%;min-width:0;border:1px solid #b9a389;border-radius:6px;background:#fffdf6;color:var(--ink);font:1rem/1.35 var(--body);padding:.7rem .8rem;min-height:48px}
+.veld textarea,.formulier__kopie{resize:vertical;min-height:6rem}
+.veld input[aria-invalid=true],.veld select[aria-invalid=true]{border-color:var(--danger)}
+.veld__fout{font-size:.84rem;font-weight:700;color:var(--danger)}
+.veld-rij{display:grid;gap:0 1rem}
+.formulier__knop{width:100%}
+.formulier__klaar{margin-top:1.25rem;padding:1rem;background:#efdfca;border:1px solid var(--line);border-radius:8px}
+.formulier__klaar-titel{margin-bottom:.7rem}
+.formulier__klaar p+p{margin-top:.7rem}
+.formulier__klaar a{overflow-wrap:anywhere}
+.formulier__kopie{margin:.8rem 0}
+@media(min-width:40em){.veld-rij{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:60em){.reserveren__binnen{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,5rem)}}
+/* Footer, with mobile reservation shortcut only on subpages */
+.footer{background:var(--chocolate);color:var(--white);padding:1.5rem 0;border-top:1px solid #ffffff22}
+.footer__compact{display:grid;gap:.85rem;align-items:center}
+.footer__compact a{color:var(--white);text-decoration:none;font-size:.88rem}
+.footer__compact a:hover{color:var(--gold);text-decoration:underline}
+.footer__praktisch,.footer__contact{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.footer__copyright{color:#d7bca2;font-size:.75rem}
+.footer .logo__naam{font-size:1.7rem}
+.mobiel-actie{position:fixed;bottom:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto;gap:.5rem;background:var(--cream);border-top:1px solid var(--line);padding:.5rem 1rem calc(.5rem + env(safe-area-inset-bottom))}
+.met-mobiel-actie .footer{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+body.menu-open .mobiel-actie{display:none}
+@media(min-width:60em){.footer__compact{grid-template-columns:auto 1fr 1fr;gap:.65rem 2rem}.footer__praktisch{justify-content:center}.footer__contact{justify-content:flex-end}.footer__copyright{grid-column:2/-1;text-align:right}.mobiel-actie{display:none}.met-mobiel-actie .footer{padding-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Reserveringskalender — sluit aan op het warme Seefi design system */
+.reserveer-foto{margin-top:2rem;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10;box-shadow:0 12px 30px #38251c14}
+.reserveer-foto img{width:100%;height:100%;object-fit:cover}
+.reserveer-kaart{box-shadow:0 12px 34px #38251c0e}
+.reserveer-stap{border:0;min-width:0;padding:0 0 1.25rem;margin:0 0 1.25rem;border-bottom:1px solid var(--line)}
+.reserveer-stap:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.reserveer-stap legend{padding:0 0 .65rem;font:500 clamp(1.3rem,2.4vw,1.65rem)/1.15 var(--head);letter-spacing:-.02em;color:var(--ink)}
+.reserveer-personen select{width:100%;border:1px solid #b9a389;background:#fffdf6;color:var(--ink);border-radius:8px;padding:.8rem 1rem;min-height:50px;font:600 1.05rem var(--body)}
+.reserveer-week{display:grid;grid-template-columns:44px 1fr 44px;gap:.45rem;align-items:center;margin-bottom:.6rem;text-align:center}
+.reserveer-week strong{font-size:.92rem;line-height:1.2}
+.week-knop{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fffdf6;color:var(--ink);font:500 1.65rem/1 var(--body);cursor:pointer}
+.week-knop:disabled{opacity:.42;cursor:default}
+.reserveer-dagen{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.7vw,8px);margin-bottom:.65rem}
+.reserveer-dag,.reserveer-slot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.12rem;min-width:0;min-height:72px;padding:.45rem .1rem;border:1px solid #c8b095;border-radius:8px;background:#fffdf6;color:var(--ink);font:600 .88rem/1.2 var(--body);cursor:pointer}
+.reserveer-dag strong{font-size:1.12rem;font-weight:700}
+.reserveer-dag span,.reserveer-slot span{font-size:.7rem;font-weight:500;line-height:1.2}
+.reserveer-dag [data-status],.reserveer-slot [data-status]{color:#396047}
+.reserveer-dag:disabled,.reserveer-slot:disabled{background:#eee3d5;border-color:#e4d5c3;color:#78685c;cursor:not-allowed}
+.reserveer-dag:disabled [data-status],.reserveer-slot:disabled [data-status]{color:inherit}
+.reserveer-dag[aria-pressed=true],.reserveer-slot[aria-pressed=true]{background:var(--copper);border-color:var(--copper);color:#fffdf6;box-shadow:inset 0 0 0 1px #fff3}
+.reserveer-dag[aria-pressed=true] span,.reserveer-slot[aria-pressed=true] span{color:#fffdf6}
+.reserveer-dag:not(:disabled):hover,.reserveer-slot:not(:disabled):hover{border-color:var(--copper)}
+.reserveer-tijden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.reserveer-slot{min-height:60px;padding:.55rem .25rem;font-size:1.05rem}
+.reserveer-datum{font-weight:600;font-size:.95rem;margin-bottom:.65rem;color:var(--muted)}
+.reserveer-bericht{font-size:.85rem;line-height:1.5;color:var(--muted);margin-top:.7rem}
+.reserveer-bericht[data-error=true]{color:var(--danger);font-weight:600}
+.reserveer-overzicht{background:#f0e2d0;border-radius:8px;color:var(--ink);font-size:.91rem;padding:.7rem .85rem;margin:.75rem 0 1rem;font-weight:600}
+.reserveer-bevestiging{text-align:center;margin-top:.7rem}
+.formulier__knop:disabled{opacity:.55;cursor:not-allowed}
+#herlaad-beschikbaarheid{margin-top:.6rem}
+@media(max-width:35em){.reserveer-foto{display:none}.reserveren__binnen{gap:1.5rem}.reserveren.sectie{padding-block:1.8rem}.reserveer-dag span[data-status]{font-size:.63rem}.reserveer-dag{min-height:64px}.reserveer-kaart{padding:1rem}.reserveer-stap{padding-bottom:1rem;margin-bottom:1rem}}
+@media(max-width:24em){.reserveer-dag span[data-status]{font-size:.55rem}.reserveer-dagen{gap:2px}.reserveer-dag{border-radius:5px}}
+
+/* Tijdelijke melding (sluiting en actie) */
+.melding{background:var(--gold);color:var(--ink);font-size:.95rem;line-height:1.45}
+.melding__binnen{padding-block:.7rem;display:flex;flex-wrap:wrap;gap:.25rem 2rem}
+.melding a:hover{color:var(--ink);text-decoration-thickness:2px}
+.tijden__tijdelijk{font-weight:700;margin-block:1rem .5rem}
+
+/* Drankenkaart */
+.dranken{margin-top:3.2rem}
+.dranken .gerechten__kolommen{margin-top:1.4rem}
+.drank+.drank{margin-top:2rem}
+.drank__titel{font-weight:600;margin-bottom:.3rem}
+.drank__lijst>div{display:flex;justify-content:space-between;gap:1.5rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.drank__lijst dt{font-weight:600}
+.drank__lijst dd{font-weight:700;color:var(--copper);white-space:nowrap}
+.drank__uitleg{display:block;font-weight:400;font-size:.94rem;line-height:1.5;color:var(--muted)}
+.drank__noot{font-size:.94rem;color:var(--muted);margin-top:.9rem}
+.dranken>.drank__noot{margin-top:1.8rem}
+.dranken__intro{font-weight:600;margin-top:.9rem}
+.prijzen__dranken{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1.2rem;margin-top:.7rem;padding:.85rem clamp(.85rem,2.5vw,1.5rem);border:1px solid var(--line);border-radius:8px;background:var(--paper);text-decoration:none}
+.prijzen__dranken:hover{border-color:var(--copper);color:var(--ink)}
+.prijzen__dranken strong{display:block}
+.prijzen__dranken-link{color:var(--copper);font-weight:700;text-decoration:underline}
+.welkom__dranken{display:flex;width:fit-content;margin-top:.5rem}
+.reserveren__dranken{margin-top:.9rem}
+
+/* Actie-agenda in de hero */
+.agenda{width:100%;max-width:27rem;margin-top:1.8rem;padding:1.15rem;border-radius:var(--radius);background:var(--paper);color:var(--ink);box-shadow:0 1.5rem 3.5rem #1a0c0680}
+.agenda__kop{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin:-1.15rem -1.15rem 1rem;padding:.75rem 1.15rem;border-radius:var(--radius) var(--radius) 0 0;background:var(--copper);color:var(--white);font-weight:700}
+.agenda__teller{padding:.2rem .7rem;border-radius:999px;background:var(--gold);color:var(--ink);font-size:.88rem;white-space:nowrap}
+.agenda__aanbod{display:flex;align-items:center;gap:1rem}
+.agenda__prijs{font:500 clamp(3.6rem,15vw,4.8rem)/.9 var(--head);letter-spacing:-.05em;color:var(--copper);white-space:nowrap}
+.agenda__titel{font-size:1.4rem;line-height:1.15}
+.agenda__uitleg{margin:.8rem 0 .7rem;font-size:.98rem;line-height:1.45;color:var(--muted)}
+.agenda__week,.agenda__dagen{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;text-align:center}
+.agenda__week{margin-bottom:.3rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.agenda__dagen{list-style:none;margin:0;padding:0}
+.agenda__dag>a,.agenda__dag>span:first-child{display:grid;place-items:center;min-height:2.9rem;border-radius:6px;font:600 1.15rem/1 var(--head);text-decoration:none}
+.agenda__dag>a{background:var(--gold);color:var(--ink);transition:background .2s,color .2s}
+.agenda__dag>a[href]:hover{background:var(--copper);color:var(--white)}
+.agenda__dag--dicht>span:first-child{color:#8d7767}
+.agenda__dag--voorbij>a{background:#eadfce;color:#8d7767;text-decoration:line-through}
+.home .agenda a:focus-visible{outline-color:var(--focus);outline-offset:2px}
+.home .agenda .agenda__knop{width:100%;margin-top:.9rem;background:var(--copper);border-color:var(--copper);color:var(--white)}
+.home .agenda .agenda__knop:hover{background:#673719;border-color:#673719;color:#fff}
+@media(prefers-reduced-motion:no-preference){
+  .agenda__dag:not(.agenda__dag--dicht)>a{animation:agenda-aan .45s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(.35s + var(--n)*70ms)}
+  @keyframes agenda-aan{from{background:var(--paper);transform:scale(.6);opacity:0}}
+}
+@media(max-width:59.99em){
+  .welkom__inhoud{display:flex;flex-direction:column;align-items:flex-start}
+  .welkom__blok{display:contents}
+  .welkom__blok>.knoppen,.welkom__blok>.welkom__praktisch{order:2}
+  .agenda{order:1;margin-top:1.4rem;max-width:none}
+  .welkom .knoppen{width:100%}
+}
+@media(min-width:60em){
+  .welkom__inhoud{display:flex;align-items:center;justify-content:space-between;gap:3rem}
+  .agenda{flex:0 0 25rem;margin-top:0}
+}
+/* Telefoon: zolang de agenda er staat is zijn knop de reserveerknop, en is de foto donkerder achter de titel */
+@media(max-width:59.99em){
+  .welkom:has(.agenda:not([hidden])) .welkom__blok .knop--goud{display:none}
+  .welkom:has(.agenda:not([hidden])) .welkom__foto::after{background:linear-gradient(0deg,#28150ded 0%,#28150db3 60%,#28150d99 100%)}
+}

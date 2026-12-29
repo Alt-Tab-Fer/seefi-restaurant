@@ -1,0 +1,8 @@
+{
+  "name": "seefi-restaurant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Seefi Restaurant website met optioneel live reserveringsbeheer",
+  "scripts": {"start": "node server/start.js", "test": "node tests/check.js && node tests/http.js"},
+  "engines": {"node": ">=24"}
+}
