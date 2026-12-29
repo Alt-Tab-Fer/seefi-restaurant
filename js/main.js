@@ -31,10 +31,23 @@ const RESTAURANT = {
   // Tijden in minuten na middernacht. 17 * 60 = 1020 minuten = 17:00 uur
   openVanaf: 17 * 60,
   openTot: 22 * 60,
-  // Tijdelijke sluiting: de eerste dag dat we weer open zijn (jaar-maand-dag).
-  // Na die datum gelden vanzelf weer de gewone tijden.
-  weerOpenOp: '2027-01-06'
+  // Tijdelijke sluiting: wordt berekend uit CLOSED_DATES in js/reservation-rules.js.
+  // Pas sluitingsdagen dus alleen daar aan.
+  weerOpenOp: ''
 };
+
+// Is vandaag een extra sluitingsdag? Geeft dan de eerste dag terug dat we weer open zijn, anders ''.
+function berekenWeerOpen(vandaag) {
+  const R = window.SeefiRules;
+  if (!R || !R.CLOSED_DATES.includes(vandaag)) return '';
+  let datum = vandaag;
+  for (let i = 0; i < 400; i++) {
+    datum = R.add(datum, 1);
+    const weekdag = R.parse(datum).getUTCDay();
+    if (!R.CLOSED_DATES.includes(datum) && isOpenDag(weekdag)) return datum;
+  }
+  return '';
+}
 
 const DAGNAMEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
 const MAANDNAMEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni',
@@ -207,7 +220,8 @@ function startOpenStatus() {
   function werkStatusBij() {
     const nu = nederlandseTijd();
     const vandaag = nu.jaar + '-' + tweeCijfers(nu.maand) + '-' + tweeCijfers(nu.dag);
-    const tijdelijkDicht = vandaag < RESTAURANT.weerOpenOp;
+    RESTAURANT.weerOpenOp = berekenWeerOpen(vandaag);
+    const tijdelijkDicht = RESTAURANT.weerOpenOp !== '';
     const vandaagOpen = isOpenDag(nu.weekdag);
     let isNuOpen = false;
     let tekst = '';

@@ -1,6 +1,10 @@
 /* SEEFI RESTAURANT — design system
    Kleuren en typografie bovenaan; componenten volgen per pagina.
    Mobiel eerst. Eén stylesheet voor alle vijf pagina's. */
+/* Lettertypes staan zelf op de site (map fonts/), dus er gaat niets naar Google. Licentie: SIL Open Font License. */
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url(../fonts/figtree.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/fraunces.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:100 900;font-display:swap;src:url(../fonts/fraunces-italic.woff2) format("woff2")}
 :root {
   --ink:#38251c; --muted:#675044; --cream:#f4eadc; --paper:#fff7eb;
   --chocolate:#38251c; --gold:#e9bd83; --copper:#824725; --line:#d5c1a8;
@@ -293,3 +297,11 @@ body.menu-open .mobiel-actie{display:none}
   .welkom:has(.agenda:not([hidden])) .welkom__blok .knop--goud{display:none}
   .welkom:has(.agenda:not([hidden])) .welkom__foto::after{background:linear-gradient(0deg,#28150ded 0%,#28150db3 60%,#28150d99 100%)}
 }
+
+/* Tekstpagina's (privacy, 404) */
+.tekstpagina__binnen{max-width:44rem}
+.tekstpagina h1{margin-bottom:1rem}
+.tekstpagina h2{font-size:1.45rem;margin:2rem 0 .5rem}
+.tekstpagina p+p,.tekstpagina p+.knoppen{margin-top:1rem}
+.tekstpagina__datum{color:var(--muted);font-size:.9rem}
+.footer__copyright a{font-size:inherit;color:inherit;text-decoration:underline}

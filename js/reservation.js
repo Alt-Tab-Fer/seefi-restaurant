@@ -69,13 +69,21 @@
     }
     people.disabled=inFlight||uncertain;
     ['naam','telefoon','opmerking'].forEach(id=>$(id).disabled=inFlight||uncertain);
-    $('telefoon').required=mode==='live';retry.hidden=mode!=='error';
+    $('telefoon').required=true;retry.hidden=mode!=='error';
   }
   async function refresh(){
     const id=++loadId;
     if(people.value==='large'){groups.hidden=false;controls.hidden=true;return;}
     groups.hidden=true;controls.hidden=false; result=[];mode='loading';setError('');setMessage('Beschikbaarheid wordt gecontroleerd…');render();
     const start=getStart();
+    // Geen eigen server (zoals op GitHub Pages): meteen de e-mailaanvraag, zonder te wachten.
+    if(!R.LIVE_SERVER){
+      mode='static';result=localDays();setMessage('Kies een datum en tijd. Je stuurt een aanvraag per e-mail; wij bevestigen of er plek is.');
+      const ok=d=>d.status==='request';
+      if(!result.some(d=>d.date===selectedDate&&ok(d))){selectedDate=result.find(ok)?.date||'';selectedTime='';}
+      if(!selectedDate)setMessage('Geen open dagen in deze week. Kies een andere week of bel ons.',true);
+      render();return;
+    }
     try{
       const data=await jsonFetch(new URL('availability?start='+encodeURIComponent(start)+'&people='+count(),base),{signal:AbortSignal.timeout(6000)});
       if(id!==loadId)return;
@@ -85,7 +93,9 @@
       else {mode='live';result=data.days;setMessage('Beschikbaarheid voor '+count()+(count()===1?' persoon.':' personen.')+' Je tafel wordt bij bevestiging opnieuw gecontroleerd.');}
     }catch(e){
       if(id!==loadId)return;
-      if(!liveSeen&&(e.absent||location.protocol==='file:'||(e.name==='TypeError'&&['localhost','127.0.0.1'].includes(location.hostname)))){
+      // Nog nooit een werkende server gezien (of geen verbinding/te traag)? Dan blokkeren we niet,
+      // maar val je terug op een e-mailaanvraag. Alleen na een eerder werkende server tonen we een fout.
+      if(!liveSeen){
         mode='static';result=localDays();setMessage('Live beschikbaarheid is niet gekoppeld. De getoonde tijden zijn alleen mogelijke aanvraagtijden; bel of mail voor bevestiging.');
       }else{mode='error';result=[];setMessage('Beschikbaarheid kan nu niet worden opgehaald. Probeer opnieuw of bel +31 6 24 87 28 56.',true);}
     }
@@ -122,9 +132,9 @@
     if(!uncertain&&(!R.validGroup(count())||R.slotStatus(selectedDate,selectedTime,R.now(),R.CLOSED_DATES)!=='open')){setError('Dit moment is niet meer mogelijk. Kies een ander moment.');refresh();return;}
     const payload={date:selectedDate,time:selectedTime,people:count(),name:$('naam').value.trim(),phone:$('telefoon').value.trim(),note:$('opmerking').value.trim()};
     if(!payload.name){setError('Vul je naam in.');$('naam').focus();return;}
+    if(!/^[+\d\s().-]{6,30}$/.test(payload.phone)||payload.phone.replace(/\D/g,'').length<6){setError('Vul een geldig telefoonnummer in, zodat we je kunnen bereiken.');$('telefoon').focus();return;}
     if(mode==='static'){emailRequest(payload);return;}
     if(mode!=='live')return;
-    if(!/^[+\d\s().-]{6,30}$/.test(payload.phone)||payload.phone.replace(/\D/g,'').length<6){setError('Vul een geldig telefoonnummer in.');$('telefoon').focus();return;}
     if(!requestId)requestId=crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
     payload.requestId=requestId;inFlight=true;render();
     try{

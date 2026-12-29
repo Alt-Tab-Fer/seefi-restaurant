@@ -46,16 +46,16 @@ Open `server/config.json`. Hier staat de bekende tafelindeling:
 {
   "fourPersonTables": null,
   "sixPersonTables": 1,
-  "eightPersonTables": 1,
-  "closedDates": ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04", "2027-01-05"]
+  "eightPersonTables": 1
 }
 ```
 
 `null` betekent: aantal gewone tafels nog onbekend. Laat dit zo totdat het aantal
 is besproken. Vul daarna het **werkelijke** aantal in als geheel getal.
-`closedDates` is een lijst van extra sluitingsdagen in YYYY-MM-DD-formaat.
-Ingesteld: gesloten van 29 december 2026 t/m 5 januari 2027. Houd deze lijst gelijk
-aan `CLOSED_DATES` in `js/reservation-rules.js`. Herstart de server na een wijziging.
+Extra sluitingsdagen staan op één plek: `CLOSED_DATES` in `js/reservation-rules.js`.
+De website én de server lezen die lijst. Herstart de server na een wijziging.
+Gebruik je deze server voor live reserveren? Zet dan in hetzelfde bestand
+`LIVE_SERVER` op `true`; anders blijft de site e-mailaanvragen maken.
 
 Kies je eigen sterke beheerwachtwoord (minimaal 12 tekens). Start in de
 projectmap met PowerShell:

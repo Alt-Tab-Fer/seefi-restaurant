@@ -9,6 +9,8 @@ const {createBooking,BookingError}=require('./booking');
 const R=require('../js/reservation-rules');
 const root=path.resolve(__dirname,'..');
 const config=JSON.parse(fs.readFileSync(process.env.SEEFI_CONFIG||path.join(__dirname,'config.json'),'utf8'));
+// Sluitingsdagen komen uit js/reservation-rules.js (één plek), tenzij config.json er zelf een lijst heeft.
+if(!Array.isArray(config.closedDates))config.closedDates=R.CLOSED_DATES;
 const password=process.env.SEEFI_ADMIN_PASSWORD||'';
 const adminEnabled=password.length>=12;
 const dbFile=process.env.SEEFI_DB_PATH||path.join(os.homedir(),'.seefi-restaurant','reservations.sqlite');

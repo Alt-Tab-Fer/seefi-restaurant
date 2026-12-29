@@ -31,20 +31,17 @@
 
   <!-- Pictogram in het tabblad: een gouden ruit, getekend als kleine SVG -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161511'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='none' stroke='%23d6b462' stroke-width='2.5'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23d6b462'/%3E%3C/svg%3E">
-
-  <!-- Lettertypes van Google Fonts: Fraunces (titels) en Figtree (gewone tekst).
-       "preconnect" legt alvast verbinding, zodat de letters sneller binnen zijn. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&amp;display=swap">
+  <!-- Lettertypes: staan zelf op de site (map fonts/). Preload laat de browser ze meteen ophalen. -->
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Onze eigen opmaak -->
   <link rel="stylesheet" href="css/style.css">
 
 
   <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
-  <script src="js/main.js" defer></script>
   <script src="js/reservation-rules.js" defer></script>
+  <script src="js/main.js" defer></script>
   <script src="js/reservation.js" defer></script>
 
   <noscript><style>@media(max-width:59.99em){.header{position:static;height:auto}.header__binnen{flex-wrap:wrap;padding-block:12px}.nav{width:100%}.nav__knop{display:none}.nav__lijst{position:static;display:flex;visibility:visible;opacity:1;flex-direction:column;padding:0;gap:8px}.nav__lijst a{display:block}}</style></noscript>
@@ -187,7 +184,7 @@
                 <div class="veld">
                   <label for="telefoon">Telefoonnummer</label>
                   <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="30" required>
-                  <p class="veld__hulp" id="contact-hulp">Alleen gebruikt voor contact over je reservering.</p>
+                  <p class="veld__hulp" id="contact-hulp">Alleen gebruikt voor contact over je reservering. Lees onze <a href="privacy.html">privacyverklaring</a>.</p>
                 </div>
                 <div class="veld">
                   <label for="opmerking">Opmerking <span class="veld__optioneel">(optioneel)</span></label>
@@ -227,7 +224,7 @@
         <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.tiktok.com/@seefirestaurant" target="_blank" rel="noopener">TikTok</a>
       </div>
-      <small class="footer__copyright">© <span data-jaar>2026</span> Seefi Restaurant</small>
+      <small class="footer__copyright">© <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · <a href="privacy.html">Privacy</a></small>
     </div>
   </footer>
 </body>

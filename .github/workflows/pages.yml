@@ -1,0 +1,36 @@
+# Publiceert ALLEEN de publieke websitebestanden op GitHub Pages.
+# server/, tests/, nog-doen/ en de handleidingen komen dus niet online.
+# Voeg je een nieuwe pagina of map toe die online moet? Zet hem dan in de lijst hieronder.
+name: Website publiceren
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publiceren:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publieke bestanden verzamelen
+        run: |
+          mkdir _site
+          cp *.html robots.txt sitemap.xml _site/
+          cp -r css js fotos fonts _site/
+          if [ -f CNAME ]; then cp CNAME _site/; fi
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -57,18 +57,16 @@
 
   <!-- Pictogram in het tabblad: een gouden ruit, getekend als kleine SVG -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161511'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='none' stroke='%23d6b462' stroke-width='2.5'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23d6b462'/%3E%3C/svg%3E">
-
-  <!-- Lettertypes van Google Fonts: Fraunces (titels) en Figtree (gewone tekst).
-       "preconnect" legt alvast verbinding, zodat de letters sneller binnen zijn. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&amp;display=swap">
+  <!-- Lettertypes: staan zelf op de site (map fonts/). Preload laat de browser ze meteen ophalen. -->
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Onze eigen opmaak -->
   <link rel="stylesheet" href="css/style.css">
 
 
   <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
+  <script src="js/reservation-rules.js" defer></script>
   <script src="js/main.js" defer></script>
 
   <!-- SCHEMA MARKUP
@@ -262,7 +260,7 @@
         <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.tiktok.com/@seefirestaurant" target="_blank" rel="noopener">TikTok</a>
       </div>
-      <small class="footer__copyright">© <span data-jaar>2026</span> Seefi Restaurant</small>
+      <small class="footer__copyright">© <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · <a href="privacy.html">Privacy</a></small>
     </div>
   </footer>
 </body>

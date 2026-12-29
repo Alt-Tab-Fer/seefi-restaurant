@@ -6,7 +6,11 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const DAYS = 30, DURATION = 120, FIRST = 17 * 60, CLOSE = 22 * 60, STEP = 30, MAX_GROUP = 8;
-  // Extra sluitingsdagen op de website. Houd gelijk aan closedDates in server/config.json.
+  // Is er een eigen reserveringsserver (npm start, zie RESERVEREN.md)? Zet dan op true.
+  // Op GitHub Pages bestaat die server niet: dan gaat een reservering als e-mailaanvraag.
+  const LIVE_SERVER = false;
+  // Extra sluitingsdagen (jaar-maand-dag). DIT IS DE ENIGE PLEK: de melding "tijdelijk gesloten",
+  // de reserveringskalender en de server lezen allemaal deze lijst.
   const CLOSED_DATES = ['2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05'];
   const iso = d => d.toISOString().slice(0, 10);
   const parse = s => {
@@ -41,5 +45,5 @@
   }
   const validGroup = n => Number.isInteger(n) && n>=1 && n<=MAX_GROUP;
   const overlaps = (a,b) => minutes(a)<minutes(b)+DURATION && minutes(b)<minutes(a)+DURATION;
-  return {CLOSED_DATES,DAYS,DURATION,FIRST,CLOSE,STEP,MAX_GROUP,parse,add,now,time,minutes,dayLabel,slots,dateStatus,slotStatus,validGroup,overlaps};
+  return {LIVE_SERVER,CLOSED_DATES,DAYS,DURATION,FIRST,CLOSE,STEP,MAX_GROUP,parse,add,now,time,minutes,dayLabel,slots,dateStatus,slotStatus,validGroup,overlaps};
 });
