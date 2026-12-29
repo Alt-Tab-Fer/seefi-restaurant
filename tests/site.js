@@ -39,6 +39,7 @@ for (const page of pages) {
   // 3. Privacy en wettelijke gegevens
   check(!/fonts\.(googleapis|gstatic)\.com/.test(html), `${page}: laadt nog Google Fonts`);
   check(html.includes('KvK 67338348'), `${page}: KvK-nummer ontbreekt in de footer`);
+  check(html.includes('btw NL856938300B01'), `${page}: btw-nummer ontbreekt in de footer`);
   check(html.includes('href="privacy.html"'), `${page}: link naar privacyverklaring ontbreekt`);
   // 4. Gestructureerde gegevens zijn geldige JSON
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -64,4 +65,4 @@ check(R.LIVE_SERVER === false || fs.existsSync(path.join(root, 'server/start.js'
 for (const f of ['js/main.js', 'js/reservation.js']) check(!/weerOpenOp:\s*'\d/.test(read(f)), `${f}: heeft nog een vaste heropeningsdatum`);
 
 if (problems.length) { console.error('FOUT:\n- ' + problems.join('\n- ')); process.exit(1); }
-console.log(`PASS: ${pages.length} pagina's – links, foto's, alt-teksten, titels, privacy/KvK, JSON-LD, sitemap, 404, sluitingsdagen.`);
+console.log(`PASS: ${pages.length} pagina's – links, foto's, alt-teksten, titels, privacy/KvK/btw, JSON-LD, sitemap, 404, sluitingsdagen.`);

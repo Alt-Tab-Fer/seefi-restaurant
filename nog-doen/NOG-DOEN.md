@@ -5,9 +5,7 @@ Vink af met [x] als iets klaar is.
 
 ## Open punten
 
-- [ ] **Btw-nummer toevoegen.** Komt van Fersh. Zet het in de footer van alle pagina's
-      (naast "KvK 67338348") en in privacy.html onder "Wie zijn wij?".
-      Zoek op: `KvK 67338348`
+- [x] **Btw-nummer toegevoegd** (NL856938300B01): in de footer van alle pagina's en in privacy.html.
 - [ ] **Foto's omzetten naar WebP** (afgesproken: ná de livegang-opdracht).
       Verwachte winst: 1,2 MB → ca. 530 KB bij max. 1200 px breed.
       Daarna `<img>`-tags, og:image en de Google-gegevens (JSON-LD) aanpassen.
