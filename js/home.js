@@ -4,12 +4,9 @@
    De scrollbeleving van de homepage. Elke scène is een eigen functie:
 
      1. sceneEntree     naar de deuren lopen, deuren open, naar binnen
-     2. sceneVerhaal    woorden kleuren in, foto's schuiven rustig mee
-     3. sceneReis       verticaal scrollen beweegt de gerechten opzij
-     4. sceneBuffet     klein kader groeit naar het hele scherm
-     5. sceneSfeer      elk beeld beweegt in zijn eigen tempo
-     6. sceneAanschuif  van de kaars terug naar de hele tafel
-     7. startReserveerbalk  knop onderaan op de telefoon
+     2. sceneBuffet     klein kader groeit naar het hele scherm
+     3. sceneAanschuif  van de kaars terug naar de hele tafel
+     4. startReserveerbalk  knop onderaan op de telefoon
 
    Alles hangt aan de scrollpositie ("scrub"), dus terugscrollen
    speelt de scène terug. Het scrollen zelf blijft van de browser:
@@ -105,96 +102,7 @@
     toonBijFocus(welkom, function () { return 0; });
   }
 
-  /* ---------- 2. Het verhaal ---------- */
-  function sceneVerhaal() {
-    alle('[data-woorden]').forEach(function (tekst) {
-      const woorden = tekst.textContent.trim().split(/\s+/);
-      tekst.textContent = '';
-      woorden.forEach(function (woord, nummer) {
-        const span = document.createElement('span');
-        span.textContent = woord;
-        tekst.append(nummer ? ' ' : '', span);
-      });
-      gsap.fromTo(alle('span', tekst), { opacity: 0.16 }, {
-        opacity: 1, stagger: 0.5, duration: 1,
-        scrollTrigger: { trigger: tekst, start: 'top 82%', end: 'bottom 48%', scrub: ZACHT }
-      });
-    });
-
-    // De foto staat stil in zijn kader terwijl het kader langskomt: dat geeft diepte
-    alle('.vertel__foto').forEach(function (kader) {
-      gsap.fromTo(kies('img', kader), { yPercent: -9, scale: 1.2 }, {
-        yPercent: 9, scale: 1.2,
-        scrollTrigger: { trigger: kader, start: 'top bottom', end: 'bottom top', scrub: true }
-      });
-    });
-    mm.add('(min-width: 48em)', function () {
-      gsap.fromTo('.vertel__foto--kaars', { y: 110 }, {
-        y: -110, scrollTrigger: { trigger: '.vertel__foto--kaars', start: 'top bottom', end: 'bottom top', scrub: ZACHT }
-      });
-    });
-  }
-
-  /* ---------- 3. Van schaal naar schaal ---------- */
-  function sceneReis() {
-    const scene = kies('.reis');
-    const baan = kies('.reis__baan');
-
-    mm.add(GROOT, function () {
-      const afstand = function () { return baan.scrollWidth - html.clientWidth; };
-      // Eén pixel naar beneden is één pixel opzij: dat voelt natuurlijk
-      const zetHoogte = function () { scene.style.setProperty('--reis', (afstand() + window.innerHeight) + 'px'); };
-      zetHoogte();
-      ScrollTrigger.addEventListener('refreshInit', zetHoogte);
-
-      const reis = gsap.to(baan, {
-        x: function () { return -afstand(); },
-        scrollTrigger: { trigger: scene, start: 'top top', end: 'bottom bottom', scrub: ZACHT, invalidateOnRefresh: true }
-      });
-
-      alle('.schaal').forEach(function (schaal) {
-        const koppeling = { trigger: schaal, containerAnimation: reis, start: 'left right', end: 'right left', scrub: true };
-        gsap.fromTo(kies('img', schaal), { xPercent: -5.5 }, { xPercent: 5.5, scrollTrigger: koppeling });
-        // De naam ligt dichterbij dan de foto en beweegt dus iets sneller
-        gsap.fromTo(kies('.schaal__naam', schaal), { x: 90 }, { x: -50, scrollTrigger: Object.assign({}, koppeling) });
-      });
-
-      const opFocus = function (event) {
-        if (!event.target.matches(':focus-visible')) return;
-        kies('.reis__toneel').scrollLeft = 0;
-        const vak = event.target.closest('.schaal, .reis__einde');
-        const links = vak.getBoundingClientRect().left - baan.getBoundingClientRect().left;
-        const x = Math.max(0, Math.min(afstand(), links - (window.innerWidth - vak.offsetWidth) / 2));
-        window.scrollTo(0, scene.getBoundingClientRect().top + window.scrollY + x);
-      };
-      baan.addEventListener('focusin', opFocus);
-
-      return function () {
-        ScrollTrigger.removeEventListener('refreshInit', zetHoogte);
-        baan.removeEventListener('focusin', opFocus);
-        scene.style.removeProperty('--reis');
-      };
-    });
-
-    // Telefoon: het bord dat al ligt zakt weg in het donker zodra het volgende eroverheen schuift
-    mm.add(KLEIN, function () {
-      const schalen = alle('.schaal');
-      schalen.forEach(function (schaal, nummer) {
-        const beeld = kies('img', schaal);
-        gsap.fromTo(beeld, { scale: 1.16 }, {
-          scale: 1, scrollTrigger: { trigger: schaal, start: 'top bottom', end: 'top top', scrub: true }
-        });
-        const volgende = schalen[nummer + 1];
-        if (!volgende) return;
-        gsap.to(kies('a', schaal), {
-          yPercent: -14, opacity: 0.25,
-          scrollTrigger: { trigger: volgende, start: 'top bottom', end: 'top top', scrub: true }
-        });
-      });
-    });
-  }
-
-  /* ---------- 4. Twee uur onbeperkt ---------- */
+  /* ---------- 2. Twee uur onbeperkt ---------- */
   function sceneBuffet() {
     const scene = kies('.buffet');
     const beeld = kies('.buffet__beeld');
@@ -224,22 +132,7 @@
     });
   }
 
-  /* ---------- 5. De sfeer ---------- */
-  function sceneSfeer() {
-    // data-tempo is hoeveel procent van de schermhoogte een beeld extra beweegt
-    alle('[data-tempo]').forEach(function (foto) {
-      const extra = function () { return Number(foto.dataset.tempo) / 100 * window.innerHeight; };
-      gsap.fromTo(foto, { y: function () { return -extra() * 0.6; } }, {
-        y: extra,
-        scrollTrigger: { trigger: '.sfeer', start: 'top bottom', end: 'bottom top', scrub: ZACHT, invalidateOnRefresh: true }
-      });
-    });
-    gsap.to('.sfeer__titel', {
-      opacity: 0, scrollTrigger: { trigger: '.sfeer', start: 'bottom 130%', end: 'bottom 100%', scrub: ZACHT }
-    });
-  }
-
-  /* ---------- 6. Schuif aan ---------- */
+  /* ---------- 3. Schuif aan ---------- */
   function sceneAanschuif() {
     const scene = kies('.aanschuif');
     gsap.fromTo(kies('.aanschuif__beeld picture'), { scale: 2.1 }, {
@@ -252,7 +145,7 @@
     });
   }
 
-  /* ---------- 7. Reserveerbalk op de telefoon ---------- */
+  /* ---------- 4. Reserveerbalk op de telefoon ---------- */
   function startReserveerbalk() {
     const balk = kies('.mobiel-actie');
     if (!balk) return;
@@ -271,10 +164,7 @@
   }
 
   sceneEntree();
-  sceneVerhaal();
-  sceneReis();
   sceneBuffet();
-  sceneSfeer();
   sceneAanschuif();
   startReserveerbalk();
 

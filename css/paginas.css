@@ -83,48 +83,32 @@
 .wegwijzer a{padding:.9rem 0;font-weight:600;text-decoration:none;white-space:nowrap}
 .wegwijzer a:hover{text-decoration:underline}
 .wegwijzer a:focus-visible{outline-offset:-3px}
+/* De menukaart: elk onderdeel dezelfde opbouw, foto links en gerechten rechts */
 .gang,.dranken-deel{scroll-margin-top:calc(var(--header) + 3.4rem)}
-.gang{display:grid}
-.gang__beeld{width:100%;height:100%;object-fit:cover;aspect-ratio:16/11}
-.gang__tekst{padding:2.4rem var(--rand) 3.4rem}
-.gang h2{font-size:clamp(2.5rem,5vw,4.8rem);margin-bottom:clamp(1.4rem,2.6vw,2.4rem)}
-.gang__lijst{list-style:none;padding:0;display:grid;gap:1.25rem 2.5rem}
-.gang h3{font-size:clamp(1.3rem,1.6vw,1.55rem);font-weight:500}
-.gang p{color:var(--muted);font-size:1rem;line-height:1.45;margin-top:.2rem;max-width:32ch}
+.gangen,.dranken-deel__binnen{max-width:70rem;margin-inline:auto;padding-inline:var(--rand)}
+.gang{display:grid;gap:1.6rem;padding-block:clamp(2.5rem,5vw,4rem);border-bottom:1px solid var(--line)}
+.gang__beeld{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.gang h2,.dranken-deel h2{font-size:clamp(2.1rem,3.4vw,3rem);margin-bottom:1.2rem}
+.gang__lijst{list-style:none;padding:0;display:grid;column-gap:3rem}
+.gang__lijst li{padding-block:.95rem;border-top:1px solid var(--line)}
+.gang h3{font-size:1.3rem;font-weight:500;line-height:1.25}
+.gang p{color:var(--muted);font-size:1rem;line-height:1.45;margin-top:.15rem}
 @media(min-width:40em){.gang__lijst{grid-template-columns:1fr 1fr}}
 @media(min-width:60em){
-  .gang{grid-template-columns:5fr 7fr;min-height:32rem}
-  .gang:nth-child(even){grid-template-columns:7fr 5fr}
-  .gang:nth-child(even) .gang__beeld{order:2}
-  .gang__beeld{position:relative;aspect-ratio:auto;height:0;min-height:100%}
-  .gang__tekst{align-self:center;padding-block:4rem}
-  .gang__lijst{gap:1.7rem 2.5rem}
+  .gang{grid-template-columns:17rem 1fr;gap:4rem;align-items:start}
+  .gang__beeld{aspect-ratio:4/5}
 }
-.allergie{padding-block:2.4rem;max-width:62ch}
-.pagina .allergie{margin-inline:var(--rand)}
-.dranken-deel{background:var(--nacht);color:var(--white);padding-block:clamp(3.5rem,8vw,7rem)}
-.dranken-deel__binnen{display:grid;gap:2.2rem}
-.dranken-deel h2{font-size:clamp(2.6rem,5.6vw,5.2rem);max-width:9ch}
-.dranken-deel__kop p{margin-top:1.2rem;color:#f1d8b8;max-width:34ch}
-.dranken-deel__kop img{display:none}
-.kaart{border-bottom:1px solid #ffffff2e}
-.kaart summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem 1.5rem;padding:1.15rem 2.4rem 1.15rem 0;position:relative}
-.kaart summary::-webkit-details-marker{display:none}
-.kaart summary::before,.kaart summary::after{content:"";position:absolute;right:.3rem;top:50%;width:1.1rem;height:1.5px;background:var(--kaars);transition:transform .25s}
-.kaart summary::after{transform:rotate(90deg)}
-.kaart[open] summary::after{transform:none}
-.kaart__naam{font:400 clamp(1.55rem,2.5vw,2.2rem)/1.15 var(--head);letter-spacing:-.02em;flex:1 1 auto}
-.kaart summary:hover .kaart__naam{color:var(--kaars)}
-.kaart__prijs{font-weight:600;color:var(--kaars)}
-.kaart .drank__lijst{padding-bottom:1.1rem}
-.kaart .drank__lijst>div{border:0;padding:.4rem 0}
-.kaart .drank__lijst dd{color:var(--white)}
-.kaart .drank__uitleg,.kaart .drank__noot{color:#dcc3a6}
-.kaart .drank__noot{margin:0;padding-bottom:1.4rem}
-@media(min-width:60em){
-  .dranken-deel__binnen{grid-template-columns:5fr 7fr;gap:clamp(3rem,7vw,8rem);align-items:start}
-  .dranken-deel__kop img{display:block;height:auto;width:min(15rem,60%);aspect-ratio:3/4;object-fit:cover;object-position:50% 60%;margin-top:2.5rem}
-}
+.allergie{padding-block:2rem;max-width:70rem;margin-inline:auto;padding-inline:var(--rand)}
+.dranken-deel{padding-block:clamp(2.5rem,5vw,4.5rem);border-top:1px solid var(--line)}
+.dranken-deel.binnen,.dranken-deel__binnen.binnen{width:auto;max-width:70rem;margin-inline:auto}
+.dranken-deel__kop{margin-bottom:2.5rem}
+.dranken-deel__kop h2{margin-bottom:.4rem}
+.dranken-deel__kop p{color:var(--muted)}
+.kaart{break-inside:avoid;margin-bottom:2.8rem}
+.kaart__naam{font:400 1.7rem/1.2 var(--head);letter-spacing:-.02em;padding-bottom:.6rem;border-bottom:2px solid var(--copper)}
+.kaart .drank__lijst>div{padding:.7rem 0}
+.kaart .drank__noot{margin-top:.8rem}
+@media(min-width:48em){.kaarten{columns:2;column-gap:4rem}}
 
 /* ---------- Bezoek ons ---------- */
 .bezoek{padding-block:clamp(3.5rem,8vw,7.5rem);display:grid;gap:3.5rem}
