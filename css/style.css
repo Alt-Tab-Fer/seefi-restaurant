@@ -45,7 +45,9 @@ address{font-style:normal}
 /* Navigation */
 .header{position:sticky;top:0;z-index:50;min-height:var(--header);background:var(--chocolate);color:var(--white);border-bottom:1px solid #ffffff22}
 .header__binnen{min-height:var(--header);display:flex;align-items:center;gap:.75rem}
-.logo{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1;flex-shrink:0;align-items:flex-start}
+.logo{display:inline-flex;align-items:center;text-decoration:none;line-height:1;flex-shrink:0}
+.logo img{display:block;width:clamp(7.5rem,22vw,9.25rem);height:3.25rem;object-fit:contain}
+.logo--footer img{width:clamp(7.5rem,30vw,9.25rem);height:3.25rem}
 .logo__naam{font:500 2rem/1 var(--head);letter-spacing:-.04em}
 .logo__sub{font-size:.59rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-top:.25rem}
 .header .logo:hover,.footer .logo:hover{color:var(--white)}

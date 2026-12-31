@@ -3,6 +3,29 @@
 Deze map komt NIET op de live site (zie .github/workflows/pages.yml).
 Vink af met [x] als iets klaar is.
 
+## Eerst doen (vanaf 31-12-2026, het liefst vóór de opening op 6 januari)
+
+### 1. Moet eerst
+- [ ] **Eigen foto van de gevel** (met de pauw) maken. Die op de site lijkt met AI gemaakt.
+- [ ] **Eigen foto van een gedekte tafel met eten** maken (onderaan de homepage).
+- [ ] **Testaanvraag reserveren** op een echte iPhone én Android. Komt de mail binnen op seefi_restaurant@hotmail.nl? Werkt Safari goed?
+- [ ] **Domein seefirestaurant.nl omzetten** (stappen hieronder bij Open punten). Eerst opzoeken: bij welk bedrijf is het geregistreerd?
+- [ ] **Daarna:** site aanmelden bij Google Search Console en de sitemap insturen. Deelplaatje in WhatsApp controleren.
+
+### 2. Daarna verbeteren
+- [ ] Per gerecht aangeven wat halal en vegetarisch is, plus allergenen (alleen wat echt klopt).
+- [ ] Foto van een dessert (er staat nu een foto zonder dessert).
+- [ ] Foto van naanbrood.
+- [ ] Eigen verhaal schrijven: wie, wanneer en waarom Seefi begon.
+- [ ] Privacyverklaring nalezen.
+- [ ] Laadsnelheid testen op een traag netwerk.
+
+### 3. Later: catering (map seefi-catering)
+- [ ] Bevestigen: gelden telefoon, e-mail, adres, KvK en btw ook voor de catering?
+- [ ] Echte menu's, gerechten, dieetopties, prijzen, drank, uurtarief, werkgebied, verhaal en reviews.
+- [ ] Vastleggen in Git, hosting (bijv. Vercel) en e-mail koppelen (Resend).
+- [ ] Daarna de verwijzing naar catering op de restaurantsite.
+
 ## Open punten
 
 - [x] **Btw-nummer toegevoegd** (NL856938300B01): in de footer van alle pagina's en in privacy.html.
