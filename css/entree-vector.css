@@ -1,0 +1,12 @@
+.entree__gevel svg {display:block;width:100%;height:100%;pointer-events:none}
+.beweeg .entree__muur {clip-path:none}
+.beweeg .entree__gevel {will-change:auto}
+.entree__gevel {top:calc(34svh - var(--gevel-hoogte) * .292)}
+@media(max-width:59.99em){
+ .entree__gevel {--gevel-breedte:max(149vw,74svh);top:calc(28svh - var(--gevel-hoogte) * .292)}
+}
+html:not(.beweeg) .entree__gevel {position:absolute;width:var(--gevel-breedte);height:var(--gevel-hoogte);left:calc(50% - var(--gevel-breedte) * .455);top:calc(31svh - var(--gevel-hoogte) * .292)}
+html:not(.beweeg) .deuren {display:block}
+html:not(.beweeg) .entree__toneel {overflow:hidden;isolation:isolate}
+html:not(.beweeg) .entree__binnen {z-index:1}
+html:not(.beweeg) .entree__toneel {padding-top:max(100svh,34rem)}
