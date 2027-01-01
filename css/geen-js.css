@@ -1,0 +1,35 @@
+/* Alleen geladen als JavaScript uit staat (zie <noscript> in de pagina's).
+   Op een telefoon staan alle menulinks dan gewoon onder elkaar. */
+@media (max-width: 59.99em) {
+  .header {
+    position: static;
+    height: auto;
+  }
+
+  .header__binnen {
+    flex-wrap: wrap;
+    padding-block: 12px;
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .nav__knop {
+    display: none;
+  }
+
+  .nav__lijst {
+    position: static;
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    flex-direction: column;
+    padding: 0;
+    gap: 8px;
+  }
+
+  .nav__lijst a {
+    display: block;
+  }
+}

@@ -1,100 +1,56 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <!-- Tekenset: zorgt dat letters als ë en é goed op het scherm komen -->
   <meta charset="UTF-8">
-  <!-- Viewport: zorgt dat de site op een telefoon niet piepklein wordt getoond -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Paginatitel: staat in het tabblad van de browser en als kop in Google -->
-  <title>Afghaans buffet, gerechten en prijzen | Seefi Apeldoorn</title>
-
-  <!-- Meta description: korte omschrijving die Google vaak onder de titel laat zien -->
-  <meta name="description" content="Ontdek het Afghaanse all-you-can-eat buffet van Seefi in Apeldoorn: Kabuli Palaw, mantu, kebab, bijgerechten en dessert. Bekijk onze buffetprijzen.">
-  <!-- Wie de site heeft gemaakt -->
-  <meta name="author" content="Fershad Seefi">
-  <!-- Robots: zoekmachines mogen deze pagina opnemen en de links volgen -->
-  <meta name="robots" content="index, follow">
-  <!-- Kleur van de adresbalk in sommige mobiele browsers -->
   <meta name="theme-color" content="#3b241b">
 
-  <!-- Open Graph: titel en tekst die verschijnen als iemand de link deelt (bijvoorbeeld in WhatsApp) -->
+  <title>Afghaans buffet, gerechten en prijzen | Seefi Apeldoorn</title>
+  <meta name="description" content="Ontdek het Afghaanse all-you-can-eat buffet van Seefi in Apeldoorn: Kabuli Palaw, mantu, kebab, bijgerechten en dessert. Bekijk onze buffetprijzen.">
+  <meta name="author" content="Fershad Seefi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seefirestaurant.nl/gerechten.html">
+
+  <!-- Sociale media -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Seefi Restaurant">
   <meta property="og:title" content="Afghaans buffet, gerechten en prijzen | Seefi Apeldoorn">
   <meta property="og:description" content="Ontdek het Afghaanse all-you-can-eat buffet van Seefi in Apeldoorn: Kabuli Palaw, mantu, kebab, bijgerechten en dessert. Bekijk onze buffetprijzen.">
   <meta property="og:url" content="https://seefirestaurant.nl/gerechten.html">
   <meta property="og:image" content="https://seefirestaurant.nl/fotos/buffet.jpg">
-  <meta property="og:site_name" content="Seefi Restaurant">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://seefirestaurant.nl/gerechten.html">
 
-  <!-- Pictogram in het tabblad: een gouden ruit, getekend als kleine SVG -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161511'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='none' stroke='%23d6b462' stroke-width='2.5'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23d6b462'/%3E%3C/svg%3E">
-  <!-- Lettertypes: staan zelf op de site (map fonts/). Preload laat de browser ze meteen ophalen. -->
+  <link rel="icon" type="image/svg+xml" href="fotos/ruit.svg">
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Onze eigen opmaak -->
   <link rel="stylesheet" href="css/style.css">
-  <!-- paginas.css: verhaal, buffet, bezoek en reserveren, in dezelfde stijl als de welkomstpagina -->
   <link rel="stylesheet" href="css/paginas.css">
+  <noscript><link rel="stylesheet" href="css/geen-js.css"></noscript>
 
-
-  <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
   <script src="js/reservation-rules.js" defer></script>
   <script src="js/main.js" defer></script>
-
-  <noscript><style>@media(max-width:59.99em){.header{position:static;height:auto}.header__binnen{flex-wrap:wrap;padding-block:12px}.nav{width:100%}.nav__knop{display:none}.nav__lijst{position:static;display:flex;visibility:visible;opacity:1;flex-direction:column;padding:0;gap:8px}.nav__lijst a{display:block}}</style></noscript>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Welkom",
-      "item": "https://seefirestaurant.nl/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Buffet en prijzen",
-      "item": "https://seefirestaurant.nl/gerechten.html"
-    }
-  ]
-}
-  </script>
 </head>
 
 <body class="met-mobiel-actie">
-  <!-- Skiplink: onzichtbaar tot je op Tab drukt. Handig voor wie de site met het toetsenbord bedient. -->
   <a class="skiplink" href="#inhoud">Direct naar de inhoud</a>
 
-  <!-- ============================================================
-       HEADER
-       Logo, belknop en navigatie. De header blijft bovenaan staan
-       als je naar beneden scrolt.
-       ============================================================ -->
   <header class="header">
     <div class="header__binnen binnen">
-
-      <!-- Logo: klik erop en je gaat terug naar boven -->
       <a class="logo" href="index.html">
         <img src="fotos/seefi-logo.svg" alt="Seefi Restaurant" width="148" height="52">
       </a>
 
-      <!-- Belknop met telefoonicoon: alleen zichtbaar op de telefoon.
-           aria-label is de tekst die een schermlezer voorleest. -->
-      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click" aria-label="Bel ons: +31 6 24 87 28 56">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click"
+         aria-label="Bel ons: +31 6 24 87 28 56">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+                d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z"/>
+        </svg>
       </a>
 
       <nav class="nav" aria-label="Hoofdmenu">
-        <!-- Menuknop: alleen zichtbaar op de telefoon.
-             aria-expanded vertelt of het menu open ("true") of dicht ("false") is.
-             main.js past dit aan, en style.css toont of verbergt het menu op basis daarvan. -->
         <button class="nav__knop" type="button" aria-expanded="false" aria-controls="nav-lijst">
           <span class="nav__streepjes" aria-hidden="true"></span>
           <span class="nav__knop-tekst">Menu</span>
@@ -105,128 +61,221 @@
           <li><a href="verhaal.html">Ons verhaal</a></li>
           <li><a href="gerechten.html" aria-current="page">Het buffet</a></li>
           <li><a href="tijden.html">Bezoek ons</a></li>
-          <li><a class="nav__reserveer knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a></li>
+          <li>
+            <a class="nav__reserveer knop knop--goud" href="reserveren.html"
+               data-conversion="reservation_click">
+              Reserveer een tafel
+            </a>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- TIJDELIJKE MELDING: elke regel verdwijnt vanzelf na de datum in data-promo-end. -->
   <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-05">
     <div class="binnen melding__binnen">
-      <p data-promo-end="2027-01-05"><strong>Tijdelijk gesloten.</strong> Vanaf woensdag 6 januari zijn we weer open.</p>
+      <p data-promo-end="2027-01-05">
+        <strong>Tijdelijk gesloten.</strong>
+        Vanaf woensdag 6 januari zijn we weer open.
+      </p>
     </div>
   </aside>
 
-
   <main id="inhoud" class="pagina">
-
     <section class="opening opening--prijs" aria-labelledby="gerechten-titel">
-      <img class="opening__beeld" src="fotos/echt-buffet.webp" alt="Lang buffet met gouden schalen, mantu, gegrilde kip en warme gerechten" width="1182" height="1478" fetchpriority="high">
+      <img class="opening__beeld" src="fotos/echt-buffet.webp"
+           alt="Lang buffet met gouden schalen, mantu, gegrilde kip en warme gerechten"
+           width="1182" height="1478" fetchpriority="high">
       <div class="opening__tekst binnen">
         <div>
           <h1 id="gerechten-titel">Het Afghaanse buffet</h1>
           <p>Twee uur onbeperkt, voor één vaste prijs.</p>
         </div>
-        <!-- PRIJZEN: de actieprijs verdwijnt vanzelf na data-promo-end. -->
         <div class="prijskaart">
-            <div class="buffetprijs">
-              <p class="buffetprijs__kop" data-promo-end="2027-01-17">
-                <strong>Januariactie</strong>
-                <span>6 t/m 17 januari 2027</span>
-              </p>
-              <dl class="prijzen">
-                <div>
-                  <dt>Volwassene</dt>
-                  <dd>
-                    <span class="buffetprijs__vast" aria-label="Normaal 33 euro">€ 33,00</span>
-                    <span class="buffetprijs__actie" data-promo-end="2027-01-17">€ 25,00</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Kind</dt>
-                  <dd>
-                    <span class="buffetprijs__vast" aria-label="Normaal 16 euro 50">€ 16,50</span>
-                    <span class="buffetprijs__actie" data-promo-end="2027-01-17">€ 13,50</span>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          <p>Per persoon. <strong>Dranken betaal je apart</strong>, vanaf € 3,25. <a href="#dranken">Drankenkaart</a></p>
-          <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
+          <div class="buffetprijs">
+            <p class="buffetprijs__kop" data-promo-end="2027-01-17">
+              <strong>Januariactie</strong>
+              <span>6 t/m 17 januari 2027</span>
+            </p>
+            <dl class="prijzen">
+              <div>
+                <dt>Volwassene</dt>
+                <dd>
+                  <span class="buffetprijs__vast" aria-label="Normaal 33 euro">€ 33,00</span>
+                  <span class="buffetprijs__actie" data-promo-end="2027-01-17">€ 25,00</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Kind</dt>
+                <dd>
+                  <span class="buffetprijs__vast" aria-label="Normaal 16 euro 50">€ 16,50</span>
+                  <span class="buffetprijs__actie" data-promo-end="2027-01-17">€ 13,50</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <p>
+            Per persoon.
+            <strong>Dranken betaal je apart</strong>, vanaf € 3,25.
+            <a href="#dranken">Drankenkaart</a>
+          </p>
+          <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">
+            Reserveer een tafel
+          </a>
         </div>
       </div>
     </section>
 
-    <nav class="wegwijzer" aria-label="Buffetcategorieën"><div class="binnen"><a href="#rijst">Rijst</a><a href="#warm">Warm</a><a href="#grill">Grill</a><a href="#bijgerechten">Bijgerechten</a><a href="#dessert">Dessert</a><a href="#dranken">Dranken</a></div></nav>
+    <nav class="wegwijzer" aria-label="Buffetcategorieën">
+      <div class="binnen">
+        <a href="#rijst">Rijst</a>
+        <a href="#warm">Warm</a>
+        <a href="#grill">Grill</a>
+        <a href="#bijgerechten">Bijgerechten</a>
+        <a href="#dessert">Dessert</a>
+        <a href="#dranken">Dranken</a>
+      </div>
+    </nav>
 
-    <!-- GERECHTEN: houd de uitleg kort, een paar woorden per gerecht is genoeg.
-         [INVULLEN: vegetarisch / halal] Voeg na controle de juiste labels toe. -->
+    <!-- Vermeld vegetarisch of halal pas na controle. -->
     <div class="gangen">
       <section class="gang" id="rijst" aria-labelledby="rijst-titel">
-        <img class="gang__beeld" src="fotos/echt-kabuli.webp" alt="Kabuli Palaw met wortelreepjes en rozijnen in een gouden buffetschaal" width="1536" height="1920" loading="lazy">
+        <img class="gang__beeld" src="fotos/echt-kabuli.webp"
+             alt="Kabuli Palaw met wortelreepjes en rozijnen in een gouden buffetschaal"
+             width="1536" height="1920" loading="lazy">
         <div class="gang__tekst">
           <h2 id="rijst-titel">Rijst</h2>
           <ul class="gang__lijst" role="list">
-            <li><h3>Kabuli Palaw</h3><p>Rijst met vlees, zoete wortel en rozijnen</p></li>
-            <li><h3>Challow</h3><p>Luchtige witte rijst</p></li>
+            <li>
+              <h3>Kabuli Palaw</h3>
+              <p>Rijst met vlees, zoete wortel en rozijnen</p>
+            </li>
+            <li>
+              <h3>Challow</h3>
+              <p>Luchtige witte rijst</p>
+            </li>
           </ul>
         </div>
       </section>
       <section class="gang" id="warm" aria-labelledby="warm-titel">
-        <img class="gang__beeld" src="fotos/echt-mantu.webp" alt="Mantu met yoghurt, linzensaus en gedroogde munt" width="1536" height="1920" loading="lazy">
+        <img class="gang__beeld" src="fotos/echt-mantu.webp"
+             alt="Mantu met yoghurt, linzensaus en gedroogde munt"
+             width="1536" height="1920" loading="lazy">
         <div class="gang__tekst">
           <h2 id="warm-titel">Warme gerechten</h2>
           <ul class="gang__lijst" role="list">
-            <li><h3>Mantu</h3><p>Gestoomde deegpakketjes met gehakt, yoghurt en tomatensaus</p></li>
-            <li><h3>Borani Banjan</h3><p>Aubergine in tomatensaus met knoflookyoghurt</p></li>
-            <li><h3>Khoresht Ghayma</h3><p>Stoofschotel met vlees en gele spliterwten</p></li>
-            <li><h3>Kofta</h3><p>Gehaktballetjes in tomatensaus</p></li>
-            <li><h3>Sabzi</h3><p>Gestoofde spinazie met ui en knoflook</p></li>
-            <li><h3>Ghorme Kachalu</h3><p>Aardappelstoof met ui en tomaat</p></li>
-            <li><h3>Kachalu dash-i</h3><p>Kruidige aardappelen uit de oven</p></li>
-            <li><h3>Chips</h3><p>Patat</p></li>
+            <li>
+              <h3>Mantu</h3>
+              <p>Gestoomde deegpakketjes met gehakt, yoghurt en tomatensaus</p>
+            </li>
+            <li>
+              <h3>Borani Banjan</h3>
+              <p>Aubergine in tomatensaus met knoflookyoghurt</p>
+            </li>
+            <li>
+              <h3>Khoresht Ghayma</h3>
+              <p>Stoofschotel met vlees en gele spliterwten</p>
+            </li>
+            <li>
+              <h3>Kofta</h3>
+              <p>Gehaktballetjes in tomatensaus</p>
+            </li>
+            <li>
+              <h3>Sabzi</h3>
+              <p>Gestoofde spinazie met ui en knoflook</p>
+            </li>
+            <li>
+              <h3>Ghorme Kachalu</h3>
+              <p>Aardappelstoof met ui en tomaat</p>
+            </li>
+            <li>
+              <h3>Kachalu dash-i</h3>
+              <p>Kruidige aardappelen uit de oven</p>
+            </li>
+            <li>
+              <h3>Chips</h3>
+              <p>Patat</p>
+            </li>
           </ul>
         </div>
       </section>
       <section class="gang" id="grill" aria-labelledby="grill-titel">
-        <img class="gang__beeld" src="fotos/echt-kip.webp" alt="Gegrilde kip in gouden buffetschalen" width="1536" height="1920" loading="lazy">
+        <img class="gang__beeld" src="fotos/echt-kip.webp"
+             alt="Gegrilde kip in gouden buffetschalen" width="1536" height="1920" loading="lazy">
         <div class="gang__tekst">
           <h2 id="grill-titel">Grill en oven</h2>
           <ul class="gang__lijst" role="list">
-            <li><h3>Kabab-e Kubida</h3><p>Spiesen van gekruid gehakt en ui</p></li>
-            <li><h3>Kabab-e Murgh</h3><p>Gemarineerde kip van de grill</p></li>
-            <li><h3>Kebab-e Gorjah</h3><p>Van de grill, vraag ons naar de ingrediënten</p></li>
-            <li><h3>Morg-e Dashi</h3><p>Gekruide kip uit de oven</p></li>
+            <li>
+              <h3>Kabab-e Kubida</h3>
+              <p>Spiesen van gekruid gehakt en ui</p>
+            </li>
+            <li>
+              <h3>Kabab-e Murgh</h3>
+              <p>Gemarineerde kip van de grill</p>
+            </li>
+            <li>
+              <h3>Kebab-e Gorjah</h3>
+              <p>Van de grill, vraag ons naar de ingrediënten</p>
+            </li>
+            <li>
+              <h3>Morg-e Dashi</h3>
+              <p>Gekruide kip uit de oven</p>
+            </li>
           </ul>
         </div>
       </section>
       <section class="gang" id="bijgerechten" aria-labelledby="bijgerechten-titel">
-        <img class="gang__beeld" src="fotos/echt-salades.webp" alt="Mast-o-Khiar, salade, olijven en groene saus" width="1536" height="1920" loading="lazy">
+        <img class="gang__beeld" src="fotos/echt-salades.webp"
+             alt="Mast-o-Khiar, salade, olijven en groene saus"
+             width="1536" height="1920" loading="lazy">
         <div class="gang__tekst">
           <h2 id="bijgerechten-titel">Koud en bijgerechten</h2>
           <ul class="gang__lijst" role="list">
-            <li><h3>Mast-o-Khiar</h3><p>Yoghurt met komkommer en munt</p></li>
-            <li><h3>Salatte</h3><p>Tomaat, komkommer en ui</p></li>
-            <li><h3>Zaitoon</h3><p>Olijven</p></li>
-            <li><h3>Naan</h3><p>Afghaans platbrood</p></li>
+            <li>
+              <h3>Mast-o-Khiar</h3>
+              <p>Yoghurt met komkommer en munt</p>
+            </li>
+            <li>
+              <h3>Salatte</h3>
+              <p>Tomaat, komkommer en ui</p>
+            </li>
+            <li>
+              <h3>Zaitoon</h3>
+              <p>Olijven</p>
+            </li>
+            <li>
+              <h3>Naan</h3>
+              <p>Afghaans platbrood</p>
+            </li>
           </ul>
         </div>
       </section>
       <section class="gang" id="dessert" aria-labelledby="dessert-titel">
-        <img class="gang__beeld" src="fotos/echt-goud.webp" alt="Gouden buffetschalen met warme gerechten naast orchideeën" width="847" height="1059" loading="lazy">
+        <img class="gang__beeld" src="fotos/echt-goud.webp"
+             alt="Gouden buffetschalen met warme gerechten naast orchideeën"
+             width="847" height="1059" loading="lazy">
         <div class="gang__tekst">
           <h2 id="dessert-titel">Dessert</h2>
           <ul class="gang__lijst" role="list">
-            <li><h3>Firni</h3><p>Melkpudding met kardemom en rozenwater</p></li>
-            <li><h3>Miwa-e Tazeh</h3><p>Vers fruit</p></li>
+            <li>
+              <h3>Firni</h3>
+              <p>Melkpudding met kardemom en rozenwater</p>
+            </li>
+            <li>
+              <h3>Miwa-e Tazeh</h3>
+              <p>Vers fruit</p>
+            </li>
           </ul>
         </div>
       </section>
     </div>
-    <p class="allergie binnen"><strong>Allergie of dieetwens?</strong> Meld het bij onze medewerkers. Zij vertellen je welke allergenen in onze gerechten en dranken zitten en wat er vegetarisch of halal is.</p>
+    <p class="allergie binnen">
+      <strong>Allergie of dieetwens?</strong>
+      Meld het bij onze medewerkers. Zij vertellen je welke allergenen in onze gerechten en
+      dranken zitten en wat er vegetarisch of halal is.
+    </p>
 
-    <!-- DRANKENKAART: pas hier namen en prijzen aan. Alles staat direct open. -->
+    <!-- Drankenkaart -->
     <section class="dranken-deel" id="dranken" aria-labelledby="dranken-titel">
       <div class="dranken-deel__binnen binnen">
         <div class="dranken-deel__kop">
@@ -237,58 +286,140 @@
           <div class="kaart">
             <h3 class="kaart__naam">Frisdranken</h3>
             <dl class="drank__lijst">
-                <div><dt>Alle frisdranken<span class="drank__uitleg">Cola · Cola Zero · Fanta · Sprite · Cassis · Fuze Tea Green Tea · Fuze Tea Sparkling Lemon · Chaudfontaine · Chaudfontaine Sparkling · Bitter Lemon · Tonic · Rivella · Ginger Ale · Appelsap · Sinaasappelsap</span></dt><dd>€ 3,50</dd></div>
-              </dl>
+              <div>
+                <dt>
+                  Alle frisdranken
+                  <span class="drank__uitleg">
+                    Cola · Cola Zero · Fanta · Sprite · Cassis · Fuze Tea Green Tea · Fuze Tea
+                    Sparkling Lemon · Chaudfontaine · Chaudfontaine Sparkling · Bitter Lemon ·
+                    Tonic · Rivella · Ginger Ale · Appelsap · Sinaasappelsap
+                  </span>
+                </dt>
+                <dd>€ 3,50</dd>
+              </div>
+            </dl>
           </div>
           <div class="kaart">
             <h3 class="kaart__naam">Afghaanse drankjes</h3>
             <dl class="drank__lijst">
-                <div><dt>Doogh<span class="drank__uitleg">Traditioneel Afghaans yoghurtdrankje met munt.</span></dt><dd>€ 3,50</dd></div>
-                <div><dt>Doogh ba Khiyar<span class="drank__uitleg">Traditioneel Afghaans yoghurtdrankje met komkommer en munt.</span></dt><dd>€ 4,00</dd></div>
-              </dl>
+              <div>
+                <dt>
+                  Doogh
+                  <span class="drank__uitleg">Traditioneel Afghaans yoghurtdrankje met munt.</span>
+                </dt>
+                <dd>€ 3,50</dd>
+              </div>
+              <div>
+                <dt>
+                  Doogh ba Khiyar
+                  <span class="drank__uitleg">
+                    Traditioneel Afghaans yoghurtdrankje met komkommer en munt.
+                  </span>
+                </dt>
+                <dd>€ 4,00</dd>
+              </div>
+            </dl>
           </div>
           <div class="kaart">
             <h3 class="kaart__naam">Mocktails</h3>
             <dl class="drank__lijst">
-                <div><dt>Mint to Be<span class="drank__uitleg">Mojito</span></dt><dd>€ 7,00</dd></div>
-                <div><dt>Aqua Kiss<span class="drank__uitleg">Blue Curaçao</span></dt><dd>€ 7,50</dd></div>
-                <div><dt>Berrylicious<span class="drank__uitleg">Aardbei</span></dt><dd>€ 7,50</dd></div>
-                <div><dt>Watermelon Rush<span class="drank__uitleg">Watermeloen</span></dt><dd>€ 8,00</dd></div>
-                <div><dt>Passion Fever<span class="drank__uitleg">Passievrucht</span></dt><dd>€ 8,00</dd></div>
-              </dl>
+              <div>
+                <dt>
+                  Mint to Be
+                  <span class="drank__uitleg">Mojito</span>
+                </dt>
+                <dd>€ 7,00</dd>
+              </div>
+              <div>
+                <dt>
+                  Aqua Kiss
+                  <span class="drank__uitleg">Blue Curaçao</span>
+                </dt>
+                <dd>€ 7,50</dd>
+              </div>
+              <div>
+                <dt>
+                  Berrylicious
+                  <span class="drank__uitleg">Aardbei</span>
+                </dt>
+                <dd>€ 7,50</dd>
+              </div>
+              <div>
+                <dt>
+                  Watermelon Rush
+                  <span class="drank__uitleg">Watermeloen</span>
+                </dt>
+                <dd>€ 8,00</dd>
+              </div>
+              <div>
+                <dt>
+                  Passion Fever
+                  <span class="drank__uitleg">Passievrucht</span>
+                </dt>
+                <dd>€ 8,00</dd>
+              </div>
+            </dl>
           </div>
           <div class="kaart">
             <h3 class="kaart__naam">Warme dranken</h3>
             <dl class="drank__lijst">
-                <div><dt>Zwarte thee</dt><dd>€ 3,50</dd></div>
-                <div><dt>Muntthee</dt><dd>€ 4,00</dd></div>
-                <div><dt>Saffraanthee</dt><dd>€ 5,00</dd></div>
-                <div><dt>Koffie</dt><dd>€ 3,25</dd></div>
-                <div><dt>Cappuccino</dt><dd>€ 3,50</dd></div>
-                <div><dt>Espresso</dt><dd>€ 3,25</dd></div>
-                <div><dt>Latte</dt><dd>€ 3,75</dd></div>
-              </dl>
+              <div>
+                <dt>Zwarte thee</dt>
+                <dd>€ 3,50</dd>
+              </div>
+              <div>
+                <dt>Muntthee</dt>
+                <dd>€ 4,00</dd>
+              </div>
+              <div>
+                <dt>Saffraanthee</dt>
+                <dd>€ 5,00</dd>
+              </div>
+              <div>
+                <dt>Koffie</dt>
+                <dd>€ 3,25</dd>
+              </div>
+              <div>
+                <dt>Cappuccino</dt>
+                <dd>€ 3,50</dd>
+              </div>
+              <div>
+                <dt>Espresso</dt>
+                <dd>€ 3,25</dd>
+              </div>
+              <div>
+                <dt>Latte</dt>
+                <dd>€ 3,75</dd>
+              </div>
+            </dl>
           </div>
           <div class="kaart">
             <h3 class="kaart__naam">Matcha</h3>
             <dl class="drank__lijst">
-                <div><dt>Matcha latte</dt><dd>€ 5,50</dd></div>
-                <div><dt>Matcha aardbei</dt><dd>€ 6,50</dd></div>
-                <div><dt>Matcha mango</dt><dd>€ 6,50</dd></div>
-                <div><dt>Matcha vanille</dt><dd>€ 6,50</dd></div>
-              </dl>
-              <p class="drank__noot">Melkkeuze: halfvolle melk, kokosmelk, amandelmelk of havermelk.</p>
+              <div>
+                <dt>Matcha latte</dt>
+                <dd>€ 5,50</dd>
+              </div>
+              <div>
+                <dt>Matcha aardbei</dt>
+                <dd>€ 6,50</dd>
+              </div>
+              <div>
+                <dt>Matcha mango</dt>
+                <dd>€ 6,50</dd>
+              </div>
+              <div>
+                <dt>Matcha vanille</dt>
+                <dd>€ 6,50</dd>
+              </div>
+            </dl>
+            <p class="drank__noot">Melkkeuze: halfvolle melk, kokosmelk, amandelmelk of havermelk.</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-
-  <!-- ============================================================
-       6. FOOTER
-       Contactgegevens, openingstijden en social media.
-       ============================================================ -->
   <footer class="footer">
     <div class="binnen footer__compact">
       <a class="logo logo--footer" href="index.html">
@@ -301,15 +432,45 @@
       <div class="footer__contact">
         <a href="tel:+31624872856" data-conversion="phone_click">+31 6 24 87 28 56</a>
         <a href="mailto:seefi_restaurant@hotmail.nl">E-mail</a>
-        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">
+          Instagram
+        </a>
         <a href="https://www.tiktok.com/@seefirestaurant" target="_blank" rel="noopener">TikTok</a>
       </div>
-      <small class="footer__copyright">© <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 · <a href="privacy.html">Privacy</a></small>
+      <small class="footer__copyright">
+        © <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 ·
+        <a href="privacy.html">Privacy</a>
+      </small>
     </div>
   </footer>
+
   <nav class="mobiel-actie" aria-label="Snel reserveren">
-    <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
+    <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">
+      Reserveer een tafel
+    </a>
     <a class="knop knop--lijn" href="tel:+31624872856" data-conversion="phone_click">Bel ons</a>
   </nav>
+
+  <!-- SEO · JSON-LD -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Welkom",
+          "item": "https://seefirestaurant.nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Buffet en prijzen",
+          "item": "https://seefirestaurant.nl/gerechten.html"
+        }
+      ]
+    }
+  </script>
 </body>
 </html>

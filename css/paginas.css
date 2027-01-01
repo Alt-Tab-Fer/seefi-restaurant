@@ -2,186 +2,961 @@
    Voor verhaal.html, gerechten.html, tijden.html en reserveren.html.
    Zelfde taal als de welkomstpagina: grote letters, foto's tot aan de rand,
    donker hout en kaarslicht. Basiskleuren en letters komen uit style.css. */
-:root{--nacht:#1b0f09;--kaars:#e9bd83;--rand:clamp(1.25rem,4vw,4.5rem)}
-.binnen{width:auto;max-width:92rem;margin-inline:var(--rand)}
-@media(min-width:101rem){.pagina .binnen{margin-inline:auto;width:calc(100% - 2*var(--rand))}}
-.pagina h1,.pagina h2{font-weight:400;letter-spacing:-.035em;line-height:1}
-.pagina .knop{border-radius:3px}
-.header,.footer{background:var(--nacht)}
-.header .binnen,.melding .binnen,.footer .binnen{max-width:none}
-.pagina h1+p{margin-top:1rem}
-@media(min-width:60em){.nav__lijst{background:none}}
-.melding{order:-1;position:relative;z-index:51}
-.mobiel-actie{background:var(--nacht);border-color:#ffffff1f}
-.mobiel-actie .knop{border-radius:3px}
-.mobiel-actie .knop--goud{background:var(--gold);color:var(--ink)}
-.mobiel-actie .knop--lijn{color:var(--white);border-color:#ffffff66}
-
-/* ---------- Opening: foto over het hele scherm ---------- */
-.opening,.uitnodiging{position:relative;isolation:isolate;overflow:hidden;background:var(--nacht);color:var(--white);display:flex;align-items:flex-end}
-.opening{min-height:clamp(26rem,60svh,40rem)}
-@media(min-width:60em){.opening{min-height:clamp(30rem,78svh,52rem)}}
-.opening__beeld,.opening__beeld img,.uitnodiging__beeld{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.opening__beeld,.uitnodiging__beeld{z-index:-2}
-.opening::after,.uitnodiging::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#1b0f09f2,#1b0f0999 38%,#1b0f0926 78%)}
-.opening__tekst{flex:1;padding-block:7rem clamp(2rem,6vh,4.5rem);display:grid;gap:1.4rem}
-.pagina .opening h1{font-size:clamp(3.1rem,9vw,8.6rem);line-height:.95;max-width:11ch}
-.opening__tekst p{font-size:1.15rem}
-.opening .status{color:var(--white);font-size:1.1rem;font-weight:600}
-.opening .status__stip{border-color:var(--kaars)}
-.opening .status--open .status__stip{background:#8fc06f;border-color:#8fc06f}
-.opening--gevel .opening__beeld img{object-position:50% 33%}
-.pagina .opening .knop--goud,.pagina .uitnodiging .knop--goud{background:var(--gold);color:var(--ink)}
-.pagina .opening .knop--goud:hover,.pagina .uitnodiging .knop--goud:hover{background:#f7d8ac}
-.uitnodiging .knop--lijn{color:var(--white);border-color:#fff6e8bd}
-.uitnodiging .knop--lijn:hover{background:#ffffff1f;color:var(--white)}
-.opening a:focus-visible,.uitnodiging a:focus-visible,.dranken-deel :focus-visible,.tafel__welkom a:focus-visible{outline-color:var(--gold)}
-.uitnodiging{min-height:clamp(26rem,70svh,44rem)}
-.uitnodiging__tekst{flex:1;padding-block:6rem clamp(2.5rem,7vh,4.5rem)}
-.uitnodiging h2{font-size:clamp(2.8rem,7.5vw,7rem);max-width:10ch;margin-bottom:1.6rem}
-
-/* ---------- Ons verhaal ---------- */
-.belofte{padding-block:clamp(4.5rem,13vw,11rem);display:grid;gap:2rem}
-.belofte__groot{font:400 clamp(2.3rem,5.6vw,5.4rem)/1.06 var(--head);letter-spacing:-.035em;max-width:17ch;text-wrap:balance}
-.belofte__klein{font-size:clamp(1.1rem,1.5vw,1.35rem);max-width:34ch;color:var(--muted)}
-@media(min-width:60em){.belofte{grid-template-columns:1fr auto;align-items:end;gap:4rem}}
-.avond{background:var(--nacht);color:var(--white);padding-block:clamp(4rem,9vw,8rem)}
-.avond h2{font-size:clamp(2.6rem,6.4vw,6rem);max-width:12ch}
-.avond__lijst{list-style:none;padding:0;margin:clamp(2.5rem,6vw,5rem) 0 0;display:grid;gap:3rem}
-.avond__deel img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.avond__deel h3{font-size:clamp(1.8rem,2.6vw,2.5rem);font-weight:400;margin:1.3rem 0 .5rem}
-.avond__deel p{color:#f1d8b8;max-width:32ch}
-.avond__deel--staand img{object-position:50% 72%}
-@media(min-width:60em){
-  .avond__lijst{grid-template-columns:4fr 5fr 4fr;gap:clamp(1.5rem,3.5vw,4rem);align-items:start}
-  .avond__deel--staand img{aspect-ratio:3/4;object-position:50% 100%}
-  .avond__deel--laag{margin-top:7rem}
-  .avond__deel--laag img{aspect-ratio:1}
+:root {
+  --nacht: #1b0f09;
+  --kaars: #e9bd83;
+  --rand: clamp(1.25rem, 4vw, 4.5rem);
 }
 
-/* ---------- Het buffet ---------- */
-.opening--prijs .opening__beeld{object-position:50% 40%}
-.prijskaart{background:var(--paper);color:var(--ink);padding:1.15rem;border-radius:3px;max-width:27rem}
-.prijskaart>p{font-size:1rem;line-height:1.5;margin:1rem 0}
-.prijskaart .knop{width:100%}
-.pagina .prijskaart .knop--goud{background:var(--copper);color:var(--white)}
-.pagina .prijskaart .knop--goud:hover{background:#673719}
-.opening .prijskaart a:focus-visible{outline-color:var(--focus)}
-.buffetprijs__kop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;background:var(--copper);color:var(--white);margin:-1.15rem -1.15rem 1.1rem;padding:.75rem 1.15rem;border-radius:3px 3px 0 0}
-.opening__tekst .buffetprijs__kop{font-size:1rem}
-.buffetprijs .prijzen{border:0;background:none;border-radius:0}
-.buffetprijs .prijzen>div{padding:0}
-.buffetprijs .prijzen>div+div{border-left:1px solid var(--line);border-top:0;padding-left:1.15rem}
-.buffetprijs .prijzen{grid-template-columns:repeat(2,minmax(0,1fr))}
-.buffetprijs dd{margin:.2rem 0 0;font-size:clamp(2rem,3vw,2.6rem);line-height:1.1}
-.buffetprijs dd span{display:block;white-space:nowrap}
-.buffetprijs__actie{color:var(--copper)}
-.buffetprijs dd:has(.buffetprijs__actie:not([hidden])) .buffetprijs__vast{font:500 1rem/1.5 var(--body);color:var(--muted);text-decoration:line-through}
-@media(min-width:60em){.opening--prijs .opening__tekst{grid-template-columns:1fr 25rem;align-items:end;gap:3rem}}
-.wegwijzer{position:sticky;top:var(--header);z-index:30;background:var(--cream);border-bottom:1px solid var(--line)}
-.wegwijzer .binnen{display:flex;gap:clamp(1.3rem,3vw,2.6rem);overflow-x:auto;scrollbar-width:none}
-.wegwijzer a{padding:.9rem 0;font-weight:600;text-decoration:none;white-space:nowrap}
-.wegwijzer a:hover{text-decoration:underline}
-.wegwijzer a:focus-visible{outline-offset:-3px}
+.binnen {
+  width: auto;
+  max-width: 92rem;
+  margin-inline: var(--rand);
+}
+
+@media (min-width: 101rem) {
+  .pagina .binnen {
+    margin-inline: auto;
+    width: calc(100% - 2 * var(--rand));
+  }
+}
+
+.pagina h1,
+.pagina h2 {
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.pagina .knop {
+  border-radius: 3px;
+}
+
+.header,
+.footer {
+  background: var(--nacht);
+}
+
+.header .binnen,
+.melding .binnen,
+.footer .binnen {
+  max-width: none;
+}
+
+.pagina h1 + p {
+  margin-top: 1rem;
+}
+
+@media (min-width: 60em) {
+  .nav__lijst {
+    background: none;
+  }
+}
+
+.melding {
+  order: -1;
+  position: relative;
+  z-index: 51;
+}
+
+.mobiel-actie {
+  background: var(--nacht);
+  border-color: #ffffff1f;
+}
+
+.mobiel-actie .knop {
+  border-radius: 3px;
+}
+
+.mobiel-actie .knop--goud {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.mobiel-actie .knop--lijn {
+  color: var(--white);
+  border-color: #ffffff66;
+}
+
+/* Opening: foto over het hele scherm */
+.opening,
+.uitnodiging {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--nacht);
+  color: var(--white);
+  display: flex;
+  align-items: flex-end;
+}
+
+.opening {
+  min-height: clamp(26rem, 60svh, 40rem);
+}
+
+@media (min-width: 60em) {
+  .opening {
+    min-height: clamp(30rem, 78svh, 52rem);
+  }
+}
+
+.opening__beeld,
+.opening__beeld img,
+.uitnodiging__beeld {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.opening__beeld,
+.uitnodiging__beeld {
+  z-index: -2;
+}
+
+.opening::after,
+.uitnodiging::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #1b0f09f2, #1b0f0999 38%, #1b0f0926 78%);
+}
+
+.opening__tekst {
+  flex: 1;
+  padding-block: 7rem clamp(2rem, 6vh, 4.5rem);
+  display: grid;
+  gap: 1.4rem;
+}
+
+.pagina .opening h1 {
+  font-size: clamp(3.1rem, 9vw, 8.6rem);
+  line-height: 0.95;
+  max-width: 11ch;
+}
+
+.opening__tekst p {
+  font-size: 1.15rem;
+}
+
+.opening .status {
+  color: var(--white);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.opening .status__stip {
+  border-color: var(--kaars);
+}
+
+.opening .status--open .status__stip {
+  background: #8fc06f;
+  border-color: #8fc06f;
+}
+
+.opening--gevel .opening__beeld img {
+  object-position: 50% 33%;
+}
+
+.pagina .opening .knop--goud,
+.pagina .uitnodiging .knop--goud {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.pagina .opening .knop--goud:hover,
+.pagina .uitnodiging .knop--goud:hover {
+  background: #f7d8ac;
+}
+
+.uitnodiging .knop--lijn {
+  color: var(--white);
+  border-color: #fff6e8bd;
+}
+
+.uitnodiging .knop--lijn:hover {
+  background: #ffffff1f;
+  color: var(--white);
+}
+
+.opening a:focus-visible,
+.uitnodiging a:focus-visible,
+.dranken-deel :focus-visible,
+.tafel__welkom a:focus-visible {
+  outline-color: var(--gold);
+}
+
+.uitnodiging {
+  min-height: clamp(26rem, 70svh, 44rem);
+}
+
+.uitnodiging__tekst {
+  flex: 1;
+  padding-block: 6rem clamp(2.5rem, 7vh, 4.5rem);
+}
+
+.uitnodiging h2 {
+  font-size: clamp(2.8rem, 7.5vw, 7rem);
+  max-width: 10ch;
+  margin-bottom: 1.6rem;
+}
+
+/* Ons verhaal */
+.belofte {
+  padding-block: clamp(4.5rem, 13vw, 11rem);
+  display: grid;
+  gap: 2rem;
+}
+
+.belofte__groot {
+  font: 400 clamp(2.3rem, 5.6vw, 5.4rem)/1.06 var(--head);
+  letter-spacing: -0.035em;
+  max-width: 17ch;
+  text-wrap: balance;
+}
+
+.belofte__klein {
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  max-width: 34ch;
+  color: var(--muted);
+}
+
+@media (min-width: 60em) {
+  .belofte {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 4rem;
+  }
+}
+
+.avond {
+  background: var(--nacht);
+  color: var(--white);
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+.avond h2 {
+  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  max-width: 12ch;
+}
+
+.avond__lijst {
+  list-style: none;
+  padding: 0;
+  margin: clamp(2.5rem, 6vw, 5rem) 0 0;
+  display: grid;
+  gap: 3rem;
+}
+
+.avond__deel img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.avond__deel h3 {
+  font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+  font-weight: 400;
+  margin: 1.3rem 0 0.5rem;
+}
+
+.avond__deel p {
+  color: #f1d8b8;
+  max-width: 32ch;
+}
+
+.avond__deel--staand img {
+  object-position: 50% 72%;
+}
+
+@media (min-width: 60em) {
+  .avond__lijst {
+    grid-template-columns: 4fr 5fr 4fr;
+    gap: clamp(1.5rem, 3.5vw, 4rem);
+    align-items: start;
+  }
+
+  .avond__deel--staand img {
+    aspect-ratio: 3/4;
+    object-position: 50% 100%;
+  }
+
+  .avond__deel--laag {
+    margin-top: 7rem;
+  }
+
+  .avond__deel--laag img {
+    aspect-ratio: 1;
+  }
+}
+
+/* Het buffet */
+.opening--prijs .opening__beeld {
+  object-position: 50% 40%;
+}
+
+.prijskaart {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.15rem;
+  border-radius: 3px;
+  max-width: 27rem;
+}
+
+.prijskaart > p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 1rem 0;
+}
+
+.prijskaart .knop {
+  width: 100%;
+}
+
+.pagina .prijskaart .knop--goud {
+  background: var(--copper);
+  color: var(--white);
+}
+
+.pagina .prijskaart .knop--goud:hover {
+  background: #673719;
+}
+
+.opening .prijskaart a:focus-visible {
+  outline-color: var(--focus);
+}
+
+.buffetprijs__kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  background: var(--copper);
+  color: var(--white);
+  margin: -1.15rem -1.15rem 1.1rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: 3px 3px 0 0;
+}
+
+.opening__tekst .buffetprijs__kop {
+  font-size: 1rem;
+}
+
+.buffetprijs .prijzen {
+  border: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.buffetprijs .prijzen > div {
+  padding: 0;
+}
+
+.buffetprijs .prijzen > div + div {
+  border-left: 1px solid var(--line);
+  border-top: 0;
+  padding-left: 1.15rem;
+}
+
+.buffetprijs .prijzen {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.buffetprijs dd {
+  margin: 0.2rem 0 0;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.buffetprijs dd span {
+  display: block;
+  white-space: nowrap;
+}
+
+.buffetprijs__actie {
+  color: var(--copper);
+}
+
+.buffetprijs dd:has(.buffetprijs__actie:not([hidden])) .buffetprijs__vast {
+  font: 500 1rem/1.5 var(--body);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+@media (min-width: 60em) {
+  .opening--prijs .opening__tekst {
+    grid-template-columns: 1fr 25rem;
+    align-items: end;
+    gap: 3rem;
+  }
+}
+
+.wegwijzer {
+  position: sticky;
+  top: var(--header);
+  z-index: 30;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+
+.wegwijzer .binnen {
+  display: flex;
+  gap: clamp(1.3rem, 3vw, 2.6rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wegwijzer a {
+  padding: 0.9rem 0;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wegwijzer a:hover {
+  text-decoration: underline;
+}
+
+.wegwijzer a:focus-visible {
+  outline-offset: -3px;
+}
+
 /* De menukaart: elk onderdeel dezelfde opbouw, foto links en gerechten rechts */
-.gang,.dranken-deel{scroll-margin-top:calc(var(--header) + 3.4rem)}
-.gangen,.dranken-deel__binnen{max-width:70rem;margin-inline:auto;padding-inline:var(--rand)}
-.gang{display:grid;gap:1.6rem;padding-block:clamp(2.5rem,5vw,4rem);border-bottom:1px solid var(--line)}
-.gang__beeld{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
-.gang h2,.dranken-deel h2{font-size:clamp(2.1rem,3.4vw,3rem);margin-bottom:1.2rem}
-.gang__lijst{list-style:none;padding:0;display:grid;column-gap:3rem}
-.gang__lijst li{padding-block:.95rem;border-top:1px solid var(--line)}
-.gang h3{font-size:1.3rem;font-weight:500;line-height:1.25}
-.gang p{color:var(--muted);font-size:1rem;line-height:1.45;margin-top:.15rem}
-@media(min-width:40em){.gang__lijst{grid-template-columns:1fr 1fr}}
-@media(min-width:60em){
-  .gang{grid-template-columns:17rem 1fr;gap:4rem;align-items:start}
-  .gang__beeld{aspect-ratio:4/5}
+.gang,
+.dranken-deel {
+  scroll-margin-top: calc(var(--header) + 3.4rem);
 }
-.allergie{padding-block:2rem;max-width:70rem;margin-inline:auto;padding-inline:var(--rand)}
-.dranken-deel{padding-block:clamp(2.5rem,5vw,4.5rem);border-top:1px solid var(--line)}
-.dranken-deel.binnen,.dranken-deel__binnen.binnen{width:auto;max-width:70rem;margin-inline:auto}
-.dranken-deel__kop{margin-bottom:2.5rem}
-.dranken-deel__kop h2{margin-bottom:.4rem}
-.dranken-deel__kop p{color:var(--muted)}
-.kaart{break-inside:avoid;margin-bottom:2.8rem}
-.kaart__naam{font:400 1.7rem/1.2 var(--head);letter-spacing:-.02em;padding-bottom:.6rem;border-bottom:2px solid var(--copper)}
-.kaart .drank__lijst>div{padding:.7rem 0}
-.kaart .drank__noot{margin-top:.8rem}
-@media(min-width:48em){.kaarten{columns:2;column-gap:4rem}}
 
-/* ---------- Bezoek ons ---------- */
-.bezoek{padding-block:clamp(3.5rem,8vw,7.5rem);display:grid;gap:3.5rem}
-.bezoek h2{font-size:clamp(2.2rem,3.8vw,3.6rem)}
-.bezoek address{font:400 clamp(1.45rem,2.1vw,2rem)/1.35 var(--head);margin:1.3rem 0 1.7rem}
-.bezoek .knop--goud{background:var(--copper)}
-.bezoek__pauw{margin-top:2.6rem;display:grid;grid-template-columns:minmax(0,11rem) 1fr;gap:1.3rem;align-items:end}
-.bezoek__pauw img{width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;object-position:50% 32%}
-.bezoek__pauw figcaption{font:400 1.35rem/1.25 var(--head);max-width:13ch}
-.bezoek__tijdelijk{margin-top:1.2rem;font-weight:600;max-width:46ch}
-.bezoek .tijden__tabel{font-size:1.1rem;margin-top:1.1rem}
-.bezoek .tijden__tabel th,.bezoek .tijden__tabel td{padding:.8rem 0}
-.bezoek .tijden__tabel .is-vandaag th::after{font-size:.9rem;font-weight:500}
-.bezoek .bezoek__weten{margin-top:3.4rem;font-size:clamp(1.8rem,2.6vw,2.4rem)}
-.weetjes{margin-top:1.2rem;display:grid;gap:1.1rem}
-.weetjes dt{font-weight:700}
-.weetjes dd{color:var(--muted)}
-@media(min-width:40em){.weetjes>div{display:grid;grid-template-columns:12rem 1fr;gap:1rem}}
-@media(min-width:60em){.bezoek{grid-template-columns:5fr 6fr;gap:clamp(3rem,8vw,9rem);align-items:start}.bezoek__pauw{grid-template-columns:minmax(0,15rem) 1fr}}
+.gangen,
+.dranken-deel__binnen {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: var(--rand);
+}
 
-/* ---------- Reserveren ---------- */
-.tafel{display:grid}
-.tafel__welkom{position:relative;isolation:isolate;overflow:hidden;background:var(--nacht);color:var(--white);display:flex;align-items:flex-end;min-height:19rem}
-.tafel__beeld{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.tafel__welkom::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#1b0f09,#1b0f09a6 45%,#1b0f0914 85%)}
-.tafel__tekst{padding:5rem var(--rand) 1.8rem}
-.tafel h1{font-size:clamp(2.9rem,5.4vw,5.4rem);line-height:.97;max-width:8ch;margin-bottom:1rem}
-.tafel__tekst p{font-size:1.1rem;max-width:32ch}
-.tafel__bel{margin-top:.5rem;color:#f1d8b8}
-.tafel__bel a{color:var(--white);font-weight:600;white-space:nowrap}
-.tafel__bel a:hover{color:var(--kaars)}
-.tafel__formulier{padding:2.2rem var(--rand) 3rem}
-.tafel__vak{max-width:40rem;margin-inline:auto}
-.tafel .reserveer-stap{border:0;padding:0;margin:0 0 2.3rem}
-.tafel .reserveer-stap legend{font-size:clamp(1.55rem,2.3vw,2rem);font-weight:400;padding-bottom:.9rem}
-.personen-knoppen{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.45rem}
-.personen-knoppen button,.tafel .reserveer-dag,.tafel .reserveer-slot,.tafel .week-knop{border:1px solid #c8b095;border-radius:3px;background:var(--paper);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
-.personen-knoppen button{min-height:3.1rem;padding:0;font:600 1.1rem/1 var(--body)}
-.tafel .reserveer-dag{min-height:4.6rem}
-.tafel .reserveer-dag strong{font:500 1.5rem/1.1 var(--head)}
-.tafel .reserveer-dag span{font-size:.85rem}
-.tafel .reserveer-dag span[data-status]{font-size:.75rem}
-.tafel .reserveer-tijden{grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
-.tafel .reserveer-slot{min-height:3.1rem}
-.tafel .reserveer-dagen{gap:.45rem}
-.personen-knoppen button:hover,.tafel .reserveer-dag:not(:disabled):hover,.tafel .reserveer-slot:not(:disabled):hover{border-color:var(--copper);background:#f7e3c6}
-.tafel .reserveer-dag:disabled,.tafel .reserveer-slot:disabled{background:none;border-color:transparent;color:#7a6555}
-.tafel button[aria-pressed=true],.tafel button[aria-pressed=true]:hover{background:var(--copper)!important;border-color:var(--copper)!important;color:var(--white)!important;box-shadow:none}
-.tafel .reserveer-week{margin-bottom:.8rem}
-.tafel .reserveer-week strong{font-size:1rem}
-.tafel .week-knop{border-color:transparent;background:none}
-.tafel .week-knop:not(:disabled):hover{background:#eadbc7}
-.tafel .veld__hulp,.tafel .reserveer-bericht{font-size:.95rem;line-height:1.5}
-.tafel .reserveer-datum{font-size:1rem}
-.tafel .veld label{font-size:1rem}
-.tafel .veld input,.tafel .veld textarea{border-radius:3px;background:var(--paper)}
-.tafel .reserveer-overzicht{background:none;border-block:1px solid var(--line);border-radius:0;padding:1rem 0;font:500 1.3rem/1.3 var(--head)}
-.tafel .formulier__knop{min-height:3.6rem;font-size:1.1rem}
-.tafel .reserveer-bevestiging{text-align:left;margin-top:.9rem}
-.tafel .formulier__klaar{border-radius:3px;padding:1.4rem}
-.tafel__dranken{border-top:1px solid var(--line);padding-top:1.2rem;color:var(--muted)}
-@media(max-width:35em){.tafel .reserveer-dag{min-height:4.2rem}.personen-knoppen{gap:.3rem}.tafel .reserveer-dagen{gap:.25rem}.tafel .reserveer-dag strong{font-size:1.3rem}}
-@media(min-width:60em){
-  .tafel{grid-template-columns:5fr 7fr;background:linear-gradient(90deg,var(--nacht) 41.667%,transparent 0)}
-  .tafel__welkom{position:sticky;top:var(--header);height:calc(100svh - var(--header));min-height:32rem}
-  .tafel__beeld{object-position:50% 100%}
-  .tafel__tekst{padding-bottom:clamp(2rem,6vh,4rem)}
-  .tafel__formulier{padding-block:clamp(2.5rem,6vw,5rem)}
+.gang {
+  display: grid;
+  gap: 1.6rem;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.gang__beeld {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.gang h2,
+.dranken-deel h2 {
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  margin-bottom: 1.2rem;
+}
+
+.gang__lijst {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  column-gap: 3rem;
+}
+
+.gang__lijst li {
+  padding-block: 0.95rem;
+  border-top: 1px solid var(--line);
+}
+
+.gang h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.gang p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+  margin-top: 0.15rem;
+}
+
+@media (min-width: 40em) {
+  .gang__lijst {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 60em) {
+  .gang {
+    grid-template-columns: 17rem 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .gang__beeld {
+    aspect-ratio: 4/5;
+  }
+}
+
+.allergie {
+  padding-block: 2rem;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: var(--rand);
+}
+
+.dranken-deel {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.dranken-deel.binnen,
+.dranken-deel__binnen.binnen {
+  width: auto;
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.dranken-deel__kop {
+  margin-bottom: 2.5rem;
+}
+
+.dranken-deel__kop h2 {
+  margin-bottom: 0.4rem;
+}
+
+.dranken-deel__kop p {
+  color: var(--muted);
+}
+
+.kaart {
+  break-inside: avoid;
+  margin-bottom: 2.8rem;
+}
+
+.kaart__naam {
+  font: 400 1.7rem/1.2 var(--head);
+  letter-spacing: -0.02em;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--copper);
+}
+
+.kaart .drank__lijst > div {
+  padding: 0.7rem 0;
+}
+
+.kaart .drank__noot {
+  margin-top: 0.8rem;
+}
+
+@media (min-width: 48em) {
+  .kaarten {
+    columns: 2;
+    column-gap: 4rem;
+  }
+}
+
+/* Bezoek ons */
+.bezoek {
+  padding-block: clamp(3.5rem, 8vw, 7.5rem);
+  display: grid;
+  gap: 3.5rem;
+}
+
+.bezoek h2 {
+  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+}
+
+.bezoek address {
+  font: 400 clamp(1.45rem, 2.1vw, 2rem)/1.35 var(--head);
+  margin: 1.3rem 0 1.7rem;
+}
+
+.bezoek .knop--goud {
+  background: var(--copper);
+}
+
+.bezoek__pauw {
+  margin-top: 2.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) 1fr;
+  gap: 1.3rem;
+  align-items: end;
+}
+
+.bezoek__pauw img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/5;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+
+.bezoek__pauw figcaption {
+  font: 400 1.35rem/1.25 var(--head);
+  max-width: 13ch;
+}
+
+.bezoek__tijdelijk {
+  margin-top: 1.2rem;
+  font-weight: 600;
+  max-width: 46ch;
+}
+
+.bezoek .tijden__tabel {
+  font-size: 1.1rem;
+  margin-top: 1.1rem;
+}
+
+.bezoek .tijden__tabel th,
+.bezoek .tijden__tabel td {
+  padding: 0.8rem 0;
+}
+
+.bezoek .tijden__tabel .is-vandaag th::after {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.bezoek .bezoek__weten {
+  margin-top: 3.4rem;
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+}
+
+.weetjes {
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.weetjes dt {
+  font-weight: 700;
+}
+
+.weetjes dd {
+  color: var(--muted);
+}
+
+@media (min-width: 40em) {
+  .weetjes > div {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 60em) {
+  .bezoek {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(3rem, 8vw, 9rem);
+    align-items: start;
+  }
+
+  .bezoek__pauw {
+    grid-template-columns: minmax(0, 15rem) 1fr;
+  }
+}
+
+/* Reserveren */
+.tafel {
+  display: grid;
+}
+
+.tafel__welkom {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--nacht);
+  color: var(--white);
+  display: flex;
+  align-items: flex-end;
+  min-height: 19rem;
+}
+
+.tafel__beeld {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.tafel__welkom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #1b0f09, #1b0f09a6 45%, #1b0f0914 85%);
+}
+
+.tafel__tekst {
+  padding: 5rem var(--rand) 1.8rem;
+}
+
+.tafel h1 {
+  font-size: clamp(2.9rem, 5.4vw, 5.4rem);
+  line-height: 0.97;
+  max-width: 8ch;
+  margin-bottom: 1rem;
+}
+
+.tafel__tekst p {
+  font-size: 1.1rem;
+  max-width: 32ch;
+}
+
+.tafel__bel {
+  margin-top: 0.5rem;
+  color: #f1d8b8;
+}
+
+.tafel__bel a {
+  color: var(--white);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tafel__bel a:hover {
+  color: var(--kaars);
+}
+
+.tafel__formulier {
+  padding: 2.2rem var(--rand) 3rem;
+}
+
+.tafel__vak {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.tafel .reserveer-stap {
+  border: 0;
+  padding: 0;
+  margin: 0 0 2.3rem;
+}
+
+.tafel .reserveer-stap legend {
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  font-weight: 400;
+  padding-bottom: 0.9rem;
+}
+
+.personen-knoppen {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.personen-knoppen button,
+.tafel .reserveer-dag,
+.tafel .reserveer-slot,
+.tafel .week-knop {
+  border: 1px solid #c8b095;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.personen-knoppen button {
+  min-height: 3.1rem;
+  padding: 0;
+  font: 600 1.1rem/1 var(--body);
+}
+
+.tafel .reserveer-dag {
+  min-height: 4.6rem;
+}
+
+.tafel .reserveer-dag strong {
+  font: 500 1.5rem/1.1 var(--head);
+}
+
+.tafel .reserveer-dag span {
+  font-size: 0.85rem;
+}
+
+.tafel .reserveer-dag span[data-status] {
+  font-size: 0.75rem;
+}
+
+.tafel .reserveer-tijden {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.tafel .reserveer-slot {
+  min-height: 3.1rem;
+}
+
+.tafel .reserveer-dagen {
+  gap: 0.45rem;
+}
+
+.personen-knoppen button:hover,
+.tafel .reserveer-dag:not(:disabled):hover,
+.tafel .reserveer-slot:not(:disabled):hover {
+  border-color: var(--copper);
+  background: #f7e3c6;
+}
+
+.tafel .reserveer-dag:disabled,
+.tafel .reserveer-slot:disabled {
+  background: none;
+  border-color: transparent;
+  color: #7a6555;
+}
+
+.tafel button[aria-pressed="true"],
+.tafel button[aria-pressed="true"]:hover {
+  background: var(--copper) !important;
+  border-color: var(--copper) !important;
+  color: var(--white) !important;
+  box-shadow: none;
+}
+
+.tafel .reserveer-week {
+  margin-bottom: 0.8rem;
+}
+
+.tafel .reserveer-week strong {
+  font-size: 1rem;
+}
+
+.tafel .week-knop {
+  border-color: transparent;
+  background: none;
+}
+
+.tafel .week-knop:not(:disabled):hover {
+  background: #eadbc7;
+}
+
+.tafel .veld__hulp,
+.tafel .reserveer-bericht {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.tafel .reserveer-datum {
+  font-size: 1rem;
+}
+
+.tafel .veld label {
+  font-size: 1rem;
+}
+
+.tafel .veld input,
+.tafel .veld textarea {
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+.tafel .reserveer-overzicht {
+  background: none;
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+  padding: 1rem 0;
+  font: 500 1.3rem/1.3 var(--head);
+}
+
+.tafel .formulier__knop {
+  min-height: 3.6rem;
+  font-size: 1.1rem;
+}
+
+.tafel .reserveer-bevestiging {
+  text-align: left;
+  margin-top: 0.9rem;
+}
+
+.tafel .formulier__klaar {
+  border-radius: 3px;
+  padding: 1.4rem;
+}
+
+.tafel__dranken {
+  border-top: 1px solid var(--line);
+  padding-top: 1.2rem;
+  color: var(--muted);
+}
+
+@media (max-width: 35em) {
+  .tafel .reserveer-dag {
+    min-height: 4.2rem;
+  }
+
+  .personen-knoppen {
+    gap: 0.3rem;
+  }
+
+  .tafel .reserveer-dagen {
+    gap: 0.25rem;
+  }
+
+  .tafel .reserveer-dag strong {
+    font-size: 1.3rem;
+  }
+}
+
+@media (min-width: 60em) {
+  .tafel {
+    grid-template-columns: 5fr 7fr;
+    background: linear-gradient(90deg, var(--nacht) 41.667%, transparent 0);
+  }
+
+  .tafel__welkom {
+    position: sticky;
+    top: var(--header);
+    height: calc(100svh - var(--header));
+    min-height: 32rem;
+  }
+
+  .tafel__beeld {
+    object-position: 50% 100%;
+  }
+
+  .tafel__tekst {
+    padding-bottom: clamp(2rem, 6vh, 4rem);
+  }
+
+  .tafel__formulier {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
 }
 
 /* Foto's bewegen heel licht mee tijdens het scrollen, behalve bij "minder beweging" */
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
-  .uitnodiging__beeld,.opening>.opening__beeld{animation:meekijken linear both;animation-timeline:view()}
-  @keyframes meekijken{from{transform:scale(1.12)}to{transform:none}}
-}}
-@media(max-width:59.99em){.opening--prijs::after{background:linear-gradient(0deg,#1b0f09e6,#1b0f09b3 60%,#1b0f094d)}}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .uitnodiging__beeld,
+    .opening > .opening__beeld {
+      animation: meekijken linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes meekijken {
+      from {
+        transform: scale(1.12);
+      }
+
+      to {
+        transform: none;
+      }
+    }
+  }
+}
+
+@media (max-width: 59.99em) {
+  .opening--prijs::after {
+    background: linear-gradient(0deg, #1b0f09e6, #1b0f09b3 60%, #1b0f094d);
+  }
+}

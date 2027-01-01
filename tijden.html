@@ -1,100 +1,56 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <!-- Tekenset: zorgt dat letters als ë en é goed op het scherm komen -->
   <meta charset="UTF-8">
-  <!-- Viewport: zorgt dat de site op een telefoon niet piepklein wordt getoond -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Paginatitel: staat in het tabblad van de browser en als kop in Google -->
-  <title>Openingstijden en adres | Seefi Restaurant Apeldoorn</title>
-
-  <!-- Meta description: korte omschrijving die Google vaak onder de titel laat zien -->
-  <meta name="description" content="Bezoek Seefi Restaurant aan Brinklaan 130 in Apeldoorn. Woensdag t/m zondag van 17:00 tot 22:00. Bekijk de openingstijden en plan je route.">
-  <!-- Wie de site heeft gemaakt -->
-  <meta name="author" content="Fershad Seefi">
-  <!-- Robots: zoekmachines mogen deze pagina opnemen en de links volgen -->
-  <meta name="robots" content="index, follow">
-  <!-- Kleur van de adresbalk in sommige mobiele browsers -->
   <meta name="theme-color" content="#3b241b">
 
-  <!-- Open Graph: titel en tekst die verschijnen als iemand de link deelt (bijvoorbeeld in WhatsApp) -->
+  <title>Openingstijden en adres | Seefi Restaurant Apeldoorn</title>
+  <meta name="description" content="Bezoek Seefi Restaurant aan Brinklaan 130 in Apeldoorn. Woensdag t/m zondag van 17:00 tot 22:00. Bekijk de openingstijden en plan je route.">
+  <meta name="author" content="Fershad Seefi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seefirestaurant.nl/tijden.html">
+
+  <!-- Sociale media -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Seefi Restaurant">
   <meta property="og:title" content="Openingstijden en adres | Seefi Restaurant Apeldoorn">
   <meta property="og:description" content="Bezoek Seefi Restaurant aan Brinklaan 130 in Apeldoorn. Woensdag t/m zondag van 17:00 tot 22:00. Bekijk de openingstijden en plan je route.">
   <meta property="og:url" content="https://seefirestaurant.nl/tijden.html">
   <meta property="og:image" content="https://seefirestaurant.nl/fotos/gevel.jpg">
-  <meta property="og:site_name" content="Seefi Restaurant">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://seefirestaurant.nl/tijden.html">
 
-  <!-- Pictogram in het tabblad: een gouden ruit, getekend als kleine SVG -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161511'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='none' stroke='%23d6b462' stroke-width='2.5'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23d6b462'/%3E%3C/svg%3E">
-  <!-- Lettertypes: staan zelf op de site (map fonts/). Preload laat de browser ze meteen ophalen. -->
+  <link rel="icon" type="image/svg+xml" href="fotos/ruit.svg">
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Onze eigen opmaak -->
   <link rel="stylesheet" href="css/style.css">
-  <!-- paginas.css: verhaal, buffet, bezoek en reserveren, in dezelfde stijl als de welkomstpagina -->
   <link rel="stylesheet" href="css/paginas.css">
+  <noscript><link rel="stylesheet" href="css/geen-js.css"></noscript>
 
-
-  <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
   <script src="js/reservation-rules.js" defer></script>
   <script src="js/main.js" defer></script>
-
-  <noscript><style>@media(max-width:59.99em){.header{position:static;height:auto}.header__binnen{flex-wrap:wrap;padding-block:12px}.nav{width:100%}.nav__knop{display:none}.nav__lijst{position:static;display:flex;visibility:visible;opacity:1;flex-direction:column;padding:0;gap:8px}.nav__lijst a{display:block}}</style></noscript>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Welkom",
-      "item": "https://seefirestaurant.nl/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Openingstijden en adres",
-      "item": "https://seefirestaurant.nl/tijden.html"
-    }
-  ]
-}
-  </script>
 </head>
 
 <body class="met-mobiel-actie">
-  <!-- Skiplink: onzichtbaar tot je op Tab drukt. Handig voor wie de site met het toetsenbord bedient. -->
   <a class="skiplink" href="#inhoud">Direct naar de inhoud</a>
 
-  <!-- ============================================================
-       HEADER
-       Logo, belknop en navigatie. De header blijft bovenaan staan
-       als je naar beneden scrolt.
-       ============================================================ -->
   <header class="header">
     <div class="header__binnen binnen">
-
-      <!-- Logo: klik erop en je gaat terug naar boven -->
       <a class="logo" href="index.html">
         <img src="fotos/seefi-logo.svg" alt="Seefi Restaurant" width="148" height="52">
       </a>
 
-      <!-- Belknop met telefoonicoon: alleen zichtbaar op de telefoon.
-           aria-label is de tekst die een schermlezer voorleest. -->
-      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click" aria-label="Bel ons: +31 6 24 87 28 56">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click"
+         aria-label="Bel ons: +31 6 24 87 28 56">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+                d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z"/>
+        </svg>
       </a>
 
       <nav class="nav" aria-label="Hoofdmenu">
-        <!-- Menuknop: alleen zichtbaar op de telefoon.
-             aria-expanded vertelt of het menu open ("true") of dicht ("false") is.
-             main.js past dit aan, en style.css toont of verbergt het menu op basis daarvan. -->
         <button class="nav__knop" type="button" aria-expanded="false" aria-controls="nav-lijst">
           <span class="nav__streepjes" aria-hidden="true"></span>
           <span class="nav__knop-tekst">Menu</span>
@@ -105,27 +61,39 @@
           <li><a href="verhaal.html">Ons verhaal</a></li>
           <li><a href="gerechten.html">Het buffet</a></li>
           <li><a href="tijden.html" aria-current="page">Bezoek ons</a></li>
-          <li><a class="nav__reserveer knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a></li>
+          <li>
+            <a class="nav__reserveer knop knop--goud" href="reserveren.html"
+               data-conversion="reservation_click">
+              Reserveer een tafel
+            </a>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- TIJDELIJKE MELDING: elke regel verdwijnt vanzelf na de datum in data-promo-end. -->
   <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-17">
     <div class="binnen melding__binnen">
-      <p data-promo-end="2027-01-05"><strong>Tijdelijk gesloten.</strong> Vanaf woensdag 6 januari zijn we weer open.</p>
-      <p><strong>Actie 6 t/m 17 januari:</strong> 2 uur onbeperkt eten voor €&nbsp;25</p>
+      <p data-promo-end="2027-01-05">
+        <strong>Tijdelijk gesloten.</strong>
+        Vanaf woensdag 6 januari zijn we weer open.
+      </p>
+      <p>
+        <strong>Actie 6 t/m 17 januari:</strong>
+        2 uur onbeperkt eten voor €&nbsp;25
+      </p>
     </div>
   </aside>
 
-
   <main id="inhoud" class="pagina">
-
     <section class="opening opening--gevel" aria-labelledby="tijden-titel">
       <picture class="opening__beeld">
-        <source type="image/webp" srcset="fotos/home-gevel-900.webp 900w, fotos/home-gevel-1600.webp 1600w" sizes="100vw">
-        <img src="fotos/gevel.jpg" alt="De verlichte gevel van Seefi Restaurant aan de Brinklaan in Apeldoorn" width="900" height="1600" fetchpriority="high">
+        <source type="image/webp"
+                srcset="fotos/home-gevel-900.webp 900w, fotos/home-gevel-1600.webp 1600w"
+                sizes="100vw">
+        <img src="fotos/gevel.jpg"
+             alt="De verlichte gevel van Seefi Restaurant aan de Brinklaan in Apeldoorn"
+             width="900" height="1600" fetchpriority="high">
       </picture>
       <div class="opening__tekst binnen">
         <h1 id="tijden-titel">Kom langs aan de Brinklaan</h1>
@@ -139,60 +107,106 @@
     <section class="bezoek binnen" aria-label="Adres en openingstijden">
       <div class="bezoek__adres">
         <h2>Hier vind je ons</h2>
-        <address>Brinklaan 130<br>7311 JE Apeldoorn</address>
+        <address>
+          Brinklaan 130
+          <br>
+          7311 JE Apeldoorn
+        </address>
         <div class="knoppen">
-          <!-- target="_blank" opent Google Maps in een nieuw tabblad -->
-          <a class="knop knop--goud" href="https://www.google.com/maps/dir/?api=1&amp;destination=Seefi+Restaurant,+Brinklaan+130,+7311+JE+Apeldoorn" data-conversion="directions_click" target="_blank" rel="noopener">Plan je route<span class="sr-only"> in Google Maps (opent in een nieuw tabblad)</span></a>
-          <a class="knop knop--lijn" href="tel:+31624872856" data-conversion="phone_click">Bel +31 6 24 87 28 56</a>
+          <a class="knop knop--goud"
+             href="https://www.google.com/maps/dir/?api=1&amp;destination=Seefi+Restaurant,+Brinklaan+130,+7311+JE+Apeldoorn"
+             data-conversion="directions_click" target="_blank" rel="noopener">
+            Plan je route
+            <span class="sr-only">in Google Maps (opent in een nieuw tabblad)</span>
+          </a>
+          <a class="knop knop--lijn" href="tel:+31624872856" data-conversion="phone_click">
+            Bel +31 6 24 87 28 56
+          </a>
         </div>
         <figure class="bezoek__pauw">
-          <img src="fotos/home-pauw.webp" alt="Zilveren pauw op een zuil achter het raam" width="390" height="1614" loading="lazy">
+          <img src="fotos/home-pauw.webp"
+               alt="Zilveren pauw op een zuil achter het raam"
+               width="390" height="1614" loading="lazy">
           <figcaption>Zie je de pauw achter het raam? Dan ben je er.</figcaption>
         </figure>
       </div>
 
       <div class="bezoek__tijden">
         <h2>Openingstijden</h2>
-        <p class="bezoek__tijdelijk" data-promo-end="2027-01-05">We zijn gesloten t/m dinsdag 5 januari 2027. Vanaf woensdag 6 januari gelden deze tijden.</p>
-          <!-- data-dag is het nummer van de dag zoals JavaScript telt: 0 = zondag, 1 = maandag, enzovoort -->
-          <table class="tijden__tabel">
-            <caption class="sr-only">Openingstijden per dag</caption>
-            <tbody>
-              <tr class="is-dicht" data-dag="1"><th scope="row">Maandag</th><td>Gesloten</td></tr>
-              <tr class="is-dicht" data-dag="2"><th scope="row">Dinsdag</th><td>Gesloten</td></tr>
-              <tr data-dag="3"><th scope="row">Woensdag</th><td>17:00 – 22:00</td></tr>
-              <tr data-dag="4"><th scope="row">Donderdag</th><td>17:00 – 22:00</td></tr>
-              <tr data-dag="5"><th scope="row">Vrijdag</th><td>17:00 – 22:00</td></tr>
-              <tr data-dag="6"><th scope="row">Zaterdag</th><td>17:00 – 22:00</td></tr>
-              <tr data-dag="0"><th scope="row">Zondag</th><td>17:00 – 22:00</td></tr>
-            </tbody>
-          </table>
+        <p class="bezoek__tijdelijk" data-promo-end="2027-01-05">
+          We zijn gesloten t/m dinsdag 5 januari 2027. Vanaf woensdag 6 januari gelden deze
+          tijden.
+        </p>
+        <!-- data-dag begint bij 0 voor zondag. -->
+        <table class="tijden__tabel">
+          <caption class="sr-only">Openingstijden per dag</caption>
+          <tbody>
+            <tr class="is-dicht" data-dag="1">
+              <th scope="row">Maandag</th>
+              <td>Gesloten</td>
+            </tr>
+            <tr class="is-dicht" data-dag="2">
+              <th scope="row">Dinsdag</th>
+              <td>Gesloten</td>
+            </tr>
+            <tr data-dag="3">
+              <th scope="row">Woensdag</th>
+              <td>17:00 – 22:00</td>
+            </tr>
+            <tr data-dag="4">
+              <th scope="row">Donderdag</th>
+              <td>17:00 – 22:00</td>
+            </tr>
+            <tr data-dag="5">
+              <th scope="row">Vrijdag</th>
+              <td>17:00 – 22:00</td>
+            </tr>
+            <tr data-dag="6">
+              <th scope="row">Zaterdag</th>
+              <td>17:00 – 22:00</td>
+            </tr>
+            <tr data-dag="0">
+              <th scope="row">Zondag</th>
+              <td>17:00 – 22:00</td>
+            </tr>
+          </tbody>
+        </table>
         <h2 class="bezoek__weten">Goed om te weten</h2>
         <dl class="weetjes">
-          <div><dt>Laatste aankomst</dt><dd>20:00 uur, dan heb je nog twee uur om te eten.</dd></div>
-          <div><dt>Met 9 of meer</dt><dd>Bel ons even, dan bekijken we samen wat kan.</dd></div>
-          <div><dt>Allergie of dieetwens</dt><dd>Vraag het onze medewerkers. Zij weten wat er in de gerechten zit.</dd></div>
+          <div>
+            <dt>Laatste aankomst</dt>
+            <dd>20:00 uur, dan heb je nog twee uur om te eten.</dd>
+          </div>
+          <div>
+            <dt>Met 9 of meer</dt>
+            <dd>Bel ons even, dan bekijken we samen wat kan.</dd>
+          </div>
+          <div>
+            <dt>Allergie of dieetwens</dt>
+            <dd>Vraag het onze medewerkers. Zij weten wat er in de gerechten zit.</dd>
+          </div>
         </dl>
       </div>
     </section>
 
     <section class="uitnodiging" aria-labelledby="uitnodiging-titel">
-      <img class="uitnodiging__beeld" src="fotos/echt-zaal.webp" alt="De zaal van Seefi Restaurant met gedekte tafels en kaarslicht" width="1600" height="1067" loading="lazy">
+      <img class="uitnodiging__beeld" src="fotos/echt-zaal.webp"
+           alt="De zaal van Seefi Restaurant met gedekte tafels en kaarslicht"
+           width="1600" height="1067" loading="lazy">
       <div class="uitnodiging__tekst binnen">
         <h2 id="uitnodiging-titel">Het buffet staat klaar</h2>
         <div class="knoppen">
-          <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
-          <a class="knop knop--lijn" href="gerechten.html" data-conversion="menu_click">Buffet en prijzen</a>
+          <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">
+            Reserveer een tafel
+          </a>
+          <a class="knop knop--lijn" href="gerechten.html" data-conversion="menu_click">
+            Buffet en prijzen
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-
-  <!-- ============================================================
-       6. FOOTER
-       Contactgegevens, openingstijden en social media.
-       ============================================================ -->
   <footer class="footer">
     <div class="binnen footer__compact">
       <a class="logo logo--footer" href="index.html">
@@ -205,15 +219,45 @@
       <div class="footer__contact">
         <a href="tel:+31624872856" data-conversion="phone_click">+31 6 24 87 28 56</a>
         <a href="mailto:seefi_restaurant@hotmail.nl">E-mail</a>
-        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">
+          Instagram
+        </a>
         <a href="https://www.tiktok.com/@seefirestaurant" target="_blank" rel="noopener">TikTok</a>
       </div>
-      <small class="footer__copyright">© <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 · <a href="privacy.html">Privacy</a></small>
+      <small class="footer__copyright">
+        © <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 ·
+        <a href="privacy.html">Privacy</a>
+      </small>
     </div>
   </footer>
+
   <nav class="mobiel-actie" aria-label="Snel reserveren">
-    <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
+    <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">
+      Reserveer een tafel
+    </a>
     <a class="knop knop--lijn" href="tel:+31624872856" data-conversion="phone_click">Bel ons</a>
   </nav>
+
+  <!-- SEO · JSON-LD -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Welkom",
+          "item": "https://seefirestaurant.nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Openingstijden en adres",
+          "item": "https://seefirestaurant.nl/tijden.html"
+        }
+      ]
+    }
+  </script>
 </body>
 </html>

@@ -1,101 +1,57 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <!-- Tekenset: zorgt dat letters als ë en é goed op het scherm komen -->
   <meta charset="UTF-8">
-  <!-- Viewport: zorgt dat de site op een telefoon niet piepklein wordt getoond -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Paginatitel: staat in het tabblad van de browser en als kop in Google -->
-  <title>Tafel reserveren | Seefi Restaurant Apeldoorn</title>
-
-  <!-- Meta description: korte omschrijving die Google vaak onder de titel laat zien -->
-  <meta name="description" content="Reserveer een tafel voor het Afghaanse buffet van Seefi Restaurant in Apeldoorn. Kies eenvoudig je datum en aankomsttijd voor het buffet.">
-  <!-- Wie de site heeft gemaakt -->
-  <meta name="author" content="Fershad Seefi">
-  <!-- Robots: zoekmachines mogen deze pagina opnemen en de links volgen -->
-  <meta name="robots" content="index, follow">
-  <!-- Kleur van de adresbalk in sommige mobiele browsers -->
   <meta name="theme-color" content="#3b241b">
 
-  <!-- Open Graph: titel en tekst die verschijnen als iemand de link deelt (bijvoorbeeld in WhatsApp) -->
+  <title>Tafel reserveren | Seefi Restaurant Apeldoorn</title>
+  <meta name="description" content="Reserveer een tafel voor het Afghaanse buffet van Seefi Restaurant in Apeldoorn. Kies eenvoudig je datum en aankomsttijd voor het buffet.">
+  <meta name="author" content="Fershad Seefi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seefirestaurant.nl/reserveren.html">
+
+  <!-- Sociale media -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Seefi Restaurant">
   <meta property="og:title" content="Tafel reserveren | Seefi Restaurant Apeldoorn">
   <meta property="og:description" content="Reserveer een tafel voor het Afghaanse buffet van Seefi Restaurant in Apeldoorn. Kies eenvoudig je datum en aankomsttijd voor het buffet.">
   <meta property="og:url" content="https://seefirestaurant.nl/reserveren.html">
   <meta property="og:image" content="https://seefirestaurant.nl/fotos/restaurant-zaal.jpg">
-  <meta property="og:site_name" content="Seefi Restaurant">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://seefirestaurant.nl/reserveren.html">
 
-  <!-- Pictogram in het tabblad: een gouden ruit, getekend als kleine SVG -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161511'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='none' stroke='%23d6b462' stroke-width='2.5'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23d6b462'/%3E%3C/svg%3E">
-  <!-- Lettertypes: staan zelf op de site (map fonts/). Preload laat de browser ze meteen ophalen. -->
+  <link rel="icon" type="image/svg+xml" href="fotos/ruit.svg">
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Onze eigen opmaak -->
   <link rel="stylesheet" href="css/style.css">
-  <!-- paginas.css: verhaal, buffet, bezoek en reserveren, in dezelfde stijl als de welkomstpagina -->
   <link rel="stylesheet" href="css/paginas.css">
+  <noscript><link rel="stylesheet" href="css/geen-js.css"></noscript>
 
-
-  <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
   <script src="js/reservation-rules.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/reservation.js" defer></script>
-
-  <noscript><style>@media(max-width:59.99em){.header{position:static;height:auto}.header__binnen{flex-wrap:wrap;padding-block:12px}.nav{width:100%}.nav__knop{display:none}.nav__lijst{position:static;display:flex;visibility:visible;opacity:1;flex-direction:column;padding:0;gap:8px}.nav__lijst a{display:block}}</style></noscript>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Welkom",
-      "item": "https://seefirestaurant.nl/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Reserveren",
-      "item": "https://seefirestaurant.nl/reserveren.html"
-    }
-  ]
-}
-  </script>
 </head>
 
 <body>
-  <!-- Skiplink: onzichtbaar tot je op Tab drukt. Handig voor wie de site met het toetsenbord bedient. -->
   <a class="skiplink" href="#inhoud">Direct naar de inhoud</a>
 
-  <!-- ============================================================
-       HEADER
-       Logo, belknop en navigatie. De header blijft bovenaan staan
-       als je naar beneden scrolt.
-       ============================================================ -->
   <header class="header">
     <div class="header__binnen binnen">
-
-      <!-- Logo: klik erop en je gaat terug naar boven -->
       <a class="logo" href="index.html">
         <img src="fotos/seefi-logo.svg" alt="Seefi Restaurant" width="148" height="52">
       </a>
 
-      <!-- Belknop met telefoonicoon: alleen zichtbaar op de telefoon.
-           aria-label is de tekst die een schermlezer voorleest. -->
-      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click" aria-label="Bel ons: +31 6 24 87 28 56">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click"
+         aria-label="Bel ons: +31 6 24 87 28 56">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+                d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z"/>
+        </svg>
       </a>
 
       <nav class="nav" aria-label="Hoofdmenu">
-        <!-- Menuknop: alleen zichtbaar op de telefoon.
-             aria-expanded vertelt of het menu open ("true") of dicht ("false") is.
-             main.js past dit aan, en style.css toont of verbergt het menu op basis daarvan. -->
         <button class="nav__knop" type="button" aria-expanded="false" aria-controls="nav-lijst">
           <span class="nav__streepjes" aria-hidden="true"></span>
           <span class="nav__knop-tekst">Menu</span>
@@ -106,70 +62,105 @@
           <li><a href="verhaal.html">Ons verhaal</a></li>
           <li><a href="gerechten.html">Het buffet</a></li>
           <li><a href="tijden.html">Bezoek ons</a></li>
-          <li><a class="nav__reserveer knop knop--goud" href="reserveren.html" aria-current="page" data-conversion="reservation_click">Reserveer een tafel</a></li>
+          <li>
+            <a class="nav__reserveer knop knop--goud" href="reserveren.html"
+               aria-current="page" data-conversion="reservation_click">
+              Reserveer een tafel
+            </a>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- TIJDELIJKE MELDING: elke regel verdwijnt vanzelf na de datum in data-promo-end. -->
   <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-17">
     <div class="binnen melding__binnen">
-      <p data-promo-end="2027-01-05"><strong>Tijdelijk gesloten.</strong> Vanaf woensdag 6 januari zijn we weer open.</p>
-      <p><strong>Actie 6 t/m 17 januari:</strong> 2 uur onbeperkt eten voor €&nbsp;25</p>
+      <p data-promo-end="2027-01-05">
+        <strong>Tijdelijk gesloten.</strong>
+        Vanaf woensdag 6 januari zijn we weer open.
+      </p>
+      <p>
+        <strong>Actie 6 t/m 17 januari:</strong>
+        2 uur onbeperkt eten voor €&nbsp;25
+      </p>
     </div>
   </aside>
 
-
   <main id="inhoud" class="pagina">
-
     <section class="tafel" aria-labelledby="reserveren-titel">
       <div class="tafel__welkom">
-        <img class="tafel__beeld" src="fotos/echt-zaal.webp" alt="De zaal van Seefi Restaurant met gedekte tafels en kaarslicht" width="1600" height="1067" fetchpriority="high">
+        <img class="tafel__beeld" src="fotos/echt-zaal.webp"
+             alt="De zaal van Seefi Restaurant met gedekte tafels en kaarslicht"
+             width="1600" height="1067" fetchpriority="high">
         <div class="tafel__tekst">
           <h1 id="reserveren-titel">Fijn dat je komt eten</h1>
           <p>Kies een moment, dan kijken wij of er plek is.</p>
-          <p class="tafel__bel">Liever even bellen? <a href="tel:+31624872856" data-conversion="phone_click">+31 6 24 87 28 56</a></p>
+          <p class="tafel__bel">
+            Liever even bellen?
+            <a href="tel:+31624872856" data-conversion="phone_click">+31 6 24 87 28 56</a>
+          </p>
         </div>
       </div>
 
       <div class="tafel__formulier">
         <div class="tafel__vak">
-          <noscript><p>Schakel JavaScript in om een datum en tijd te kiezen. Of bel <a href="tel:+31624872856">+31 6 24 87 28 56</a>.</p></noscript>
+          <noscript>
+            <p>
+              Schakel JavaScript in om een datum en tijd te kiezen. Of bel
+              <a href="tel:+31624872856">+31 6 24 87 28 56</a>.
+            </p>
+          </noscript>
           <form id="reserveer-formulier" hidden novalidate>
             <fieldset class="reserveer-stap">
               <legend>Met hoeveel kom je?</legend>
-              <!-- reservation.js maakt van deze keuzelijst knoppen -->
+              <!-- reservation.js maakt van deze opties knoppen. -->
               <div class="reserveer-personen">
                 <label class="sr-only" for="personen">Aantal personen</label>
                 <select id="personen" name="personen">
-                  <option value="1">1 persoon</option><option value="2" selected>2 personen</option>
-                  <option value="3">3 personen</option><option value="4">4 personen</option>
-                  <option value="5">5 personen</option><option value="6">6 personen</option>
-                  <option value="7">7 personen</option><option value="8">8 personen</option>
+                  <option value="1">1 persoon</option>
+                  <option value="2" selected>2 personen</option>
+                  <option value="3">3 personen</option>
+                  <option value="4">4 personen</option>
+                  <option value="5">5 personen</option>
+                  <option value="6">6 personen</option>
+                  <option value="7">7 personen</option>
+                  <option value="8">8 personen</option>
                   <option value="large">9 of meer personen</option>
                 </select>
               </div>
-              <p id="groep-hulp" class="reserveer-bericht" hidden>Voor groepen van 9 of meer bekijken we graag samen de mogelijkheden. <a href="tel:+31624872856">Bel ons.</a></p>
+              <p id="groep-hulp" class="reserveer-bericht" hidden>
+                Voor groepen van 9 of meer bekijken we graag samen de mogelijkheden.
+                <a href="tel:+31624872856">Bel ons.</a>
+              </p>
             </fieldset>
 
             <div id="reserveer-keuze">
               <fieldset class="reserveer-stap">
                 <legend>Welke avond?</legend>
                 <div class="reserveer-week">
-                  <button type="button" class="week-knop" id="vorige-week" aria-label="Vorige week">‹</button>
+                  <button type="button" class="week-knop" id="vorige-week" aria-label="Vorige week">
+                    ‹
+                  </button>
                   <strong id="week-label" aria-live="polite"></strong>
-                  <button type="button" class="week-knop" id="volgende-week" aria-label="Volgende week">›</button>
+                  <button type="button" class="week-knop" id="volgende-week" aria-label="Volgende week">
+                    ›
+                  </button>
                 </div>
                 <div id="datum-keuze" class="reserveer-dagen" role="group" aria-label="Dagen"></div>
-                <p class="veld__hulp" id="datum-hulp">Maandag en dinsdag zijn we gesloten. Je kunt tot 30 dagen vooruit kiezen.</p>
+                <p class="veld__hulp" id="datum-hulp">
+                  Maandag en dinsdag zijn we gesloten. Je kunt tot 30 dagen vooruit kiezen.
+                </p>
               </fieldset>
               <fieldset class="reserveer-stap">
                 <legend>Hoe laat schuif je aan?</legend>
                 <p class="reserveer-datum" id="gekozen-datum"></p>
                 <div id="tijd-keuze" class="reserveer-tijden" role="group" aria-label="Aankomsttijden"></div>
-                <p id="beschikbaarheid" class="reserveer-bericht" role="status" aria-live="polite">Momenten worden geladen…</p>
-                <button class="knop knop--lijn" type="button" id="herlaad-beschikbaarheid" hidden>Opnieuw controleren</button>
+                <p id="beschikbaarheid" class="reserveer-bericht" role="status" aria-live="polite">
+                  Momenten worden geladen…
+                </p>
+                <button class="knop knop--lijn" type="button" id="herlaad-beschikbaarheid" hidden>
+                  Opnieuw controleren
+                </button>
               </fieldset>
               <fieldset class="reserveer-stap reserveer-gegevens" id="reserveer-gegevens" hidden>
                 <legend>Op welke naam?</legend>
@@ -179,32 +170,41 @@
                 </div>
                 <div class="veld">
                   <label for="telefoon">Telefoonnummer</label>
-                  <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="30" required>
-                  <p class="veld__hulp" id="contact-hulp">Alleen gebruikt voor contact over je reservering. Lees onze <a href="privacy.html">privacyverklaring</a>.</p>
+                  <input id="telefoon" name="telefoon" type="tel" autocomplete="tel"
+                         maxlength="30" required>
+                  <p class="veld__hulp" id="contact-hulp">
+                    Alleen gebruikt voor contact over je reservering. Lees onze
+                    <a href="privacy.html">privacyverklaring</a>.
+                  </p>
                 </div>
                 <div class="veld">
-                  <label for="opmerking">Opmerking <span class="veld__optioneel">(optioneel)</span></label>
-                  <textarea id="opmerking" name="opmerking" rows="2" maxlength="400" placeholder="Bijvoorbeeld een verjaardag"></textarea>
+                  <label for="opmerking">
+                    Opmerking
+                    <span class="veld__optioneel">(optioneel)</span>
+                  </label>
+                  <textarea id="opmerking" name="opmerking" rows="2" maxlength="400"
+                            placeholder="Bijvoorbeeld een verjaardag"></textarea>
                 </div>
                 <div class="reserveer-overzicht" id="reserveer-overzicht" aria-live="polite"></div>
                 <p id="reserveer-fout" class="veld__fout" role="alert" hidden></p>
-                <button class="knop knop--goud formulier__knop" type="submit" id="reserveer-verstuur" disabled>Reserveer deze tafel</button>
+                <button class="knop knop--goud formulier__knop" type="submit"
+                        id="reserveer-verstuur" disabled>
+                  Reserveer deze tafel
+                </button>
                 <p class="veld__hulp reserveer-bevestiging" id="reserveer-voorwaarden"></p>
               </fieldset>
             </div>
           </form>
           <div class="formulier__klaar" id="formulier-klaar" tabindex="-1" hidden></div>
-          <p class="tafel__dranken">Dranken betaal je apart van het buffet. <a href="gerechten.html#dranken">Bekijk de drankenkaart</a></p>
+          <p class="tafel__dranken">
+            Dranken betaal je apart van het buffet.
+            <a href="gerechten.html#dranken">Bekijk de drankenkaart</a>
+          </p>
         </div>
       </div>
     </section>
   </main>
 
-
-  <!-- ============================================================
-       6. FOOTER
-       Contactgegevens, openingstijden en social media.
-       ============================================================ -->
   <footer class="footer">
     <div class="binnen footer__compact">
       <a class="logo logo--footer" href="index.html">
@@ -217,11 +217,38 @@
       <div class="footer__contact">
         <a href="tel:+31624872856" data-conversion="phone_click">+31 6 24 87 28 56</a>
         <a href="mailto:seefi_restaurant@hotmail.nl">E-mail</a>
-        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">
+          Instagram
+        </a>
         <a href="https://www.tiktok.com/@seefirestaurant" target="_blank" rel="noopener">TikTok</a>
       </div>
-      <small class="footer__copyright">© <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 · <a href="privacy.html">Privacy</a></small>
+      <small class="footer__copyright">
+        © <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 ·
+        <a href="privacy.html">Privacy</a>
+      </small>
     </div>
   </footer>
+
+  <!-- SEO · JSON-LD -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Welkom",
+          "item": "https://seefirestaurant.nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reserveren",
+          "item": "https://seefirestaurant.nl/reserveren.html"
+        }
+      ]
+    }
+  </script>
 </body>
 </html>

@@ -1,172 +1,64 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <!--
-    ============================================================
-    SEEFI RESTAURANT – index.html (welkomstpagina)
-
-    Dit bestand bevat de inhoud en de opbouw van de pagina.
-    - Het uiterlijk staat in css/style.css, en voor deze pagina in css/home.css
-    - Het gedrag staat in js/main.js, en de scrollscènes in js/home.js
-    - Foto's zet je in de map fotos/
-
-    De andere pagina's: verhaal.html, gerechten.html, tijden.html en
-    reserveren.html. Menu en footer staan op elke pagina: pas je die
-    aan, doe dat dan in alle vijf de bestanden.
-
-    TIP: zoek in dit bestand op [INVULLEN] (Ctrl+F) om te zien
-    wat er nog aangevuld moet worden.
-
-    FOTO'S: elke plaatshouder op de pagina laat zien welke foto
-    erin hoort en welke bestandsnaam die moet krijgen. Zet een
-    foto met precies die naam in de map fotos/, dan verschijnt
-    hij vanzelf. Deze namen worden gebruikt:
-      fotos/home-...webp                 (uitsneden voor deze pagina, webp)
-      Ze komen allemaal uit de vier originele foto's in fotos/.
-    ============================================================
-  -->
-
-  <!-- Tekenset: zorgt dat letters als ë en é goed op het scherm komen -->
   <meta charset="UTF-8">
-  <!-- Viewport: zorgt dat de site op een telefoon niet piepklein wordt getoond -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Paginatitel: staat in het tabblad van de browser en als kop in Google -->
-  <title>Afghaans all-you-can-eat buffet Apeldoorn | Seefi</title>
-
-  <!-- Meta description: korte omschrijving die Google vaak onder de titel laat zien -->
-  <meta name="description" content="Welkom bij Seefi Restaurant aan de Brinklaan in Apeldoorn. Geniet twee uur onbeperkt van Afghaanse gerechten zoals Kabuli Palaw, mantu en kebab.">
-  <!-- Wie de site heeft gemaakt -->
-  <meta name="author" content="Fershad Seefi">
-  <!-- Robots: zoekmachines mogen deze pagina opnemen en de links volgen -->
-  <meta name="robots" content="index, follow">
-  <!-- Kleur van de adresbalk in sommige mobiele browsers -->
   <meta name="theme-color" content="#3b241b">
 
-  <!-- Open Graph: titel en tekst die verschijnen als iemand de link deelt (bijvoorbeeld in WhatsApp) -->
+  <title>Afghaans all-you-can-eat buffet Apeldoorn | Seefi</title>
+  <meta name="description" content="Welkom bij Seefi Restaurant aan de Brinklaan in Apeldoorn. Geniet twee uur onbeperkt van Afghaanse gerechten zoals Kabuli Palaw, mantu en kebab.">
+  <meta name="author" content="Fershad Seefi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seefirestaurant.nl/">
+
+  <!-- Sociale media -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Seefi Restaurant">
   <meta property="og:title" content="Afghaans all-you-can-eat buffet Apeldoorn | Seefi">
   <meta property="og:description" content="Welkom bij Seefi Restaurant aan de Brinklaan in Apeldoorn. Geniet twee uur onbeperkt van Afghaanse gerechten zoals Kabuli Palaw, mantu en kebab.">
   <meta property="og:url" content="https://seefirestaurant.nl/">
   <meta property="og:image" content="https://seefirestaurant.nl/fotos/restaurant-zaal.jpg">
-  <meta property="og:site_name" content="Seefi Restaurant">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://seefirestaurant.nl/">
 
-  <!-- Pictogram in het tabblad: een gouden ruit, getekend als kleine SVG -->
   <link rel="icon" type="image/svg+xml" href="fotos/seefi-logo.svg">
-
-  <!-- Lettertypes staan op de site zelf (map fonts/) -->
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- De gevelfoto is het eerste wat je ziet, dus die mag voorrang -->
-  <link rel="preload" as="image" type="image/webp" href="fotos/home-gevel-900.webp" imagesrcset="fotos/home-gevel-900.webp 900w, fotos/home-gevel-1600.webp 1600w" imagesizes="max(112vw, 62vh)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        href="fotos/home-gevel-900.webp"
+        imagesrcset="fotos/home-gevel-900.webp 900w, fotos/home-gevel-1600.webp 1600w"
+        imagesizes="max(112vw, 62vh)">
 
-  <!-- Onze eigen opmaak: style.css voor de hele site, home.css alleen voor deze pagina -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/home.css">
+  <noscript><link rel="stylesheet" href="css/geen-js.css"></noscript>
 
-  <!-- Zet de scrollbeleving aan, behalve bij bezoekers die "minder beweging" hebben ingesteld -->
-  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('beweeg')</script>
-
-  <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
+  <script src="js/beweeg.js"></script>
   <script src="js/reservation-rules.js" defer></script>
   <script src="js/main.js" defer></script>
-  <!-- GSAP koppelt de beelden aan de scrollpositie. Staat lokaal in de map js/. -->
   <script src="js/gsap.min.js" defer></script>
   <script src="js/ScrollTrigger.min.js" defer></script>
   <script src="js/home.js" defer></script>
-
-  <!-- SCHEMA MARKUP
-       Gegevens over het restaurant in een vaste vorm (JSON) die Google begrijpt.
-       Google kan zo bijvoorbeeld de openingstijden direct in de zoekresultaten tonen.
-       Heeft de site straks een eigen webadres? Voeg dan ook
-       "url" en "image" toe (zie de lijst met in te vullen punten). -->
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  "name": "Seefi Restaurant",
-  "description": "Afghaans all-you-can-eat buffet in Apeldoorn, waar gasten twee uur onbeperkt van het buffet kunnen genieten.",
-  "servesCuisine": "Afghaans",
-  "acceptsReservations": true,
-  "telephone": "+31624872856",
-  "email": "seefi_restaurant@hotmail.nl",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Brinklaan 130",
-    "postalCode": "7311 JE",
-    "addressLocality": "Apeldoorn",
-    "addressCountry": "NL"
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ],
-      "opens": "17:00",
-      "closes": "22:00"
-    }
-  ],
-  "specialOpeningHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "opens": "00:00",
-      "closes": "00:00",
-      "validFrom": "2026-12-29",
-      "validThrough": "2027-01-05"
-    }
-  ],
-  "sameAs": [
-    "https://www.instagram.com/seefirestaurant/",
-    "https://www.tiktok.com/@seefirestaurant"
-  ],
-  "@id": "https://seefirestaurant.nl/#restaurant",
-  "url": "https://seefirestaurant.nl/",
-  "image": [
-    "https://seefirestaurant.nl/fotos/restaurant-zaal.jpg",
-    "https://seefirestaurant.nl/fotos/buffet.jpg",
-    "https://seefirestaurant.nl/fotos/gevel.jpg"
-  ],
-  "menu": "https://seefirestaurant.nl/gerechten.html"
-}
-  </script>
-  <noscript><style>@media(max-width:59.99em){.header{position:static;height:auto}.header__binnen{flex-wrap:wrap;padding-block:12px}.nav{width:100%}.nav__knop{display:none}.nav__lijst{position:static;display:flex;visibility:visible;opacity:1;flex-direction:column;padding:0;gap:8px}.nav__lijst a{display:block}}</style></noscript>
 </head>
 
 <body class="met-mobiel-actie">
-  <!-- Skiplink: onzichtbaar tot je op Tab drukt. Handig voor wie de site met het toetsenbord bedient. -->
   <a class="skiplink" href="#inhoud">Direct naar de inhoud</a>
 
-  <!-- ============================================================
-       HEADER
-       Logo, belknop en navigatie. De header blijft bovenaan staan
-       als je naar beneden scrolt.
-       ============================================================ -->
   <header class="header">
     <div class="header__binnen binnen">
-
-      <!-- Logo: klik erop en je gaat terug naar boven -->
       <a class="logo" href="index.html">
         <img src="fotos/seefi-logo.svg" alt="Seefi Restaurant" width="148" height="52">
       </a>
 
-      <!-- Belknop met telefoonicoon: alleen zichtbaar op de telefoon.
-           aria-label is de tekst die een schermlezer voorleest. -->
-      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click" aria-label="Bel ons: +31 6 24 87 28 56">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click"
+         aria-label="Bel ons: +31 6 24 87 28 56">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+                d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z"/>
+        </svg>
       </a>
 
       <nav class="nav" aria-label="Hoofdmenu">
-        <!-- Menuknop: alleen zichtbaar op de telefoon.
-             aria-expanded vertelt of het menu open ("true") of dicht ("false") is.
-             main.js past dit aan, en style.css toont of verbergt het menu op basis daarvan. -->
         <button class="nav__knop" type="button" aria-expanded="false" aria-controls="nav-lijst">
           <span class="nav__streepjes" aria-hidden="true"></span>
           <span class="nav__knop-tekst">Menu</span>
@@ -177,85 +69,148 @@
           <li><a href="verhaal.html">Ons verhaal</a></li>
           <li><a href="gerechten.html">Het buffet</a></li>
           <li><a href="tijden.html">Bezoek ons</a></li>
-          <li><a class="nav__reserveer knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a></li>
+          <li>
+            <a class="nav__reserveer knop knop--goud" href="reserveren.html"
+               data-conversion="reservation_click">
+              Reserveer een tafel
+            </a>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- TIJDELIJKE MELDING: elke regel verdwijnt vanzelf na de datum in data-promo-end. -->
   <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-05">
     <div class="binnen melding__binnen">
-      <p data-promo-end="2027-01-05"><strong>Tijdelijk gesloten.</strong> Vanaf woensdag 6 januari zijn we weer open.</p>
+      <p data-promo-end="2027-01-05">
+        <strong>Tijdelijk gesloten.</strong>
+        Vanaf woensdag 6 januari zijn we weer open.
+      </p>
     </div>
   </aside>
 
-
   <main id="inhoud" class="home">
-
-    <!-- SCÈNE 1 en 2: VAN BUITEN NAAR BINNEN
-         De gevel vult het scherm. Tijdens het scrollen loop je naar de deuren,
-         die gaan open, en daarachter staat het buffet. -->
+    <!-- Entree -->
     <section class="entree" aria-labelledby="welkom-titel">
       <div class="entree__toneel">
-
         <div class="entree__binnen">
           <picture>
-            <img src="fotos/echt-zaal.webp" alt="De zaal van Seefi Restaurant met gedekte tafels en kaarslicht" width="1600" height="1067">
+            <img src="fotos/echt-zaal.webp"
+                 alt="De zaal van Seefi Restaurant met gedekte tafels en kaarslicht"
+                 width="1600" height="1067">
           </picture>
-          <p class="entree__regel"><span>Loop maar door.</span> <span>Het buffet staat klaar.</span></p>
+          <p class="entree__regel">
+            <span>Loop maar door.</span>
+            <span>Het buffet staat klaar.</span>
+          </p>
         </div>
 
         <div class="entree__gevel">
           <picture>
-            <source type="image/webp" srcset="fotos/home-gevel-900.webp 900w, fotos/home-gevel-1600.webp 1600w" sizes="max(112vw, 62vh)">
-            <img class="entree__muur" src="fotos/gevel.jpg" alt="De verlichte gevel van Seefi Restaurant aan de Brinklaan, met dubbele glazen deuren" width="900" height="1600" fetchpriority="high">
+            <source type="image/webp"
+                    srcset="fotos/home-gevel-900.webp 900w, fotos/home-gevel-1600.webp 1600w"
+                    sizes="max(112vw, 62vh)">
+            <img class="entree__muur" src="fotos/gevel.jpg"
+                 alt="De verlichte gevel van Seefi Restaurant aan de Brinklaan, met dubbele glazen deuren"
+                 width="900" height="1600" fetchpriority="high">
           </picture>
           <div class="deuren" aria-hidden="true">
-            <div class="deur deur--links"><img class="deur__glas" src="fotos/home-deur-links-glas.webp" alt="Linkerdeur, glas" width="494" height="1193"><img src="fotos/home-deur-links-kozijn.webp" alt="Linkerdeur, kozijn" width="494" height="1193"></div>
-            <div class="deur deur--rechts"><img class="deur__glas" src="fotos/home-deur-rechts-glas.webp" alt="Rechterdeur, glas" width="508" height="1193"><img src="fotos/home-deur-rechts-kozijn.webp" alt="Rechterdeur, kozijn" width="508" height="1193"></div>
+            <div class="deur deur--links">
+              <img class="deur__glas" src="fotos/home-deur-links-glas.webp"
+                   alt="Linkerdeur, glas" width="494" height="1193">
+              <img src="fotos/home-deur-links-kozijn.webp"
+                   alt="Linkerdeur, kozijn" width="494" height="1193">
+            </div>
+            <div class="deur deur--rechts">
+              <img class="deur__glas" src="fotos/home-deur-rechts-glas.webp"
+                   alt="Rechterdeur, glas" width="508" height="1193">
+              <img src="fotos/home-deur-rechts-kozijn.webp"
+                   alt="Rechterdeur, kozijn" width="508" height="1193">
+            </div>
           </div>
         </div>
 
         <div class="entree__schemer" aria-hidden="true"></div>
 
         <div class="entree__welkom binnen">
-          <h1 class="entree__titel" id="welkom-titel"><span class="regel"><span>Welkom</span></span> <span class="regel"><span>bij Seefi.</span></span></h1>
+          <h1 class="entree__titel" id="welkom-titel">
+            <span class="regel"><span>Welkom</span></span>
+            <span class="regel"><span>bij Seefi.</span></span>
+          </h1>
           <div class="entree__info">
-            <p>Afghaans all-you-can-eat buffet in Apeldoorn. Schuif gezellig aan en geniet twee uur onbeperkt.</p>
+            <p>
+              Afghaans all-you-can-eat buffet in Apeldoorn. Schuif gezellig aan en geniet twee
+              uur onbeperkt.
+            </p>
             <div class="knoppen">
-              <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
-              <a class="knop knop--lijn" href="gerechten.html" data-conversion="menu_click">Buffet en prijzen</a>
+              <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">
+                Reserveer een tafel
+              </a>
+              <a class="knop knop--lijn" href="gerechten.html" data-conversion="menu_click">
+                Buffet en prijzen
+              </a>
             </div>
-            <a class="entree__actie" href="reserveren.html" data-conversion="reservation_click" data-promo-end="2027-01-17">6 t/m 17 januari voor € 25 per volwassene</a>
+            <a class="entree__actie" href="reserveren.html" data-conversion="reservation_click"
+               data-promo-end="2027-01-17">
+              6 t/m 17 januari voor € 25 per volwassene
+            </a>
           </div>
         </div>
-        <p class="entree__wenk" aria-hidden="true"><span></span>Scroll naar binnen</p>
+        <p class="entree__wenk" aria-hidden="true">
+          <span></span>
+          Scroll naar binnen
+        </p>
       </div>
     </section>
 
-    <!-- SCÈNE 3: HET BUFFET. Een klein kader groeit uit tot het hele scherm. -->
+    <!-- Buffet en prijzen -->
     <section class="buffet" aria-labelledby="buffet-titel">
       <div class="buffet__toneel">
-        <h2 class="buffet__titel" id="buffet-titel"><span>Twee uur</span> <span>onbeperkt</span></h2>
-        <div class="buffet__beeld"><img src="fotos/echt-buffet.webp" alt="Lang buffet met gouden schalen, mantu, gegrilde kip en warme gerechten" width="1182" height="1478" loading="lazy"></div>
+        <h2 class="buffet__titel" id="buffet-titel">
+          <span>Twee uur</span>
+          <span>onbeperkt</span>
+        </h2>
+        <div class="buffet__beeld">
+          <img src="fotos/echt-buffet.webp"
+               alt="Lang buffet met gouden schalen, mantu, gegrilde kip en warme gerechten"
+               width="1182" height="1478" loading="lazy">
+        </div>
         <div class="buffet__inhoud binnen">
           <p class="buffet__zin">Schep zo vaak op als je wilt.</p>
           <dl class="buffet__prijzen">
-            <div><dt>Volwassene</dt><dd>€ 33,00 <span data-promo-end="2027-01-17">6 t/m 17 januari € 25,00</span></dd></div>
-            <div><dt>Kind</dt><dd>€ 16,50 <span data-promo-end="2027-01-17">6 t/m 17 januari € 13,50</span></dd></div>
+            <div>
+              <dt>Volwassene</dt>
+              <dd>
+                € 33,00
+                <span data-promo-end="2027-01-17">6 t/m 17 januari € 25,00</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Kind</dt>
+              <dd>
+                € 16,50
+                <span data-promo-end="2027-01-17">6 t/m 17 januari € 13,50</span>
+              </dd>
+            </div>
           </dl>
-          <p class="buffet__noot">Prijs per persoon. Dranken betaal je apart, vanaf € 3,25. <a href="gerechten.html#dranken">Bekijk de drankenkaart</a></p>
+          <p class="buffet__noot">
+            Prijs per persoon. Dranken betaal je apart, vanaf € 3,25.
+            <a href="gerechten.html#dranken">Bekijk de drankenkaart</a>
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- SCÈNE 4: AANSCHUIVEN. Begint bij de kaars en trekt terug tot je de hele tafel ziet. -->
+    <!-- Reserveren -->
     <section class="aanschuif" aria-labelledby="aanschuif-titel">
       <div class="aanschuif__beeld">
         <picture>
-          <source type="image/webp" srcset="fotos/home-tafel-900.webp 900w, fotos/home-tafel-1448.webp 1448w" sizes="max(100vw, 134vh)">
-          <img src="fotos/verhaal-samen-eten.jpg" alt="Een rijk gedekte tafel met Afghaanse gerechten en kaarslicht" width="1448" height="1086" loading="lazy">
+          <source type="image/webp"
+                  srcset="fotos/home-tafel-900.webp 900w, fotos/home-tafel-1448.webp 1448w"
+                  sizes="max(100vw, 134vh)">
+          <img src="fotos/verhaal-samen-eten.jpg"
+               alt="Een rijk gedekte tafel met Afghaanse gerechten en kaarslicht"
+               width="1448" height="1086" loading="lazy">
         </picture>
       </div>
       <div class="aanschuif__inhoud binnen">
@@ -263,7 +218,9 @@
           <h2 id="aanschuif-titel">Schuif gezellig bij ons aan.</h2>
           <p>We zijn open van woensdag t/m zondag, van 17:00 tot 22:00 uur.</p>
           <div class="knoppen">
-            <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
+            <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">
+              Reserveer een tafel
+            </a>
             <a class="knop knop--lijn" href="tijden.html">Route en tijden</a>
           </div>
         </div>
@@ -271,11 +228,6 @@
     </section>
   </main>
 
-
-  <!-- ============================================================
-       6. FOOTER
-       Contactgegevens, openingstijden en social media.
-       ============================================================ -->
   <footer class="footer">
     <div class="binnen footer__compact">
       <a class="logo logo--footer" href="index.html">
@@ -288,17 +240,76 @@
       <div class="footer__contact">
         <a href="tel:+31624872856" data-conversion="phone_click">+31 6 24 87 28 56</a>
         <a href="mailto:seefi_restaurant@hotmail.nl">E-mail</a>
-        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">
+          Instagram
+        </a>
         <a href="https://www.tiktok.com/@seefirestaurant" target="_blank" rel="noopener">TikTok</a>
       </div>
-      <small class="footer__copyright">© <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 · <a href="privacy.html">Privacy</a></small>
+      <small class="footer__copyright">
+        © <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 ·
+        <a href="privacy.html">Privacy</a>
+      </small>
     </div>
   </footer>
 
-  <!-- Telefoon: de reserveerknop blijft onder je duim zodra je voorbij de voordeur bent -->
   <div class="mobiel-actie" aria-label="Snel reserveren">
-    <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
+    <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">
+      Reserveer een tafel
+    </a>
     <a class="knop knop--lijn" href="tel:+31624872856" data-conversion="phone_click">Bel ons</a>
   </div>
+
+  <!-- SEO · JSON-LD -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "@id": "https://seefirestaurant.nl/#restaurant",
+      "name": "Seefi Restaurant",
+      "description": "Afghaans all-you-can-eat buffet in Apeldoorn, waar gasten twee uur onbeperkt van het buffet kunnen genieten.",
+      "servesCuisine": "Afghaans",
+      "acceptsReservations": true,
+
+      "url": "https://seefirestaurant.nl/",
+      "menu": "https://seefirestaurant.nl/gerechten.html",
+      "image": [
+        "https://seefirestaurant.nl/fotos/restaurant-zaal.jpg",
+        "https://seefirestaurant.nl/fotos/buffet.jpg",
+        "https://seefirestaurant.nl/fotos/gevel.jpg"
+      ],
+
+      "telephone": "+31624872856",
+      "email": "seefi_restaurant@hotmail.nl",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Brinklaan 130",
+        "postalCode": "7311 JE",
+        "addressLocality": "Apeldoorn",
+        "addressCountry": "NL"
+      },
+      "sameAs": [
+        "https://www.instagram.com/seefirestaurant/",
+        "https://www.tiktok.com/@seefirestaurant"
+      ],
+
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "17:00",
+          "closes": "22:00"
+        }
+      ],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "opens": "00:00",
+          "closes": "00:00",
+          "validFrom": "2026-12-29",
+          "validThrough": "2027-01-05"
+        }
+      ]
+    }
+  </script>
 </body>
 </html>

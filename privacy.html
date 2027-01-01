@@ -1,78 +1,55 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <!-- Tekenset: zorgt dat letters als ë en é goed op het scherm komen -->
   <meta charset="UTF-8">
-  <!-- Viewport: zorgt dat de site op een telefoon niet piepklein wordt getoond -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Paginatitel: staat in het tabblad van de browser en als kop in Google -->
-  <title>Privacyverklaring | Seefi Restaurant Apeldoorn</title>
-
-  <!-- Meta description: korte omschrijving die Google vaak onder de titel laat zien -->
-  <meta name="description" content="Lees hoe Seefi Restaurant in Apeldoorn omgaat met je gegevens als je een tafel reserveert of contact met ons opneemt.">
-  <!-- Wie de site heeft gemaakt -->
-  <meta name="author" content="Fershad Seefi">
-  <!-- Robots: zoekmachines mogen deze pagina opnemen en de links volgen -->
-  <meta name="robots" content="index, follow">
-  <!-- Kleur van de adresbalk in sommige mobiele browsers -->
   <meta name="theme-color" content="#3b241b">
 
-  <!-- Open Graph: titel en tekst die verschijnen als iemand de link deelt (bijvoorbeeld in WhatsApp) -->
+  <title>Privacyverklaring | Seefi Restaurant Apeldoorn</title>
+  <meta name="description" content="Lees hoe Seefi Restaurant in Apeldoorn omgaat met je gegevens als je een tafel reserveert of contact met ons opneemt.">
+  <meta name="author" content="Fershad Seefi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seefirestaurant.nl/privacy.html">
+
+  <!-- Sociale media -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Seefi Restaurant">
   <meta property="og:title" content="Privacyverklaring | Seefi Restaurant Apeldoorn">
   <meta property="og:description" content="Lees hoe Seefi Restaurant in Apeldoorn omgaat met je gegevens als je een tafel reserveert of contact met ons opneemt.">
   <meta property="og:url" content="https://seefirestaurant.nl/privacy.html">
   <meta property="og:image" content="https://seefirestaurant.nl/fotos/verhaal-samen-eten.jpg">
-  <meta property="og:site_name" content="Seefi Restaurant">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://seefirestaurant.nl/privacy.html">
 
-  <!-- Pictogram in het tabblad: een gouden ruit, getekend als kleine SVG -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161511'/%3E%3Cpath d='M16 5l11 11-11 11L5 16z' fill='none' stroke='%23d6b462' stroke-width='2.5'/%3E%3Cpath d='M16 11l5 5-5 5-5-5z' fill='%23d6b462'/%3E%3C/svg%3E">
-  <!-- Lettertypes: staan zelf op de site (map fonts/). Preload laat de browser ze meteen ophalen. -->
+  <link rel="icon" type="image/svg+xml" href="fotos/ruit.svg">
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Onze eigen opmaak -->
   <link rel="stylesheet" href="css/style.css">
+  <noscript><link rel="stylesheet" href="css/geen-js.css"></noscript>
 
-
-  <!-- Ons eigen JavaScript. "defer" betekent: pas uitvoeren als de HTML helemaal is ingelezen. -->
   <script src="js/reservation-rules.js" defer></script>
   <script src="js/main.js" defer></script>
-
-  <noscript><style>@media(max-width:59.99em){.header{position:static;height:auto}.header__binnen{flex-wrap:wrap;padding-block:12px}.nav{width:100%}.nav__knop{display:none}.nav__lijst{position:static;display:flex;visibility:visible;opacity:1;flex-direction:column;padding:0;gap:8px}.nav__lijst a{display:block}}</style></noscript>
 </head>
 
 <body class="met-mobiel-actie">
-  <!-- Skiplink: onzichtbaar tot je op Tab drukt. Handig voor wie de site met het toetsenbord bedient. -->
   <a class="skiplink" href="#inhoud">Direct naar de inhoud</a>
 
-  <!-- ============================================================
-       HEADER
-       Logo, belknop en navigatie. De header blijft bovenaan staan
-       als je naar beneden scrolt.
-       ============================================================ -->
   <header class="header">
     <div class="header__binnen binnen">
-
-      <!-- Logo: klik erop en je gaat terug naar boven -->
       <a class="logo" href="index.html">
         <img src="fotos/seefi-logo.svg" alt="Seefi Restaurant" width="148" height="52">
       </a>
 
-      <!-- Belknop met telefoonicoon: alleen zichtbaar op de telefoon.
-           aria-label is de tekst die een schermlezer voorleest. -->
-      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click" aria-label="Bel ons: +31 6 24 87 28 56">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <a class="header__bel" href="tel:+31624872856" data-conversion="phone_click"
+         aria-label="Bel ons: +31 6 24 87 28 56">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+                d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z"/>
+        </svg>
       </a>
 
       <nav class="nav" aria-label="Hoofdmenu">
-        <!-- Menuknop: alleen zichtbaar op de telefoon.
-             aria-expanded vertelt of het menu open ("true") of dicht ("false") is.
-             main.js past dit aan, en style.css toont of verbergt het menu op basis daarvan. -->
         <button class="nav__knop" type="button" aria-expanded="false" aria-controls="nav-lijst">
           <span class="nav__streepjes" aria-hidden="true"></span>
           <span class="nav__knop-tekst">Menu</span>
@@ -83,23 +60,32 @@
           <li><a href="verhaal.html">Ons verhaal</a></li>
           <li><a href="gerechten.html">Het buffet</a></li>
           <li><a href="tijden.html">Bezoek ons</a></li>
-          <li><a class="nav__reserveer knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a></li>
+          <li>
+            <a class="nav__reserveer knop knop--goud" href="reserveren.html"
+               data-conversion="reservation_click">
+              Reserveer een tafel
+            </a>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- TIJDELIJKE MELDING: elke regel verdwijnt vanzelf na de datum in data-promo-end. -->
   <aside class="melding" aria-label="Tijdelijke mededeling" data-promo-end="2027-01-17">
     <div class="binnen melding__binnen">
-      <p data-promo-end="2027-01-05"><strong>Tijdelijk gesloten.</strong> Vanaf woensdag 6 januari zijn we weer open.</p>
-      <p><strong>Actie 6 t/m 17 januari:</strong> 2 uur onbeperkt eten voor € 25</p>
+      <p data-promo-end="2027-01-05">
+        <strong>Tijdelijk gesloten.</strong>
+        Vanaf woensdag 6 januari zijn we weer open.
+      </p>
+      <p>
+        <strong>Actie 6 t/m 17 januari:</strong>
+        2 uur onbeperkt eten voor € 25
+      </p>
     </div>
   </aside>
 
-
   <main id="inhoud">
-    <!-- CONCEPT: controleer deze tekst en pas hem aan als jullie werkwijze anders is. -->
+    <!-- Concepttekst, nog te controleren. -->
     <article class="sectie tekstpagina" aria-labelledby="privacy-titel">
       <div class="binnen tekstpagina__binnen">
         <p class="bovenschrift">Privacy</p>
@@ -107,34 +93,57 @@
         <p class="tekstpagina__datum">Laatst bijgewerkt: 29 december 2026</p>
 
         <h2>Wie zijn wij?</h2>
-        <p>Seefi Restaurant, Brinklaan 130, 7311 JE Apeldoorn. KvK-nummer 67338348, btw-nummer NL856938300B01. Je bereikt ons via <a href="tel:+31624872856">+31&nbsp;6&nbsp;24&nbsp;87&nbsp;28&nbsp;56</a> of <a href="mailto:seefi_restaurant@hotmail.nl">seefi_restaurant@hotmail.nl</a>.</p>
+        <p>
+          Seefi Restaurant, Brinklaan 130, 7311 JE Apeldoorn. KvK-nummer 67338348, btw-nummer
+          NL856938300B01. Je bereikt ons via
+          <a href="tel:+31624872856">+31&nbsp;6&nbsp;24&nbsp;87&nbsp;28&nbsp;56</a>
+          of
+          <a href="mailto:seefi_restaurant@hotmail.nl">seefi_restaurant@hotmail.nl</a>.
+        </p>
 
         <h2>Welke gegevens gebruiken we?</h2>
-        <p>Als je een tafel aanvraagt, stuur je ons een e-mail met je naam, telefoonnummer, e-mailadres, de datum, de tijd, het aantal personen en eventueel een opmerking. Bel je ons, dan noteren we je naam en telefoonnummer bij de reservering.</p>
+        <p>
+          Als je een tafel aanvraagt, stuur je ons een e-mail met je naam, telefoonnummer,
+          e-mailadres, de datum, de tijd, het aantal personen en eventueel een opmerking. Bel je
+          ons, dan noteren we je naam en telefoonnummer bij de reservering.
+        </p>
 
         <h2>Waarvoor gebruiken we ze?</h2>
-        <p>Alleen om je reservering af te handelen: om te bevestigen of er plek is en om contact met je op te nemen als er iets verandert. We gebruiken je gegevens niet voor reclame en verkopen ze niet.</p>
+        <p>
+          Alleen om je reservering af te handelen: om te bevestigen of er plek is en om contact
+          met je op te nemen als er iets verandert. We gebruiken je gegevens niet voor reclame
+          en verkopen ze niet.
+        </p>
 
         <h2>Hoe lang bewaren we ze?</h2>
         <p>Niet langer dan nodig voor je reservering. Daarna verwijderen we je gegevens.</p>
 
         <h2>Wie kan je gegevens zien?</h2>
-        <p>Alleen wij. Je e-mail komt binnen bij onze e-mailprovider (Outlook/Hotmail van Microsoft). De website staat bij GitHub Pages. Zoals elke webhost kan GitHub technische gegevens zoals je IP-adres korte tijd vastleggen om de site veilig te laten werken.</p>
+        <p>
+          Alleen wij. Je e-mail komt binnen bij onze e-mailprovider (Outlook/Hotmail van
+          Microsoft). De website staat bij GitHub Pages. Zoals elke webhost kan GitHub
+          technische gegevens zoals je IP-adres korte tijd vastleggen om de site veilig te laten
+          werken.
+        </p>
 
         <h2>Cookies</h2>
-        <p>Deze website plaatst geen cookies en gebruikt geen analyse- of advertentiediensten. Klik je op de link naar Google Maps, Instagram of TikTok, dan gelden de regels van die partij.</p>
+        <p>
+          Deze website plaatst geen cookies en gebruikt geen analyse- of advertentiediensten.
+          Klik je op de link naar Google Maps, Instagram of TikTok, dan gelden de regels van die
+          partij.
+        </p>
 
         <h2>Jouw rechten</h2>
-        <p>Je mag ons vragen welke gegevens we van je hebben, en vragen om ze te verbeteren of te verwijderen. Neem daarvoor contact met ons op. Ben je het niet eens met hoe we met je gegevens omgaan? Dan kun je een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+        <p>
+          Je mag ons vragen welke gegevens we van je hebben, en vragen om ze te verbeteren of te
+          verwijderen. Neem daarvoor contact met ons op. Ben je het niet eens met hoe we met je
+          gegevens omgaan? Dan kun je een klacht indienen bij de
+          <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.
+        </p>
       </div>
     </article>
   </main>
 
-
-  <!-- ============================================================
-       6. FOOTER
-       Contactgegevens, openingstijden en social media.
-       ============================================================ -->
   <footer class="footer">
     <div class="binnen footer__compact">
       <a class="logo logo--footer" href="index.html">
@@ -147,14 +156,22 @@
       <div class="footer__contact">
         <a href="tel:+31624872856" data-conversion="phone_click">+31 6 24 87 28 56</a>
         <a href="mailto:seefi_restaurant@hotmail.nl">E-mail</a>
-        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/seefirestaurant/" target="_blank" rel="noopener">
+          Instagram
+        </a>
         <a href="https://www.tiktok.com/@seefirestaurant" target="_blank" rel="noopener">TikTok</a>
       </div>
-      <small class="footer__copyright">© <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 · <a href="privacy.html">Privacy</a></small>
+      <small class="footer__copyright">
+        © <span data-jaar>2026</span> Seefi Restaurant · KvK 67338348 · btw NL856938300B01 ·
+        <a href="privacy.html">Privacy</a>
+      </small>
     </div>
   </footer>
+
   <nav class="mobiel-actie" aria-label="Snel reserveren">
-    <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">Reserveer een tafel</a>
+    <a class="knop knop--goud" href="reserveren.html" data-conversion="reservation_click">
+      Reserveer een tafel
+    </a>
     <a class="knop knop--lijn" href="tel:+31624872856" data-conversion="phone_click">Bel ons</a>
   </nav>
 </body>

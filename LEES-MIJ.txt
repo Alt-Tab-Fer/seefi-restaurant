@@ -9,12 +9,36 @@ START
    permanente opslag nodig; een statische host ondersteunt alleen aanvragen.
    Dit pakket is niet gepubliceerd.
 
+DE CODE LEREN LEZEN
+Begin met de menuknop op een telefoon. Zoek met Ctrl+F naar nav__knop.
+
+1. In index.html staat de knop. aria-expanded="false" betekent dat het menu dicht is.
+2. In css/style.css bepaalt .nav__knop hoe de knop eruitziet.
+   Zoek ook naar .nav__lijst om te zien wanneer het menu zichtbaar wordt.
+3. In js/main.js staat startMenu(). Een klik roept openMenu() of sluitMenu() aan.
+   Die functies veranderen aria-expanded. De CSS reageert daarop.
+
+WELK BESTAND HEB JE NODIG?
+- Tekst en inhoud staan in de HTML-bestanden.
+- css/style.css bevat de basis. css/home.css is voor de homepage.
+  css/paginas.css bevat de opmaak voor de andere restaurantpagina's.
+- js/beweeg.js controleert of de bezoeker minder beweging wil.
+  js/home.js regelt de deuren en alle andere animaties op de homepage.
+- js/reservation.js bedient het formulier in reserveren.html.
+  js/reservation-rules.js bevat de tijden en extra sluitingsdagen.
+- In server/ staan de beheerpagina en de code om boekingen op te slaan.
+- tests/ bevat de controles die je met npm test uitvoert.
+
+Een regel als <script src="js/main.js" defer></script> laadt een los
+JavaScript-bestand. Met defer start het zodra de HTML is ingelezen.
+Onderaan de pagina's met SEO-gegevens staat een blok met type="application/ld+json".
+Het bevat gegevens voor zoekmachines. De browser voert dat blok niet uit.
+
 UI/UX
 - Eén rustige, warme entree met de eigen sfeerfoto.
 - Directe actie voor tafelreservering en een tweede keuze voor buffet en prijzen.
 - Snelle reserveer- en belknop op mobiele vervolgpagina's.
 - Heldere menucategorieën, prijzen en toegankelijk formulier.
-- Eén css/style.css met alle kleuren, componenten en responsive indeling.
 - Alle 20 gerechten hebben natuurlijke, bruikbare omschrijvingen.
   Kebab-e Gorjah: exacte bereiding is nog niet opgegeven; controleer dit.
   Halal/vegetarische en allergeneninformatie is niet verzonnen.
@@ -50,5 +74,4 @@ ONDERHOUD
   om binnen de bestaande projectstructuur te blijven.
 - Tests: npm test (tijdelijke testdatabase, geen echte reservering of mail).
 - De logica en HTTP-API zijn getest, inclusief gelijktijdige boekingen.
-  De browserweergave kon niet visueel worden gerenderd in deze omgeving.
-  Bekijk op desktop en mobiel vóór publicatie.
+- Bekijk de site voor publicatie op een telefoon en op een groot scherm.
